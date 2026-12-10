@@ -31,7 +31,6 @@ LINKS = {
     'CaseStudy-Powerplay.dc.html': '/powerplay/',
     'CaseStudy-BOQ.dc.html': '/boq/',
     'CaseStudy-DPR.dc.html': '/dpr/',
-    'About.dc.html': '/about/',
     'https://sathishudhaya.com/delivery-board/': '/delivery-board/',
     'https://sathishudhaya.com/powerplay/': '/powerplay/',
     'https://sathishudhaya.com/': '/work/',
@@ -61,8 +60,6 @@ PAGES = [
      'A Powerplay feature that compares what a project spent with what it budgeted. From research to tested design in two sprints.'),
     ('CaseStudy-DPR.dc.html', 'dpr', 'Daily Progress Report case study · Sathish Udhayakumar',
      'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
-    ('About.dc.html', 'about', 'About · Sathish Udhayakumar',
-     'Five years in civil engineering, then five in product design at Powerplay and Krane. Engineer first. Designer now.'),
     ('Locked-SideNav.dc.html', 'locked/side-navigation', 'Side navigation case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
     ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
     ('Resume.dc.html', 'resume', 'Resume · Sathish Udhayakumar',
@@ -169,8 +166,6 @@ def page(frame, out, title, desc):
     if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
         tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)
         helmet = helmet.replace('</style>', '.wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}.wb .hn:hover{color:var(--acl)}</style>', 1)
-    # Header: /About sits between /Work and /Resume on every page.
-    tpl = re.sub(r'(<a href="Resume\.dc\.html"[^>]*>/Resume</a>)', '<a href="About.dc.html"%s>/About</a>\\1' % (' aria-current="page"' if frame == 'About.dc.html' else ''), tpl, count=1)
     # Footer: Resume is a page on this site, so no outside-link arrow.
     tpl = re.sub(r'(<a href="Resume\.dc\.html">Resume)<svg class="ext"[^>]*>.*?</svg>', '\\1', tpl)
     # "hover to pause" only where people can hover.
