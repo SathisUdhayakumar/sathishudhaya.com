@@ -149,6 +149,8 @@ def page(frame, out, title, desc):
 
     # Frame-relative asset paths → site paths
     tpl = tpl.replace('src="assets/hanomi/', 'src="/hanomi/img/')
+    # The cursor follower is moved by script; keep re-renders from resetting its class and style.
+    tpl = tpl.replace('<div class="cfol" aria-hidden="true">', '<div class="cfol" aria-hidden="true" data-keep>')
     # The name in the header always goes Home (Home and Work frames have it as plain text).
     if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
         tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)
