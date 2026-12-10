@@ -150,6 +150,10 @@ def page(frame, out, title, desc):
         tpl = tpl.replace('<a class="btn pri" href="/resume/"', '<a class="btn pri" href="/Sathish-Udhayakumar-Resume.pdf" download')
     if frame == 'Resume.dc.html':
         # Keep the phone number in the PDF only, not on a crawlable page.
+        # The PDF keeps the phone number: write a print-only copy for _design/resume_pdf.js.
+        os.makedirs(os.path.join(ROOT, '_design', 'out'), exist_ok=True)
+        with open(os.path.join(ROOT, '_design', 'out', 'resume-print.html'), 'w', encoding='utf-8') as f:
+            f.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Resume</title>' + helmet + '</head><body><div id="dc-root"></div><template id="dc-tpl">' + tpl.replace('href="/', 'href="' + SITE + '/') + '</template><script src="/js/morphdom.min.js"></script><script src="/js/dc-lite.js"></script><script>' + script + "dcMount(Component, 'dc-tpl', 'dc-root');</script></body></html>")
         tpl = re.sub(r'<li>\+91[^<]*</li>', '', tpl)
         # On phones the fixed A4 sheet becomes a fluid page (print keeps A4).
         helmet = helmet.replace('</style>', '@media screen and (max-width:840px){.wb .rpage{padding:24px 16px 48px}.rs{width:100%!important;height:auto!important;padding:24px 20px!important}.rs .job header{flex-wrap:wrap;row-gap:0}.rs .job header .when{margin-left:0;width:100%}.rs .rows li{flex-direction:column;gap:0}.rs .kv{grid-template-columns:80px minmax(0,1fr)}}</style>', 1)
