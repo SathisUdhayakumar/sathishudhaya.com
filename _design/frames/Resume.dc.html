@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume · Sathish Udhayakumar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+
+body{margin:0;background:#000}
+.wb *{margin:0;padding:0;box-sizing:border-box}
+/* ---------- Tokens · Workbench Blue ----------
+   colour: bg page · sf surface · tint raised/ghost · line/line2 hairlines · ink/mut/faint text
+           act = action blue (fills) · on = text on action · acl = blue for text/icons · acs = blue tint
+           live = status green (available, done) and the 'after' number in a result · warn = in-progress amber (demos only)
+           bad = red, only the 'before' number in a result
+   rule:   blue = clickable only. Status uses live green. Result card: before = bad red, after = live green. Demos may show blue as depicted UI.
+   type:   11 micro · 12 small · 13 ui · 16 body/sub/button · 20 title/hero line · 24 heading   (Geist 400/500)
+   space:  4 8 12 16 24 32 48 64 (2/3/6/10 only inside demos)
+   radius: 4 buttons, icon buttons, tags · 8 sm · 12 md · 20 lg · pill only for dots
+   size:   24 tag · 32 icon button · 40 button · 56 header
+   motion: 150 fast · 300 base · 450 slow   ease-standard / ease-spring */
+.wb{--bg:#0a0a0a;--sf:#141414;--tint:rgba(255,255,255,0.06);--line:rgba(255,255,255,0.1);--line2:rgba(255,255,255,0.15);--ink:#f5f5f5;--mut:#a1a1a1;--faint:#7a7a7a;--act:#3b5bff;--on:#ffffff;--acl:#7b93ff;--acs:rgba(59,91,255,0.18);--live:#34d399;--warn:#f5a524;--bad:#b85c5c;
+--r-btn:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;--t1:150ms;--t2:300ms;--t3:450ms;--es:cubic-bezier(0.4,0,0.2,1);--sp:cubic-bezier(0.34,1.56,0.64,1);
+background:var(--bg);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;min-height:100vh;transition:background var(--t2) var(--es),color var(--t2) var(--es);-webkit-font-smoothing:antialiased}
+.wb.light{--bg:#ffffff;--sf:#fafafa;--tint:rgba(0,0,0,0.05);--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--ink:#0a0a0a;--mut:#525252;--faint:#737373;--act:#3b5bff;--on:#ffffff;--acl:#3b5bff;--acs:rgba(59,91,255,0.12);--live:#059669;--warn:#d97706;--bad:#c25555}
+/* ---------- Base ---------- */
+.wb .num{font-variant-numeric:tabular-nums}
+.wb a,.wb button{font-family:inherit;color:inherit}
+.wb button{background:none;border:0;cursor:pointer}
+.wb :focus-visible{outline:2px solid var(--act);outline-offset:3px;border-radius:6px}
+html:not(.kbd) .wb :focus-visible{outline:none}
+.wb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wb .frame{width:100%;max-width:718px;margin:0 auto;border-left:0.5px solid var(--line);border-right:0.5px solid var(--line);min-height:100vh;position:relative}
+.wb .row{border-bottom:0.5px solid var(--line);padding:32px}
+/* type styles */
+.wb .mi{font-size:11px;line-height:16px;color:var(--faint)}
+.wb .ui{font-size:13px;line-height:20px}
+.wb .mu{color:var(--mut)}
+.wb .qlb{text-transform:uppercase;letter-spacing:0.12em}
+/* ---------- Header bar (sticky) ---------- */
+.wb .hbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px 0 32px;background:color-mix(in srgb,var(--sf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:0.5px solid var(--line)}
+.wb .hl{display:flex;align-items:center;gap:24px;min-width:0}
+.wb .hl b{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+.wb .clk,.wb .hr a{font:400 11px/16px 'Geist',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .clk{display:inline-flex;align-items:center;gap:8px}
+.wb .clk svg{display:none}
+.wb .hr{display:flex;align-items:center;gap:24px}
+.wb .hr a{text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .hr a:hover{color:var(--acl)}
+.wb .htog{width:32px;height:32px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background var(--t1) var(--es)}
+.wb .htog:hover{background:var(--tint)}
+.wb .htog svg{width:16px;height:16px}
+@media (max-width:600px){.wb .hl{gap:12px}.wb .clk{letter-spacing:0.06em}.wb .hr{gap:16px}}
+/* ---------- Hero ---------- */
+.wb .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:64px 32px 48px}
+.wb .hero>.stat{margin-bottom:16px}.wb .hero>.lead{margin-bottom:32px}.wb .hero>.tl{margin-top:48px}
+.wb .lead{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;max-width:560px}
+.wb .lead>.mu{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
+.wb.light .lead>.mu{color:var(--faint)}
+/* ---------- Tag (status · metric · meta) ---------- */
+.wb .stat,.wb .met{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:var(--r-btn);font-size:12px;line-height:16px;white-space:nowrap}
+.wb .stat{background:var(--sf);color:var(--ink)}
+.wb .stat .sx{color:var(--mut)}
+.wb .sdot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);animation:sdot 2.4s var(--es) infinite}
+@keyframes sdot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 0%,transparent)}}
+.wb .met{padding:0 8px;font-weight:500;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .co{color:var(--faint);font-size:12px;margin:0 4px}
+@media (max-width:600px){.wb .stat .sx{display:none}.wb .co{display:none}}
+/* ---------- Career strip ---------- */
+.wb .tl{list-style:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:16px}
+.wb .tl li{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.wb .tl li+li::before{content:"";width:24px;height:1px;background:var(--line2);margin:0 12px}
+.wb .tl .tn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--faint);margin-right:8px;vertical-align:1px}
+.wb .tl .ty{color:var(--faint)}
+.wb .tl .now{color:var(--ink)}
+.wb .tl .now .tn::before{background:var(--ink);box-shadow:none}
+.wb .tl .now .ty{color:var(--mut)}
+@media (max-width:600px){.wb .tl li+li::before{width:12px;margin:0 8px}}
+/* ---------- Button ---------- */
+.wb .btns{display:flex;gap:8px}
+.wb .btn{height:40px;padding:0 16px;border-radius:var(--r-btn);font-size:16px;line-height:24px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--tint);color:var(--ink);transition:transform 80ms var(--es),background var(--t1) var(--es),box-shadow 80ms var(--es)}
+.wb .btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.wb .btn{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.wb .btn.pri{background:var(--act);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--act) 62%,#000)}
+.wb .btn.pri:hover{background:color-mix(in srgb,var(--act) 88%,#000)}
+.wb .btn:active,.wb .btn.pri:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+.wb .btn[disabled]{opacity:0.4;pointer-events:none}
+/* ---------- Section header ---------- */
+.wb .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
+/* ---------- Work card (stage + caption) ---------- */
+.wb .dc{padding:16px}
+.wb .stg{position:relative;height:340px;border-radius:var(--r-lg);background:var(--sf);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wb .ctl{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:var(--r-btn);background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;opacity:0.8;transition:opacity var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .ctl svg{width:12px;height:12px}
+.wb .dc:hover .ctl,.wb .ctl:focus-visible,.wb .ctl[aria-pressed=true]{opacity:1;color:var(--ink)}
+.wb .capt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 12px 4px;font-size:13px;line-height:20px;text-decoration:none}
+.wb .capt b{font-weight:500;transition:color var(--t1) var(--es)}
+.wb .capt svg{color:var(--faint);transition:transform var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .capt:hover svg{transform:translate(2px,-2px)}
+.wb .capt:hover svg,.wb .capt:hover b{color:var(--acl)}
+.wb .capt:hover .met{background:var(--acs);color:var(--acl)}
+.wb .cr{display:inline-flex;align-items:center;gap:8px;flex:none}
+/* ---------- Demo: AutoLog ---------- */
+.wb .al{display:flex;align-items:center;gap:16px}
+.wb .doc{width:120px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.wb .pg{position:relative;width:96px;height:124px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.wb .pg i{height:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .pg i:nth-child(2n){width:72%}
+.wb .scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--live) 30%,transparent));border-bottom:1px solid var(--live);animation:sc 1.4s var(--es) infinite}
+.wb .al.p0 .scan,.wb .al.p6 .scan,.wb .paused .scan{animation-play-state:paused;opacity:0}
+@keyframes sc{from{top:-18px}to{top:124px}}
+.wb .flow{color:var(--faint);width:18px;height:18px}
+.wb .tbl{width:300px;border-radius:var(--r-md);background:var(--bg);border:0.5px solid var(--line2);overflow:hidden}
+.wb .th,.wb .tr{display:grid;grid-template-columns:1.4fr 1fr 0.6fr;gap:8px;padding:0 12px;align-items:center;font-size:11px;line-height:16px}
+.wb .th{height:30px;color:var(--faint);border-bottom:0.5px solid var(--line)}
+.wb .tb{height:156px}
+.wb .tr{height:26px;opacity:0;transform:translateY(6px);transition:opacity var(--t2) var(--es),transform var(--t3) var(--sp)}
+.wb .tr span:last-child,.wb .th span:last-child{text-align:right}
+.wb .tf{display:flex;justify-content:space-between;padding:8px 12px;border-top:0.5px solid var(--line)}
+.wb .al.p1 .tr:nth-child(-n+1),.wb .al.p2 .tr:nth-child(-n+2),.wb .al.p3 .tr:nth-child(-n+3),.wb .al.p4 .tr:nth-child(-n+4),.wb .al.p5 .tr:nth-child(-n+5),.wb .al.p6 .tr:nth-child(-n+6){opacity:1;transform:none}
+/* ---------- Demo: Delivery Board ---------- */
+.wb .db{position:relative;width:520px}
+.wb .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb .cl{border-radius:var(--r-md);background:var(--tint);padding:10px;display:flex;flex-direction:column;gap:8px;height:220px}
+.wb .cl .mi i{font-style:normal;color:var(--mut);margin-left:4px}
+.wb .gh{height:44px;border-radius:var(--r-sm);border:0.5px dashed var(--line2)}
+.wb .mv{position:absolute;top:34px;left:10px;width:calc((100% - 16px)/3 - 20px);height:58px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform var(--t3) var(--sp)}
+.wb .db.c1 .mv{transform:translateX(calc(100% + 28px))}
+.wb .db.c2 .mv{transform:translateX(calc(200% + 56px))}
+.wb .mt{font-size:12px;font-weight:500}
+.wb .ms{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.wb .sd{width:6px;height:6px;border-radius:var(--r-pill);background:var(--faint);transition:background var(--t2) var(--es)}
+.wb .db.c1 .sd{background:var(--warn)}.wb .db.c2 .sd{background:var(--live)}
+/* ---------- Demo: Design System ---------- */
+.wb .ds{display:flex;flex-direction:column;align-items:center;gap:24px}
+.wb .cmp{position:relative;padding:32px 40px;border-radius:var(--r-md);border:0.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;min-width:260px}
+.wb .tok{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--sf)}
+.wb .bt{height:40px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font-size:16px;font-weight:500;transition:all var(--t3) var(--sp)}
+.wb .ds.v0 .bt{background:var(--act);color:var(--on)}
+.wb .ds.v1 .bt{background:var(--tint);color:var(--ink)}
+.wb .ds.v2 .bt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--line2)}
+.wb .ds.v3 .bt{height:32px;padding:0 12px;font-size:13px;background:var(--act);color:var(--on)}
+.wb .vs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .vs span{height:24px;padding:0 12px;border-radius:var(--r-pill);display:flex;align-items:center;font-size:11px;color:var(--faint);transition:background var(--t2) var(--es),color var(--t2) var(--es)}
+.wb .ds.v0 .vs span:nth-child(1),.wb .ds.v1 .vs span:nth-child(2),.wb .ds.v2 .vs span:nth-child(3),.wb .ds.v3 .vs span:nth-child(4){background:var(--bg);color:var(--acl)}
+/* ---------- Contact ---------- */
+.wb .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 32px}
+.wb .ctl2{display:flex;flex-direction:column;gap:8px}
+.wb .cth{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px}
+.wb .cta .ui{max-width:480px}
+.wb .rec{display:inline-block;margin-top:8px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .rec:hover{color:var(--acl)}
+/* ---------- Footer ---------- */
+.wb footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-size:12px;line-height:16px;color:var(--faint)}
+.wb footer a{text-decoration:none;color:var(--mut);transition:color var(--t1) var(--es)}.wb footer a:hover{color:var(--acl)}
+@media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
+
+
+@page{size:A4;margin:0}
+
+.rs{
+ width:794px;height:1123px;margin:0 auto;background:var(--sf);border-radius:var(--r-sm);color:var(--mut);font:400 12px/18px 'Geist',ui-sans-serif,system-ui,sans-serif;
+ padding:48px;box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.rs *{margin:0;padding:0;box-sizing:border-box}
+.rs b{font-weight:500;color:var(--ink)}
+.rs .mu{color:var(--faint)}
+.rs a{color:var(--acl);text-decoration:none}
+.rs a:hover{text-decoration:underline;text-underline-offset:2px}
+.rs .top{padding-bottom:12px;border-bottom:0.5px solid var(--line2)}
+.rs h1{font-size:20px;line-height:28px;font-weight:500;color:var(--ink);letter-spacing:-0.01em}
+.rs .ti{font-size:13px;line-height:20px;color:var(--mut);margin-top:4px}
+.rs .ct{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:12px;line-height:18px;color:var(--ink)}.rs .ct a{color:var(--ink)}
+
+.rs .sum{font-size:12px;line-height:18px;margin-top:12px}
+.rs section{margin-top:24px}
+.rs h2{font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);padding-bottom:8px;border-bottom:0.5px solid var(--line);margin-bottom:8px}
+.rs .job+.job{margin-top:16px}
+.rs .job header{display:flex;align-items:center;gap:8px}.rs .job header .when{margin-left:auto}.rs .met{font-size:11px;line-height:20px;height:20px;font-weight:500;color:var(--ink);padding:0 8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs h3{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+.rs .when{font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs .sub{font-size:12px;color:var(--faint)}
+.rs .job ul{list-style:none;margin-top:8px;display:grid;gap:4px}
+.rs .job li{position:relative;padding-left:16px}
+.rs .job li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.rs .cs{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.rs .lb{color:var(--faint)}
+.rs .rows{list-style:none;display:grid;gap:4px}
+.rs .rows li{display:flex;justify-content:space-between;gap:16px}
+.rs .kv{display:grid;grid-template-columns:96px 1fr;gap:4px 16px}
+.rs .kv dt{color:var(--faint)}.rs .kv dd{color:var(--ink)}
+@media print{html,body{background:#fff}}
+.rs h1 a.hm{color:inherit}
+.wb.light .rs{background:var(--bg);box-shadow:0 0 0 0.5px var(--line2)}
+.wb.light .rpage{background:var(--sf)}
+.wb .rpage{padding:48px 32px 64px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.wb .rtop{width:794px;max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wb .rtop h2{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+.wb .rtop p{font-size:13px;line-height:20px;color:var(--faint)}
+.wb .hr a[aria-current]{color:var(--ink)}
+.wb .hn{text-decoration:none;color:var(--ink)}
+.wb .hbar{padding:0 max(24px,calc((100% - 794px)/2))}
+@media (max-width:840px){.wb .rs{transform-origin:top left}}
+@media print{
+ .wb .hbar,.wb .rtop{display:none!important}
+ .wb,.wb .rpage{background:#fff!important;padding:0!important;min-height:0}
+ .wb .rs{--bg:#ffffff;--sf:#ffffff;--ink:#0a0a0a;--mut:#525252;--faint:#737373;--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--acl:#3b5bff;background:#fff!important;box-shadow:none!important;border-radius:0}
+}
+
+</style>
+</helmet>
+<div class="wb {{theme}}">
+<header class="hbar"><div class="hl"><a class="hn" href="Home-Workbench-Blue.dc.html" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">{{now}} IST</span></span></div><nav class="hr" aria-label="Main"><a href="Home-Workbench-Blue.dc.html">/Work</a><a href="Resume.dc.html" aria-current="page">/Resume</a><button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button></nav></header>
+<main class="rpage">
+<div class="rtop"><div><h2>Resume</h2><p>One page, A4</p></div><button class="btn pri" onClick="{{save}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Save as PDF</button></div>
+<div class="rs">
+<div class="top"><h1><a class="hm" href="Home-Workbench-Blue.dc.html">Sathish Udhayakumar</a></h1><p class="ti">Senior Product Designer · Coimbatore, India · Remote, hybrid or relocation</p>
+<ul class="ct"><li><a href="mailto:sathisjun1@gmail.com">sathisjun1@gmail.com</a></li><li>+91 95974 14116</li><li><a href="Home-Workbench-Blue.dc.html">sathishudhaya.com</a></li><li><a href="https://www.linkedin.com/in/sathisudhaya/">linkedin.com/in/sathisudhaya</a></li></ul></div>
+<p class="sum">Senior product designer. I design simple products for complex work, from AI tools to web and mobile apps and design systems. At Krane I lead design for AI agents and decide when the AI acts on its own and when a person checks first.</p>
+<section><h2>Experience</h2><article class="job"><header><h3>Senior Product Designer <span class="mu">·</span> Krane</h3><span class="met">80+ h → 6–7 h</span><span class="when">Apr 2025 – <b>Present</b></span></header><p class="sub">US-based AI platform for construction procurement · Remote · Only designer until Sep 2026, then with a design agency</p><ul><li>Led the design strategy for Krane’s AI agents: <b>where they help, and when they act or ask first</b>. It became the base of AutoLog V2.</li><li>Led AutoLog, an AI tool that turns 500+ page specs into procurement logs. A person checks every result. In the test run, <b>one list took 6–7 hours, down from 80+ by hand</b>.</li><li>Redesigned and shipped Submittals: <b>three pages merged into one</b>, and a vague “Critical” label replaced with clear deadlines.</li><li>Merged two delivery pages into one Delivery Board. Within weeks, <b>9 in 10 delivery visits moved to it</b>. I also designed how materials link to deliveries, now live.</li><li>Set up Krane’s <b>first design tokens and type styles</b>. A later platform proposal built on them.</li></ul><p class="cs"><a href="CaseStudy-AutoLog.dc.html">AutoLog<span aria-hidden="true"> ↗</span></a><a href="https://sathishudhaya.com/delivery-board/" target="_blank">Delivery Board<span aria-hidden="true"> ↗</span></a><a href="CaseStudy-DesignSystem.dc.html">Design System<span aria-hidden="true"> ↗</span></a><a href="CaseStudy-SideNav.dc.html">Side navigation<span aria-hidden="true"> ↗</span></a></p></article><article class="job"><header><h3>Product Designer <span class="mu">·</span> Powerplay</h3><span class="met">15+ features</span><span class="when">Sep 2021 – Mar 2025</span></header><p class="sub">B2B SaaS that construction companies use to run their projects · Bengaluru</p><ul><li>Shipped <b>15+ features</b>, from field reporting and Bill of Quantities (BoQ) to materials and dashboards.</li><li>Led the field app <b>from zero to one</b> for site workers new to apps. Launched on Android.</li><li>Ran <b>50+ research sessions</b> with site and office teams. What I learned shaped the field app, BoQ and daily report.</li></ul><p class="cs"><a href="https://sathishudhaya.com/powerplay/" target="_blank">Powerplay<span aria-hidden="true"> ↗</span></a></p></article><article class="job"><header><h3>Freelance Product Designer <span class="mu">·</span> Multiple companies</h3><span class="when"></span></header><p class="sub">Worked with SPI Service, Hanomi and Alignaura</p><ul><li>SPI Service: designed their first service app. The customer, the service engineer and accounts <b>work on one shared ticket</b>, instead of passing the job on by phone. Being built now.</li><li>Hanomi: designed the <b>marketing website</b> for an AI tool that turns 3D CAD models into 2D engineering drawings.</li></ul><p class="cs"><a href="CaseStudy-SPI.dc.html">SPI Service<span aria-hidden="true"> ↗</span></a><a href="CaseStudy-Hanomi.dc.html">Hanomi<span aria-hidden="true"> ↗</span></a></p></article></section>
+<section><h2>Before design</h2><ul class="rows"><li><span><b>R&amp;D Project Manager</b> <span class="mu">· ESS Construction · Managed R&amp;D projects</span></span><span class="when">2019 – 2021</span></li><li><span><b>Quality Assurance Specialist</b> <span class="mu">· OEMCONCRETE · Tested concrete quality</span></span><span class="when">2017 – 2019</span></li><li><span><b>Site Civil Engineer</b> <span class="mu">· SSS Construction · Site work on building projects</span></span><span class="when">2016 – 2017</span></li></ul></section>
+<section><h2>Skills and education</h2><dl class="kv"><dt>Design</dt><dd>Product design, information architecture, design systems</dd><dt>AI</dt><dd>Agentic workflows, human-in-the-loop review, error and confidence states</dd><dt>Research</dt><dd>User interviews, workflow analysis, product analytics</dd><dt>Tools</dt><dd>Figma, FigJam, Mixpanel, PostHog, Linear, Jira, Notion</dd><dt>Education</dt><dd>B.E. Civil Engineering · Karpagam University</dd></dl></section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { light: (() => { try { return localStorage.getItem('wb-theme') === 'light'; } catch (e) { return false; } })(), now: this.time() }; }
+time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { return ''; } }
+componentDidMount() {
+this.th = (e) => { if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' }); }; window.addEventListener('storage', this.th);
+this.kd = (e) => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.classList.add('kbd'); };
+this.pd = () => document.documentElement.classList.remove('kbd');
+document.addEventListener('keydown', this.kd, true); document.addEventListener('pointerdown', this.pd, true);
+this.tk = setInterval(() => this.setState({ now: this.time() }), 1000);
+}
+componentWillUnmount() { window.removeEventListener('storage', this.th); document.removeEventListener('keydown', this.kd, true); document.removeEventListener('pointerdown', this.pd, true); clearInterval(this.tk); }
+renderVals() {
+const s = this.state;
+return { theme: s.light ? 'light' : '', now: s.now,
+ flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); },
+ save: () => { try { window.print(); } catch (e) {} } };
+}
+}
+</script>
+</body>
+</html>

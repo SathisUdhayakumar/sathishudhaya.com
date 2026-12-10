@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krane Design System · Case study · Sathish Udhayakumar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<style>
+
+body{margin:0;background:#000}
+.wb *{margin:0;padding:0;box-sizing:border-box}
+/* ---------- Tokens · Workbench Blue ----------
+   colour: bg page · sf surface · tint raised/ghost · line/line2 hairlines · ink/mut/faint text
+           act = action blue (fills) · on = text on action · acl = blue for text/icons · acs = blue tint
+           live = status green (available, done) and the 'after' number in a result · warn = in-progress amber (demos only)
+           bad = red, only the 'before' number in a result
+   rule:   blue = clickable only. Status uses live green. Result card: before = bad red, after = live green. Demos may show blue as depicted UI.
+   type:   11 micro · 12 small · 13 ui · 16 body/sub/button · 20 title/hero line · 24 heading   (Geist 400/500)
+   space:  4 8 12 16 24 32 48 64 (2/3/6/10 only inside demos)
+   radius: 4 buttons, icon buttons, tags · 8 sm · 12 md · 20 lg · pill only for dots
+   size:   24 tag · 32 icon button · 40 button · 56 header
+   motion: 150 fast · 300 base · 450 slow   ease-standard / ease-spring */
+.wb{--bg:#0a0a0a;--sf:#141414;--tint:rgba(255,255,255,0.06);--line:rgba(255,255,255,0.1);--line2:rgba(255,255,255,0.15);--ink:#f5f5f5;--mut:#a1a1a1;--faint:#7a7a7a;--act:#3b5bff;--on:#ffffff;--acl:#7b93ff;--acs:rgba(59,91,255,0.18);--live:#34d399;--warn:#f5a524;--bad:#b85c5c;
+--r-btn:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;--t1:150ms;--t2:300ms;--t3:450ms;--es:cubic-bezier(0.4,0,0.2,1);--sp:cubic-bezier(0.34,1.56,0.64,1);
+background:var(--bg);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;min-height:100vh;transition:background var(--t2) var(--es),color var(--t2) var(--es);-webkit-font-smoothing:antialiased}
+.wb.light{--bg:#ffffff;--sf:#fafafa;--tint:rgba(0,0,0,0.05);--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--ink:#0a0a0a;--mut:#525252;--faint:#737373;--act:#3b5bff;--on:#ffffff;--acl:#3b5bff;--acs:rgba(59,91,255,0.12);--live:#059669;--warn:#d97706;--bad:#c25555}
+/* ---------- Base ---------- */
+.wb .num{font-variant-numeric:tabular-nums}
+.wb a,.wb button{font-family:inherit;color:inherit}
+.wb button{background:none;border:0;cursor:pointer}
+.wb :focus-visible{outline:2px solid var(--act);outline-offset:3px;border-radius:6px}
+html:not(.kbd) .wb :focus-visible{outline:none}
+.wb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wb .frame{width:100%;max-width:718px;margin:0 auto;border-left:0.5px solid var(--line);border-right:0.5px solid var(--line);min-height:100vh;position:relative}
+.wb .row{border-bottom:0.5px solid var(--line);padding:32px}
+/* type styles */
+.wb .mi{font-size:11px;line-height:16px;color:var(--faint)}
+.wb .ui{font-size:13px;line-height:20px}
+.wb .mu{color:var(--mut)}
+.wb .qlb{text-transform:uppercase;letter-spacing:0.12em}
+/* ---------- Header bar (sticky) ---------- */
+.wb .hbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px 0 32px;background:color-mix(in srgb,var(--sf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:0.5px solid var(--line)}
+.wb .hl{display:flex;align-items:center;gap:24px;min-width:0}
+.wb .hl b{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+.wb .clk,.wb .hr a{font:400 11px/16px 'Geist',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .clk{display:inline-flex;align-items:center;gap:8px}
+.wb .clk svg{display:none}
+.wb .hr{display:flex;align-items:center;gap:24px}
+.wb .hr a{text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .hr a:hover{color:var(--acl)}
+.wb .htog{width:32px;height:32px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background var(--t1) var(--es)}
+.wb .htog:hover{background:var(--tint)}
+.wb .htog svg{width:16px;height:16px}
+@media (max-width:600px){.wb .hl{gap:12px}.wb .clk{letter-spacing:0.06em}.wb .hr{gap:16px}}
+/* ---------- Hero ---------- */
+.wb .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:64px 32px 48px}
+.wb .hero>.stat{margin-bottom:16px}.wb .hero>.lead{margin-bottom:32px}.wb .hero>.tl{margin-top:48px}
+.wb .lead{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;max-width:560px}
+.wb .lead>.mu{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
+.wb.light .lead>.mu{color:var(--faint)}
+/* ---------- Tag (status · metric · meta) ---------- */
+.wb .stat,.wb .met{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:var(--r-btn);font-size:12px;line-height:16px;white-space:nowrap}
+.wb .stat{background:var(--sf);color:var(--ink)}
+.wb .stat .sx{color:var(--mut)}
+.wb .sdot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);animation:sdot 2.4s var(--es) infinite}
+@keyframes sdot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 0%,transparent)}}
+.wb .met{padding:0 8px;font-weight:500;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .co{color:var(--faint);font-size:12px;margin:0 4px}
+@media (max-width:600px){.wb .stat .sx{display:none}.wb .co{display:none}}
+/* ---------- Career strip ---------- */
+.wb .tl{list-style:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:16px}
+.wb .tl li{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.wb .tl li+li::before{content:"";width:24px;height:1px;background:var(--line2);margin:0 12px}
+.wb .tl .tn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--faint);margin-right:8px;vertical-align:1px}
+.wb .tl .ty{color:var(--faint)}
+.wb .tl .now{color:var(--ink)}
+.wb .tl .now .tn::before{background:var(--ink);box-shadow:none}
+.wb .tl .now .ty{color:var(--mut)}
+@media (max-width:600px){.wb .tl li+li::before{width:12px;margin:0 8px}}
+/* ---------- Button ---------- */
+.wb .btns{display:flex;gap:8px}
+.wb .btn{height:40px;padding:0 16px;border-radius:var(--r-btn);font-size:16px;line-height:24px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--tint);color:var(--ink);transition:transform 80ms var(--es),background var(--t1) var(--es),box-shadow 80ms var(--es)}
+.wb .btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.wb .btn{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.wb .btn.pri{background:var(--act);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--act) 62%,#000)}
+.wb .btn.pri:hover{background:color-mix(in srgb,var(--act) 88%,#000)}
+.wb .btn:active,.wb .btn.pri:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+.wb .btn[disabled]{opacity:0.4;pointer-events:none}
+/* ---------- Section header ---------- */
+.wb .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
+/* ---------- Work card (stage + caption) ---------- */
+.wb .dc{padding:16px}
+.wb .stg{position:relative;height:340px;border-radius:var(--r-lg);background:var(--sf);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wb .ctl{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:var(--r-btn);background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;opacity:0.8;transition:opacity var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .ctl svg{width:12px;height:12px}
+.wb .dc:hover .ctl,.wb .ctl:focus-visible,.wb .ctl[aria-pressed=true]{opacity:1;color:var(--ink)}
+.wb .capt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 12px 4px;font-size:13px;line-height:20px;text-decoration:none}
+.wb .capt b{font-weight:500;transition:color var(--t1) var(--es)}
+.wb .capt svg{color:var(--faint);transition:transform var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .capt:hover svg{transform:translate(2px,-2px)}
+.wb .capt:hover svg,.wb .capt:hover b{color:var(--acl)}
+.wb .capt:hover .met{background:var(--acs);color:var(--acl)}
+.wb .cr{display:inline-flex;align-items:center;gap:8px;flex:none}
+/* ---------- Demo: AutoLog ---------- */
+.wb .al{display:flex;align-items:center;gap:16px}
+.wb .doc{width:120px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.wb .pg{position:relative;width:96px;height:124px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.wb .pg i{height:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .pg i:nth-child(2n){width:72%}
+.wb .scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--live) 30%,transparent));border-bottom:1px solid var(--live);animation:sc 1.4s var(--es) infinite}
+.wb .al.p0 .scan,.wb .al.p6 .scan,.wb .paused .scan{animation-play-state:paused;opacity:0}
+@keyframes sc{from{top:-18px}to{top:124px}}
+.wb .flow{color:var(--faint);width:18px;height:18px}
+.wb .tbl{width:300px;border-radius:var(--r-md);background:var(--bg);border:0.5px solid var(--line2);overflow:hidden}
+.wb .th,.wb .tr{display:grid;grid-template-columns:1.4fr 1fr 0.6fr;gap:8px;padding:0 12px;align-items:center;font-size:11px;line-height:16px}
+.wb .th{height:30px;color:var(--faint);border-bottom:0.5px solid var(--line)}
+.wb .tb{height:156px}
+.wb .tr{height:26px;opacity:0;transform:translateY(6px);transition:opacity var(--t2) var(--es),transform var(--t3) var(--sp)}
+.wb .tr span:last-child,.wb .th span:last-child{text-align:right}
+.wb .tf{display:flex;justify-content:space-between;padding:8px 12px;border-top:0.5px solid var(--line)}
+.wb .al.p1 .tr:nth-child(-n+1),.wb .al.p2 .tr:nth-child(-n+2),.wb .al.p3 .tr:nth-child(-n+3),.wb .al.p4 .tr:nth-child(-n+4),.wb .al.p5 .tr:nth-child(-n+5),.wb .al.p6 .tr:nth-child(-n+6){opacity:1;transform:none}
+/* ---------- Demo: Delivery Board ---------- */
+.wb .db{position:relative;width:520px}
+.wb .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb .cl{border-radius:var(--r-md);background:var(--tint);padding:10px;display:flex;flex-direction:column;gap:8px;height:220px}
+.wb .cl .mi i{font-style:normal;color:var(--mut);margin-left:4px}
+.wb .gh{height:44px;border-radius:var(--r-sm);border:0.5px dashed var(--line2)}
+.wb .mv{position:absolute;top:34px;left:10px;width:calc((100% - 16px)/3 - 20px);height:58px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform var(--t3) var(--sp)}
+.wb .db.c1 .mv{transform:translateX(calc(100% + 28px))}
+.wb .db.c2 .mv{transform:translateX(calc(200% + 56px))}
+.wb .mt{font-size:12px;font-weight:500}
+.wb .ms{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.wb .sd{width:6px;height:6px;border-radius:var(--r-pill);background:var(--faint);transition:background var(--t2) var(--es)}
+.wb .db.c1 .sd{background:var(--warn)}.wb .db.c2 .sd{background:var(--live)}
+/* ---------- Demo: Design System ---------- */
+.wb .ds{display:flex;flex-direction:column;align-items:center;gap:24px}
+.wb .cmp{position:relative;padding:32px 40px;border-radius:var(--r-md);border:0.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;min-width:260px}
+.wb .tok{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--sf)}
+.wb .bt{height:40px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font-size:16px;font-weight:500;transition:all var(--t3) var(--sp)}
+.wb .ds.v0 .bt{background:var(--act);color:var(--on)}
+.wb .ds.v1 .bt{background:var(--tint);color:var(--ink)}
+.wb .ds.v2 .bt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--line2)}
+.wb .ds.v3 .bt{height:32px;padding:0 12px;font-size:13px;background:var(--act);color:var(--on)}
+.wb .vs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .vs span{height:24px;padding:0 12px;border-radius:var(--r-pill);display:flex;align-items:center;font-size:11px;color:var(--faint);transition:background var(--t2) var(--es),color var(--t2) var(--es)}
+.wb .ds.v0 .vs span:nth-child(1),.wb .ds.v1 .vs span:nth-child(2),.wb .ds.v2 .vs span:nth-child(3),.wb .ds.v3 .vs span:nth-child(4){background:var(--bg);color:var(--acl)}
+/* ---------- Contact ---------- */
+.wb .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 32px}
+.wb .ctl2{display:flex;flex-direction:column;gap:8px}
+.wb .cth{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px}
+.wb .cta .ui{max-width:480px}
+.wb .rec{display:inline-block;margin-top:8px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .rec:hover{color:var(--acl)}
+/* ---------- Footer ---------- */
+.wb footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-size:12px;line-height:16px;color:var(--faint)}
+.wb footer a{text-decoration:none;color:var(--mut);transition:color var(--t1) var(--es)}.wb footer a:hover{color:var(--acl)}
+@media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
+
+
+/* ---------- Case study layer (same tokens, same scale) ---------- */
+.wb .cs1{padding:64px 32px 48px;text-align:left;align-items:flex-start}
+.wb .part{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;font-size:11px;line-height:16px;color:var(--faint)}
+.wb .part .qlb{color:var(--ink);font-weight:500}
+.wb .h1{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px;margin-top:16px;max-width:560px}
+.wb .meta{display:grid;grid-template-columns:auto auto 1fr;gap:0;margin-top:32px;padding:16px 0;border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line);align-self:stretch}
+.wb .meta dt{font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
+.wb .meta dd{font-size:13px;line-height:20px;margin-top:4px;color:var(--ink);white-space:nowrap}
+.wb .meta>div{padding-right:16px}
+.wb .meta>div:last-child{padding-right:0}
+.wb .meta>div+div{padding-left:16px;border-left:0.5px solid var(--line)}
+.wb .nda{margin-top:12px}
+.wb .p{font-size:16px;line-height:24px;color:var(--mut)}
+.wb .p+.p,.wb .p+.bl,.wb .bl+.p,.wb .bl+.so,.wb .so+.p,.wb .p+.own,.wb .own+.bl{margin-top:16px}
+.wb .ld{color:var(--ink)}
+.wb .cs1 .ld{margin-top:32px}
+.wb strong{font-weight:500;color:var(--ink)}
+.wb em{font-style:normal}
+.wb .il{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color var(--t1) var(--es),text-decoration-color var(--t1) var(--es)}
+.wb .il:hover{color:var(--acl);text-decoration-color:currentColor}
+/* the result: the one number interviewers look for */
+.wb .big{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:24px;padding:24px;border:0.5px solid var(--line2);border-radius:var(--r-md)}
+.wb .big.sm{margin-top:0;margin-bottom:24px}
+.wb .bx{display:flex;flex-direction:column;gap:4px}
+.wb .bx.on{text-align:right}
+.wb .bn{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px;color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.wb .bx.on .bn{color:var(--live);text-decoration:none}
+.wb .ba{width:16px;height:16px;color:var(--faint)}
+.wb .bs{grid-column:1/-1;padding-top:16px;border-top:0.5px solid var(--line);color:var(--mut)}
+/* sections */
+.wb .cs{padding:48px 32px;scroll-margin-top:56px}
+.wb .part2{padding:24px 32px;background:var(--sf);scroll-margin-top:56px}
+.wb .eb{font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.wb .h2{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;margin-bottom:16px}
+.wb .h3{font-size:16px;line-height:24px;font-weight:500}
+.wb .h4{font-size:13px;line-height:20px;font-weight:500;margin-bottom:8px}
+.wb .dn{color:var(--faint);margin-right:4px}
+.wb .so{margin-top:24px;padding:12px 16px;border-left:2px solid var(--ink);font-size:16px;line-height:24px}
+/* insight */
+.wb .ins{font-size:20px;line-height:28px;letter-spacing:-0.3px;padding:24px;background:var(--tint);border-radius:var(--r-md);margin-bottom:24px}
+.wb .cs:not(#research) .ins{margin-bottom:0}
+.wb .ins strong{font-weight:500}
+/* lists */
+.wb .bl{list-style:none;display:flex;flex-direction:column;gap:8px}
+.wb .bl li{position:relative;padding-left:24px;font-size:16px;line-height:24px;color:var(--mut)}
+.wb .bl li::before{content:"";position:absolute;left:4px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.wb .bl.src li{padding:12px 0 12px 0;border-top:0.5px solid var(--line)}
+.wb .bl.src{gap:0}
+.wb .bl.src li::before{display:none}
+.wb .own{padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-md);display:flex;flex-direction:column;gap:8px}
+.wb .own p{font-size:16px;line-height:24px;color:var(--mut)}
+.wb .own+.p{margin-top:16px}
+.wb .kd{list-style:none;counter-reset:k;display:flex;flex-direction:column}
+.wb .kd li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-top:0.5px solid var(--line);font-size:16px;line-height:24px;color:var(--mut)}
+.wb .kd li::before{content:counter(k,decimal-leading-zero);font-size:11px;line-height:24px;color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .oc,.wb .oc2{list-style:none;display:flex;flex-direction:column;gap:12px}
+.wb .oc li,.wb .oc2 li{display:grid;grid-template-columns:20px 1fr;font-size:16px;line-height:24px;color:var(--mut)}
+.wb .oc li::before,.wb .oc2 li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--live)}
+.wb .oc2+.p{margin-top:24px}
+.wb .bl.oc2 li{padding-left:0}
+.wb .bl.oc2 li::before{position:static;top:auto;left:auto;width:6px;height:6px}
+.wb .ld+.tw{margin-top:16px}
+/* table */
+.wb .tw{overflow-x:auto;border:0.5px solid var(--line2);border-radius:var(--r-sm)}
+.wb .ctab{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
+.wb .ctab th{text-align:left;font-weight:400;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);padding:12px 16px;background:var(--sf)}
+.wb .ctab td{padding:12px 16px;border-top:0.5px solid var(--line);vertical-align:top}
+.wb .ctab td:first-child{color:var(--faint);width:88px}
+.wb .ctab td:nth-child(2){color:var(--mut);width:34%}
+.wb .ctab td:nth-child(3){color:var(--ink);font-weight:500}
+.wb .ctab.wide td:nth-child(3){font-weight:400}
+/* decisions */
+.wb .dec{padding:24px 0;border-top:0.5px solid var(--line);scroll-margin-top:56px}
+.wb .dec:first-of-type{margin-top:24px}
+.wb .drs{display:flex;flex-direction:column;margin-top:12px}
+.wb .dr{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:8px 0;font-size:13px;line-height:20px}
+.wb .dk{color:var(--faint)}
+.wb .dv{color:var(--mut)}
+.wb .dr.to{margin-top:8px;padding:8px 12px;grid-template-columns:124px 1fr;background:var(--tint);border-radius:var(--r-btn)}
+.wb .dr.to .dk{color:var(--ink);font-weight:500}
+.wb .dr.to .dv{color:var(--ink)}
+.wb .tgl{list-style:none;display:flex;flex-direction:column;gap:8px}
+.wb .tgl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wb .tg{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--r-btn);font-size:12px;line-height:16px;background:var(--tint);color:var(--mut);white-space:nowrap}
+.wb .tg::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
+.wb .tg.g::before{background:var(--live)}
+.wb .tg.w::before{background:var(--warn)}
+.wb .sub{margin-top:24px;padding:24px;background:var(--sf);border-radius:var(--r-md)}
+.wb .sub .p,.wb .sub .bl li{font-size:13px;line-height:20px}
+.wb .sub .bl li::before{top:8px}
+.wb .qs{list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.wb .qs li{counter-increment:q;font-size:13px;line-height:20px;display:flex;flex-direction:column;gap:8px}
+.wb .qs li>strong::before{content:counter(q) ". ";color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .ch{display:flex;flex-wrap:wrap;gap:8px}
+.wb .ch span{padding:4px 8px;border:0.5px solid var(--line2);border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut)}
+.wb .fn{margin-top:16px}
+/* pictures (depicted UI, made-up data) */
+.wb .pic{margin-top:24px}
+.wb .pic figcaption{margin-top:8px}
+.wb .stage{padding:24px;border:0.5px solid var(--line2);border-radius:var(--r-md);background:var(--bg);display:flex;justify-content:center}
+.wb .qcard{width:100%;max-width:400px;padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf)}
+.wb .qtop{display:flex;align-items:center;gap:8px}
+.wb .ai{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:var(--r-btn);background:var(--act);color:var(--on);font-size:10px;font-weight:600}
+.wb .skip{margin-left:auto}
+.wb .qq{font-size:13px;line-height:20px;font-weight:500;margin-top:12px}
+.wb .qa{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.wb .ans{padding:8px 10px;border:0.5px solid var(--line2);border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut);background:var(--bg)}
+.wb .ans.on{border-color:var(--act);color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--act)}
+.wb .qdots{display:flex;gap:4px;margin-top:12px}
+.wb .qdots i{width:16px;height:3px;border-radius:2px;background:var(--line2)}
+.wb .qdots i.on{background:var(--ink)}
+.wb .rv{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:stretch}
+.wb .rl,.wb .sp{border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf);padding:12px;display:flex;flex-direction:column;gap:6px}
+.wb .rh,.wb .sph{display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:0.5px solid var(--line)}
+.wb .ri{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:6px 8px;border-radius:var(--r-btn);font-size:12px;line-height:16px}
+.wb .ri .tg{height:20px;font-size:11px;padding:0 6px}
+.wb .ri.sel{background:var(--tint);box-shadow:inset 2px 0 0 var(--warn)}
+.wb .why{grid-column:1/-1}
+.wb .rb{display:flex;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:6px}
+.wb .pb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-btn);font-size:12px;line-height:16px;background:var(--tint);color:var(--ink)}
+.wb .pb svg{width:12px;height:12px}
+.wb .pb.pri{background:var(--act);color:var(--on)}
+.wb .spl{display:flex;flex-direction:column;gap:7px;padding:6px 4px}
+.wb .spl i{display:block;height:4px;border-radius:2px;background:var(--line2);width:92%}
+.wb .spl i.s{width:64%}
+.wb .spl i.t{width:40%;height:6px;background:var(--faint);opacity:.5}
+.wb .spl i.hl{background:color-mix(in srgb,var(--warn) 55%,transparent);outline:3px solid color-mix(in srgb,var(--warn) 18%,transparent)}
+.wb .cite{margin-top:auto}
+.wb .lk{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0}
+.wb .lkc{display:flex;flex-direction:column;gap:2px;padding:12px;border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf);font-size:12px;line-height:16px}
+.wb .lkc b{font-weight:500}
+.wb .lkm{display:flex;align-items:center}
+.wb .lkm .ln{flex:1;height:0;border-top:1px dashed var(--faint)}
+.wb .lkb{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--ink)}
+.wb .lkb svg{width:12px;height:12px}
+.wb .lkf{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.wb .off{opacity:.6}
+
+/* way back */
+.wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .hn:hover{color:var(--acl)}
+.wb .back{display:inline-flex;align-items:center;gap:8px;height:32px;margin-left:-8px;padding:0 8px;border-radius:var(--r-btn);font-size:13px;line-height:20px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es),background var(--t1) var(--es)}
+.wb .back:hover{color:var(--acl);background:var(--tint)}
+.wb .back svg{transition:transform var(--t1) var(--es)}
+.wb .back:hover svg{transform:translateX(-2px)}
+.wb .hbar .hl:has(.back){gap:16px}
+.wb .hsep{width:0.5px;height:16px;background:var(--line2)}
+@media (max-width:600px){.wb .hbar .clk{display:none}}
+.wb .crumb{display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:13px;line-height:20px;color:var(--ink)}
+.wb .crumb a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color var(--t1) var(--es),text-decoration-color var(--t1) var(--es)}
+.wb .crumb a:hover{color:var(--acl);text-decoration-color:currentColor}
+.wb .crumb .sep{color:var(--faint)}
+.wb .ld+.wf{margin-top:24px}
+/* workflow as a step rail */
+.wb .wf{list-style:none;position:relative;display:flex;flex-direction:column;gap:24px}
+.wb .wf::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--line2)}
+.wb .wf>li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:16px}
+.wb .wfn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);font-size:11px;line-height:16px;color:var(--mut)}
+.wb .wfs{display:block;font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
+.wb .wfr{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:13px;line-height:20px}
+.wb .wfr+.wfr{margin-top:4px}
+.wb .wft{font-size:11px;line-height:20px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
+.wb .wfr.v1>span:last-child{color:var(--faint)}
+.wb .wfr.v2>span:last-child{color:var(--ink)}
+/* folded decisions */
+.wb .dec{padding:0}
+.wb .dec .h3{font:inherit}
+.wb .dhd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:24px 1fr 24px;align-items:start;gap:4px 8px;padding:16px 0;border-radius:var(--r-btn)}
+.wb .dhd .dn{font-size:16px;line-height:24px}
+.wb .dtl{font-size:16px;line-height:24px;font-weight:500;transition:color var(--t1) var(--es)}
+.wb .dhd:hover .dtl,.wb .dhd:hover .chev{color:var(--acl)}
+.wb .chev{width:16px;height:16px;margin:4px 0 0 8px;color:var(--faint)}
+.wb .dec .cu{display:none}.wb .dec.open .cu{display:inline}.wb .dec.open .cd{display:none}
+.wb .dto{grid-column:2/3;display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:20px;color:var(--ink)}
+.wb .dtk{flex:none;height:20px;padding:0 8px;border-radius:var(--r-btn);background:var(--tint);font-size:11px;line-height:20px;letter-spacing:0.06em;text-transform:uppercase;color:var(--mut)}
+.wb .dbody{padding:0 0 24px 32px}
+.wb .dec:not(.open) .dbody{display:none}
+html.kbd .wb .dhd:focus-visible{outline:2px solid var(--act);outline-offset:4px}
+/* next case study */
+.wb .nx{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:32px}
+.wb .nx .eb{margin:0}
+.wb .nxt{display:inline-flex;align-items:center;gap:8px;font-size:20px;line-height:28px;font-weight:500;transition:color var(--t1) var(--es)}
+.wb .nxt svg{width:16px;height:16px;transition:transform var(--t1) var(--es)}
+.wb .nx:hover .nxt{color:var(--acl)}.wb .nx:hover .nxt svg{transform:translateX(4px)}
+.wb .gl{margin-top:24px;display:flex;flex-direction:column}
+.wb .gl>div{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:12px 0;border-top:0.5px solid var(--line)}
+.wb .gl>div:last-child{border-bottom:0.5px solid var(--line)}
+.wb .gl dt{font-size:11px;line-height:24px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
+.wb .gl dd{font-size:16px;line-height:24px;color:var(--ink)}
+@media (max-width:600px){.wb .gl>div{grid-template-columns:1fr;gap:4px}}
+.wb .wia{margin-top:24px}
+.wb .wia .eb{margin-bottom:8px}
+/* sections share the Home's shell: header row 16/32 + body 48/32 */
+.wb .cs2{scroll-margin-top:56px}
+.wb .cs2 .hd{border-bottom:0.5px solid var(--line)}
+.wb .csb{padding:32px 32px 48px}
+.wb .sub.v1{scroll-margin-top:72px}
+.wb .big,.wb .gl,.wb .wia{align-self:stretch}
+.wb .sflow{margin-top:24px}
+.wb .sflow .wfs{font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
+.wb .wfd{margin-top:12px}
+.wb .wfd .dec{border-top:0.5px solid var(--line)}
+.wb .wfd .dec:last-child{border-bottom:0.5px solid var(--line)}
+.wb .wfd .dec:first-of-type{margin-top:0}
+.wb .wfd .dhd{grid-template-columns:1fr 24px}
+.wb .wfd .dto{grid-column:1/2}
+.wb .wfd .dbody{padding:0 0 24px}
+.wb .dlb{display:block;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
+.wb .oc2{margin-top:0}
+.wb .nxs{margin-top:48px;padding-top:32px;border-top:0.5px solid var(--line);scroll-margin-top:72px}
+.wb .h3n{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;margin-bottom:16px}
+.wb .cover{margin-top:24px;align-self:stretch}
+.wb .win{border:0.5px solid var(--line2);border-radius:var(--r-md);background:var(--sf);overflow:hidden}
+.wb .wbar{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-bottom:0.5px solid var(--line)}
+.wb .dots{display:flex;gap:6px}.wb .dots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.wb .wprog{margin-left:auto}
+.wb .wgrid{display:grid;grid-template-columns:184px 1fr}
+.wb .wsec{padding:12px;border-right:0.5px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.wb .wlab{margin-bottom:6px}
+.wb .ws{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;white-space:nowrap;border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut)}
+.wb .ws .num{color:var(--faint)}
+.wb .ws span:first-child{overflow:hidden;text-overflow:ellipsis}
+.wb .wmain .ri .rn{white-space:nowrap}
+.wb .ws.on{background:var(--tint);color:var(--ink)}
+.wb .wmain{padding:12px;background:var(--bg)}
+.wb .wmain .rv{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.wb .v1s{justify-content:stretch}
+.wb .v1w{width:100%;display:flex;flex-direction:column;gap:12px;filter:grayscale(1);opacity:.85}
+.wb .v1steps{display:flex;gap:4px}
+.wb .v1steps span{flex:1;padding:6px 8px;border-radius:var(--r-btn);background:var(--tint);font-size:11px;line-height:16px;color:var(--faint);text-align:center}
+.wb .v1steps span.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--faint)}
+.wb .v1up{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb .v1f{display:flex;flex-direction:column;gap:2px;padding:12px;border:0.5px dashed var(--line2);border-radius:var(--r-sm);font-size:12px;line-height:16px}
+.wb .v1f b{font-weight:500}
+.wb .v1f.ok{border-style:solid;background:var(--sf)}
+.wb .v1wait{display:flex;align-items:center;gap:8px;padding:12px;border-radius:var(--r-sm);background:var(--sf)}
+.wb .v1sp{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--faint)}
+.wb .bl+.pic{margin-top:24px}
+.wb .cgrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wb .cgrid.nx2{grid-template-columns:repeat(2,1fr)}
+.wb .cgrid li{display:flex;flex-direction:column;gap:4px;padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-md);font-size:13px;line-height:20px;color:var(--mut)}
+.wb .cgrid li b{font-size:13px;line-height:20px;font-weight:500;color:var(--ink)}
+.wb .ins+.cgrid{margin-top:0}
+.wb .own+.cgrid,.wb .ld+.cgrid{margin-top:16px}
+.wb .cgrid+.so{margin-top:24px}
+.wb .wfb>.pic{margin:12px 0 0}
+@media (max-width:760px){.wb .cgrid{grid-template-columns:1fr 1fr}.wb .wgrid{grid-template-columns:1fr}.wb .wsec{display:none}}
+@media (max-width:600px){.wb .cgrid,.wb .cgrid.nx2{grid-template-columns:1fr}.wb .wmain .rv{grid-template-columns:1fr}.wb .v1up{grid-template-columns:1fr}}
+.wb .ph .phb{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r-md);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--tint) 12px 13px)}
+.wb .phl{text-transform:uppercase;letter-spacing:0.12em}
+.wb .pht{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+.wb .phd{font-size:13px;line-height:20px;color:var(--mut);max-width:440px}
+.wb .pic+.pic{margin-top:16px}
+/* hero rhythm: 48 between groups, 32 inside the intro group, 16/8 for pairs */
+.wb .cs1 .h1{margin-top:0}
+.wb .cs1 .wia{margin-top:32px}
+.wb .cs1 .meta{margin-top:32px}
+.wb .cs1 .nda{margin-top:8px}
+.wb .cs1 .ld{margin-top:48px}
+.wb .cs1 .big{margin-top:16px}
+.wb .cs1 .cover{margin-top:32px}
+.wb .cs1 .cover+.wia{margin-top:48px}
+.wb .cs1 .gl{margin-top:48px}
+.wb .cs1 .pic figcaption{margin-top:8px}
+/* consistency with Home: filled surfaces, no outlines; 20 corners for screens and big cards, 12 for small boxes */
+.wb .h1{font-size:20px;line-height:28px;letter-spacing:-0.3px}
+.wb .big{border:0;background:var(--sf);border-radius:var(--r-lg)}
+.wb .bs{border-top-color:var(--line2)}
+.wb .ph .phb{border:0;background:var(--sf) repeating-linear-gradient(135deg,transparent 0 12px,var(--tint) 12px 13px);border-radius:var(--r-lg)}
+.wb .stage,.wb .win{border:0;background:var(--sf);border-radius:var(--r-lg)}
+.wb .own{border:0;background:var(--sf)}
+.wb .cgrid li{border:0;background:var(--sf)}
+.wb .sub{background:var(--sf);border-radius:var(--r-md)}
+.wb .ins{background:var(--sf)}
+.wb .gl dd{color:var(--mut)}
+/* meta as label/value rows (roomier than 3 tight columns) */
+.wb .cs1 .meta{display:flex;flex-direction:column;gap:0;padding:0;border-bottom:0}
+.wb .cs1 .meta>div{display:grid;grid-template-columns:136px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-left:0;border-bottom:0.5px solid var(--line)}
+.wb .cs1 .meta>div+div{padding-left:0;border-left:0}
+.wb .cs1 .meta dd{margin-top:0;font-size:13px;line-height:20px;white-space:normal}
+.wb .cs1 .nda{margin-top:12px}
+@media (max-width:600px){.wb .cs1 .meta>div{grid-template-columns:1fr;gap:4px}}
+/* meta v5: quiet list (label left, value right, 8px rows, no lines) */
+.wb .cs1 .meta{display:flex;flex-direction:column;gap:8px;padding:0;border:0;margin-bottom:8px}
+.wb .cs1 .meta>div{display:grid;grid-template-columns:96px 1fr;align-items:baseline;gap:16px;padding:0;border:0}
+.wb .cs1 .meta>div+div{padding-left:0;border-left:0}
+.wb .cs1 .meta dd{margin-top:0;font-size:13px;line-height:20px;white-space:normal}
+/* full story opens on demand */
+.wb .full:not(.open){display:none}
+.wb .rfs.open{display:none}
+/* on-this-page nav, outside the 718 frame on wide screens */
+.wb .toc{position:fixed;top:96px;left:calc(50% - 359px - 200px);width:168px;display:flex;flex-direction:column;gap:2px;z-index:5}
+.wb .toc a{font-size:13px;line-height:20px;padding:4px 8px;border-radius:var(--r-btn);color:var(--faint);text-decoration:none;transition:color var(--t1) var(--es),background var(--t1) var(--es)}
+.wb .toc a:hover{color:var(--acl)}
+.wb .toc a:not(.tt){display:flex;align-items:center}
+.wb .toc a:not(.tt)::before{content:"";flex:none;width:0;height:6px;margin-right:0;border-radius:var(--r-pill);background:var(--live);transition:width var(--t2) var(--es),margin var(--t2) var(--es)}
+.wb .toc a.on{color:var(--ink);background:none}
+.wb .toc a.on::before{width:6px;margin-right:8px}
+.wb .toc .tt{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:var(--mut);margin-bottom:48px}
+.wb .toc .tt:hover{color:var(--acl)}
+/* DS audit 2026-12-10: page-level spacing snapped to 4/8 */
+.wb .toc{gap:4px}.wb .dlb{margin-bottom:4px}.wb .tg{gap:8px}
+@media (max-width:600px){.wb .dr{gap:4px}}
+.wb .oc li::before,.wb .oc2 li::before{background:var(--faint)}
+.wb .big.one .bn{color:var(--ink)}
+.wb :focus-visible{border-radius:var(--r-sm)}
+@media (max-width:1120px){.wb .toc{display:none}}
+@media (min-width:1121px){.wb .crumb{display:none}}
+@media (max-width:760px){.wb .meta{grid-template-columns:1fr 1fr}.wb .meta{gap:16px 0}.wb .meta>div+div{padding-left:0;border-left:0}}
+@media (max-width:600px){.wb .meta{grid-template-columns:1fr}.wb .dr{grid-template-columns:1fr;gap:2px}.wb .rv{grid-template-columns:1fr}.wb .big{grid-template-columns:1fr;text-align:left}.wb .bx.on{text-align:left}.wb .ba{transform:rotate(90deg)}.wb .lk{grid-template-columns:1fr}.wb .lkm{height:24px;justify-content:center}.wb .lkm .ln{display:none}}
+
+/* Box rule v2 (no grey boxes): text asides sit on the page with a 2px line on the left */
+.wb .own,.wb .ins,.wb .sub,.wb .quote,.wb .cgrid li{background:none!important;border:0!important;border-radius:0!important;box-shadow:inset 2px 0 0 var(--line2)!important;padding:0 0 0 16px!important}
+.wb .cgrid{gap:24px}
+.wb .ins{margin-bottom:32px}
+.wb .so+.own,.wb .so+.sub,.wb .so+.ins,.wb .so+.quote{margin-top:24px!important}
+
+
+/* shared additions for the other case studies */
+.wb code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.875em;padding:0 4px;border-radius:var(--r-btn);background:var(--tint);color:var(--ink)}
+.wb .nl{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.wb .nl li{counter-increment:n;display:grid;grid-template-columns:24px 1fr;font-size:16px;line-height:24px;color:var(--mut)}
+.wb .nl li::before{content:counter(n);font-size:13px;line-height:24px;color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .dv .nl{margin-top:8px;gap:4px}.wb .dv .nl li{font-size:inherit;line-height:inherit}
+.wb .p+.nl,.wb .nl+.so,.wb .nl+.p,.wb .tw+.p,.wb .p+.tw,.wb .tw+.so,.wb .bl+.tw,.wb .tw+.bl,.wb .tw+.ins,.wb .p+.ins,.wb .bl+.ins,.wb .ins+.tw,.wb .ins+.p,.wb .tw+.h4x,.wb .p+.h4x,.wb .bl+.h4x,.wb .h4x+.tw{margin-top:16px}
+.wb .h4x{font-size:16px;line-height:24px;font-weight:500;color:var(--ink);margin-top:24px}
+.wb .dv .tw{margin-top:8px}.wb .dv .p{font-size:inherit;line-height:inherit}
+.wb .big.one{grid-template-columns:1fr}.wb .big.one .bx.on{text-align:left}
+.wb .big.one .bn{font-size:20px;line-height:28px}
+.wb .quote{margin-top:16px;padding:24px;border-radius:var(--r-md);background:var(--sf)}
+.wb .quote p{font-size:20px;line-height:28px;letter-spacing:-0.3px;color:var(--ink)}
+.wb .quote footer{display:block;padding:0;margin-top:12px;font-size:13px;line-height:20px;color:var(--faint);text-align:left}
+.wb .sflow+.so,.wb .sflow+.sub,.wb .sflow+.p{margin-top:24px}
+.wb .ctab.w1 td:first-child{width:36%}.wb .ctab.w1 td:nth-child(2){width:16%}
+.wb .p+.h4x+.wfd,.wb .h4x+.wfd{margin-top:8px}
+.wb .quote+.tw,.wb .p+.dec{margin-top:16px}
+/* phone: tables become stacked rows, each value under its own label */
+@media (max-width:600px){
+.wb .ctab thead{display:none}
+.wb .ctab,.wb .ctab tbody,.wb .ctab tr,.wb .ctab td{display:block;width:auto!important}
+.wb .ctab tr{padding:12px 16px;border-top:0.5px solid var(--line)}
+.wb .ctab tbody tr:first-child{border-top:0}
+.wb .ctab td{padding:0;border:0}
+.wb .ctab td+td{margin-top:8px}
+.wb .ctab td:first-child{color:var(--ink);font-weight:500}
+.wb .ctab td+td::before{content:attr(data-label);display:block;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:4px}
+}
+.wb .tw+.h4x{margin-top:32px}
+
+/* ---- DS live clips ---- */
+.wb .clip{margin-top:24px;padding:24px;border-radius:var(--r-lg);background:var(--sf)}
+.wb .clip figcaption{margin-top:12px;font-size:12px;line-height:16px;color:var(--faint)}
+.wb:not(.light) .clip .ds{filter:brightness(.92)}
+.wb figure.clip{width:100%;box-sizing:border-box}
+.ds{width:100%;--io:cubic-bezier(.65,0,.35,1);--y:#ffc21a;--y2:#f5b400;--ln:#e7e7e7;--mu:#6b6b6b;--fa:#a3a3a3;
+  --ok:#15803d;--okb:#ecfdf3;--okl:#bbf7d0;--nc:#c2410c;--ncb:#fff7ed;--ncl:#fed7aa;--sg:#0f766e;--sgb:#f0fdfa;--sgl:#99f6e4;--rd:#b91c1c;
+  container-type:inline-size;text-align:left;color:#111;font-family:Inter,'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.ds .d-st{font-size:calc(100cqw / 60);line-height:1.4;width:100%;max-width:none;margin:0}
+.ds .d-st>.d-win{width:100%}
+.ds .d-mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+.ds *{box-sizing:border-box}
+/* window */
+.ds .d-win{background:#fff;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden}
+.ds .d-bar{display:flex;align-items:center;gap:.8em;height:3.6em;padding:0 1.4em;border-bottom:.1em solid var(--ln);background:#fafafa;font-size:1.2em;font-weight:500}
+.ds .d-bar .d-sq{width:1.4em;height:1.4em;border-radius:.35em;background:var(--y)}
+.ds .d-bar small{margin-left:auto;font-size:.85em;color:var(--fa);font-weight:400}
+.ds .d-btn{display:inline-flex;align-items:center;gap:.5em;height:2.6em;padding:0 1.1em;border-radius:.6em;font-size:1.1em;font-weight:500;border:.1em solid var(--ln);background:#fff;color:#111;white-space:nowrap}
+.ds .d-btn.d-pr{background:var(--y);border-color:var(--y2)}
+.ds .d-btn.d-dg{background:var(--rd);border-color:var(--rd);color:#fff}
+.ds .d-btn.d-gh{border-color:transparent;background:none;color:var(--mu)}
+.ds .d-pill{display:inline-flex;align-items:center;gap:0;height:2em;padding:0 .8em;border-radius:1em;font-size:1em;font-weight:500;border:.1em solid;white-space:nowrap}
+.ds .d-pill::before{content:none}
+.ds .d-ok{color:var(--ok);background:var(--okb);border-color:var(--okl)}
+.ds .d-nc{color:var(--nc);background:var(--ncb);border-color:var(--ncl)}
+.ds .d-sg{color:var(--sg);background:var(--sgb);border-color:var(--sgl)}
+.ds .d-dr{color:#737373;background:#fff;border-color:var(--ln)}
+.ds .d-spin{width:1em;height:1em;border-radius:50%;border:.18em solid rgba(0,0,0,.2);border-top-color:#111;animation:dspin .8s linear infinite}
+@keyframes dspin{to{transform:rotate(360deg)}}
+
+/* 1. themes: same screen, light and dark, filters play */
+.ds.d-th .d-st{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+.ds.d-th .d-body{padding:1.6em}
+.ds.d-th .d-hd{display:flex;align-items:center;gap:.8em}
+.ds.d-th .d-hd b{font-size:1.6em;font-weight:600;letter-spacing:-.02em}
+.ds.d-th .d-hd .d-btn{font-size:1em}
+.ds.d-th .d-hd .d-pr{margin-left:auto;animation:dpress 9s var(--io) infinite}
+@keyframes dpress{0%,88%,100%{transform:none}91%{transform:scale(.95)}94%{transform:none}}
+.ds.d-th .d-tabs{display:flex;gap:.4em;margin:1.4em 0 1em}
+.ds.d-th .d-tabs span{padding:.45em .9em;border-radius:.6em;font-size:1em;color:var(--mu);border:.1em solid transparent;animation:dtab 9s var(--io) infinite}
+.ds.d-th .d-tabs span:nth-child(2){animation-delay:-6s}.ds.d-th .d-tabs span:nth-child(3){animation-delay:-3s}
+@keyframes dtab{0%,30%{background:#f3f3f3;border-color:var(--ln);color:#111}34%,96%{background:transparent;border-color:transparent;color:var(--mu)}100%{background:#f3f3f3;border-color:var(--ln);color:#111}}
+.ds.d-th .d-row{display:grid;grid-template-columns:1fr 3em auto;align-items:center;gap:.8em;height:3.4em;border-top:.1em solid var(--ln);font-size:1.05em;transition:opacity .3s}
+.ds.d-th .d-row .d-mono{color:var(--mu);font-size:.95em}
+.ds.d-th .d-row .d-pill{font-size:.9em}
+.ds.d-th .d-row.r{animation:dready 9s var(--io) infinite}
+.ds.d-th .d-row.n{animation:dneed 9s var(--io) infinite}
+@keyframes dready{0%,31%{opacity:1}35%,63%{opacity:.18}67%,100%{opacity:1}}
+@keyframes dneed{0%,64%{opacity:1}68%,96%{opacity:.18}100%{opacity:1}}
+.ds.d-th .d-dk{background:#0b0b0b;border-color:#262626;color:#f5f5f5}
+.ds.d-th .d-dk .d-bar{background:#141414;border-color:#262626}
+.ds.d-th .d-dk .d-row{border-color:#262626}
+.ds.d-th .d-dk .d-btn{background:#0b0b0b;border-color:#333;color:#f5f5f5}
+.ds.d-th .d-dk .d-btn.d-pr{background:var(--y);border-color:var(--y2);color:#111}
+.ds.d-th .d-dk .d-tabs span{animation-name:dtabk}
+@keyframes dtabk{0%,30%{background:#1f1f1f;border-color:#333;color:#fff}34%,96%{background:transparent;border-color:transparent;color:#8a8a8a}100%{background:#1f1f1f;border-color:#333;color:#fff}}
+.ds.d-th .d-dk .d-ok{color:#4ade80;background:rgba(34,197,94,.1);border-color:rgba(74,222,128,.3)}
+.ds.d-th .d-dk .d-nc{color:#fb923c;background:rgba(249,115,22,.1);border-color:rgba(251,146,60,.35)}
+
+/* 2. audit: many versions collapse into one named part */
+.ds.d-au .d-st{display:grid;grid-template-columns:1fr 1fr;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden;background:#fff}
+.ds.d-au .d-c{padding:2em}
+.ds.d-au .d-c+.d-c{border-left:.1em solid var(--ln);background:#fafafa}
+.ds.d-au h5{margin:0 0 1.4em;font-size:1.5em;font-weight:600}
+.ds.d-au .d-lb{display:block;font-size:1.05em;color:var(--mu);margin:1.6em 0 .7em}
+.ds.d-au .d-lb:first-of-type{margin-top:0}
+.ds.d-au .d-vs{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.ds.d-au .d-vs>*{animation:dwob 6s var(--io) infinite}
+.ds.d-au .d-vs>*:nth-child(2){animation-delay:.15s}.ds.d-au .d-vs>*:nth-child(3){animation-delay:.3s}.ds.d-au .d-vs>*:nth-child(4){animation-delay:.45s}.ds.d-au .d-vs>*:nth-child(5){animation-delay:.6s}
+@keyframes dwob{0%,10%,30%,100%{transform:none}15%{transform:translateY(-.15em) rotate(-1.2deg)}22%{transform:translateY(.1em) rotate(1deg)}}
+.ds.d-au .d-g{width:3.2em;height:3.2em;border-radius:.6em;border:.1em solid}
+.ds.d-au .d-one{display:flex;align-items:center;gap:.9em;opacity:0;animation:done 6s var(--io) infinite}
+.ds.d-au .d-one:nth-of-type(2){animation-delay:.25s}.ds.d-au .d-one:nth-of-type(3){animation-delay:.5s}
+.ds.d-au .d-one code{font-family:'Geist Mono',ui-monospace,monospace;font-size:1.1em;color:#333;white-space:nowrap}
+@keyframes done{0%,30%{opacity:0;transform:translateX(-1em)}42%,92%{opacity:1;transform:none}100%{opacity:0}}
+.ds.d-au .d-one code{clip-path:inset(0 100% 0 0);animation:dtype 6s steps(24) infinite;animation-delay:inherit}
+@keyframes dtype{0%,40%{clip-path:inset(0 100% 0 0)}62%,100%{clip-path:inset(0 0 0 0)}}
+
+/* 3. components: states play */
+.ds.d-co .d-st{display:grid;grid-template-columns:1fr 1fr;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden;background:#fff}
+.ds.d-co .d-cell{padding:1.8em;border-bottom:.1em solid var(--ln);display:flex;flex-direction:column;gap:1em;min-width:0}
+.ds.d-co .d-cell:nth-child(odd){border-right:.1em solid var(--ln)}
+.ds.d-co .d-cell:nth-last-child(-n+2){border-bottom:0}
+.ds.d-co .d-ch{display:flex;justify-content:space-between;gap:1em;font-size:1.1em;font-weight:600}
+.ds.d-co .d-ch small{font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;font-size:.85em;color:var(--fa)}
+.ds.d-co .d-r{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.ds.d-co .d-note{font-family:'Geist Mono',ui-monospace,monospace;font-size:.9em;color:var(--mu);border:.1em dashed var(--ln);border-radius:.5em;padding:.5em .7em}
+/* button: Save -> Saving -> Save */
+.ds.d-co .d-sv{position:relative;display:inline-grid}
+.ds.d-co .d-sv>span{grid-area:1/1}
+.ds.d-co .d-sv>span:nth-child(1){animation:dA 5s steps(1) infinite}
+.ds.d-co .d-sv>span:nth-child(2){opacity:0;animation:dB 5s steps(1) infinite}
+@keyframes dA{0%,39%{opacity:1}40%,79%{opacity:0}80%,100%{opacity:1}}
+@keyframes dB{0%,39%{opacity:0}40%,79%{opacity:1}80%,100%{opacity:0}}
+/* input typing + error */
+.ds.d-co .d-fld{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.ds.d-co .d-fld label{display:block;font-size:1em;font-weight:500;margin-bottom:.4em}
+.ds.d-co .d-in{height:2.8em;border:.1em solid var(--ln);border-radius:.6em;padding:0 .8em;display:flex;align-items:center;font-size:1.05em;overflow:hidden;white-space:nowrap}
+.ds.d-co .d-in.d-f{animation:dfoc 6s var(--io) infinite}
+@keyframes dfoc{0%,8%{border-color:var(--ln);box-shadow:none}12%,60%{border-color:#111;box-shadow:0 0 0 .25em rgba(0,0,0,.08)}66%,100%{border-color:var(--ln);box-shadow:none}}
+.ds.d-co .d-in.d-f span{display:inline-block;clip-path:inset(0 100% 0 0);animation:dtyp 6s steps(8) infinite}
+@keyframes dtyp{0%,12%{clip-path:inset(0 100% 0 0)}40%,100%{clip-path:inset(0 0 0 0)}}
+.ds.d-co .d-in.d-f::after{content:'';width:.1em;height:1.2em;background:#111;margin-left:.1em;animation:dcar 6s steps(1) infinite}
+@keyframes dcar{0%,8%,62%,100%{opacity:0}12%,20%,28%,36%,44%,52%{opacity:1}16%,24%,32%,40%,48%,56%{opacity:0}}
+.ds.d-co .d-in.d-e{animation:derr 6s var(--io) infinite}
+@keyframes derr{0%,62%{border-color:var(--ln)}66%,96%{border-color:var(--rd);box-shadow:0 0 0 .25em rgba(185,28,28,.08)}100%{border-color:var(--ln)}}
+.ds.d-co .d-hint{display:grid;font-size:.95em;margin-top:.4em}
+.ds.d-co .d-hint span{grid-area:1/1}
+.ds.d-co .d-hint .d-em{color:var(--rd);opacity:0;animation:demsg 6s var(--io) infinite}
+.ds.d-co .d-hint .d-hm{color:var(--mu)}
+.ds.d-co .d-hint .d-hm.d-q{animation:dhm 6s var(--io) infinite}
+@keyframes demsg{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes dhm{0%,64%{opacity:1}68%,96%{opacity:0}100%{opacity:1}}
+/* sidebar: active item moves */
+.ds.d-co .d-sb{display:flex;flex-direction:column;gap:.2em;padding:.5em;border:.1em solid var(--ln);border-radius:.8em;background:#fafafa;width:68%}
+.ds.d-co .d-sb span{display:flex;align-items:center;gap:.7em;height:2.6em;padding:0 .8em;border-radius:.6em;font-size:1.05em;color:var(--mu);border:.1em solid transparent;animation:dnav 9s var(--io) infinite}
+.ds.d-co .d-sb span::before{content:'';width:1.1em;height:1.1em;border-radius:.3em;border:.12em solid currentColor;opacity:.7}
+.ds.d-co .d-sb span:nth-child(2){animation-delay:-6s}.ds.d-co .d-sb span:nth-child(3){animation-delay:-3s}
+@keyframes dnav{0%,30%{background:#fff;border-color:var(--ln);color:#111}34%,96%{background:transparent;border-color:transparent;color:var(--mu)}100%{background:#fff;border-color:var(--ln);color:#111}}
+/* table row actions: menu button hover */
+.ds.d-co .d-tb{border:.1em solid var(--ln);border-radius:.7em;overflow:hidden;font-size:1em}
+.ds.d-co .d-tb>div{display:grid;grid-template-columns:1fr auto 2.4em;align-items:center;gap:.6em;height:3em;padding:0 .8em;border-top:.1em solid var(--ln)}
+.ds.d-co .d-tb>div:first-child{border-top:0;color:var(--mu);height:2.6em}
+.ds.d-co .d-tb .d-pill{font-size:.85em}
+.ds.d-co .d-tb i{display:grid;place-items:center;width:2.2em;height:2.2em;border:.1em solid var(--ln);border-radius:.5em;font-style:normal;font-size:.9em;color:var(--mu)}
+.ds.d-co .d-tb>div:nth-child(3) i{animation:dmenu 5s var(--io) infinite}
+@keyframes dmenu{0%,30%,80%,100%{background:#fff;border-color:var(--ln)}40%,70%{background:#f3f3f3;border-color:#bbb;box-shadow:0 0 0 .25em rgba(0,0,0,.06)}}
+.ds.d-co .d-tip{position:relative;align-self:flex-start;font-family:'Geist Mono',ui-monospace,monospace;font-size:.9em;color:#fff;background:#111;border-radius:.4em;padding:.35em .6em;opacity:0;animation:dtip 5s var(--io) infinite}
+@keyframes dtip{0%,36%{opacity:0;transform:translateY(-.3em)}42%,72%{opacity:1;transform:none}80%,100%{opacity:0}}
+/* dialog pops in */
+.ds.d-co .d-dlg{border:.1em solid var(--ln);border-radius:.9em;padding:1.4em;box-shadow:0 1em 2.4em -1em rgba(0,0,0,.18);background:#fff;animation:ddlg 7s var(--io) infinite;transform-origin:50% 60%}
+@keyframes ddlg{0%,6%{opacity:0;transform:scale(.94)}14%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:scale(.97)}}
+.ds.d-co .d-dlg b{display:block;font-size:1.25em}
+.ds.d-co .d-dlg p{margin:.5em 0 1.2em;font-size:1em;color:var(--mu)}
+.ds.d-co .d-dlg .d-r{justify-content:flex-end}
+
+/* 4. spec page: tabs play */
+.ds.d-sp .d-st .d-win{display:grid;grid-template-columns:12em 1fr;grid-template-rows:auto 1fr}
+.ds.d-sp .d-bar{grid-column:1/3}
+.ds.d-sp .d-nav{padding:1.4em 1em;border-right:.1em solid var(--ln);background:#fafafa;display:flex;flex-direction:column;gap:.2em;font-size:1.05em}
+.ds.d-sp .d-nav small{font-size:.9em;color:var(--mu);margin:.4em .6em .3em}
+.ds.d-sp .d-nav small+span{margin-top:0}
+.ds.d-sp .d-nav span{display:flex;justify-content:space-between;align-items:center;height:2.4em;padding:0 .7em;border-radius:.6em;color:var(--fa)}
+.ds.d-sp .d-nav span.d-on{background:#fff;border:.1em solid var(--ln);color:#111}
+.ds.d-sp .d-nav span i{width:.5em;height:.5em;border-radius:50%}
+.ds.d-sp .d-main{padding:2em 1.8em;min-width:0}
+.ds.d-sp .d-tt{display:flex;align-items:center;gap:.8em}
+.ds.d-sp .d-tt b{font-size:1.8em;letter-spacing:-.02em}
+.ds.d-sp .d-sub{margin:.4em 0 1.4em;color:var(--mu);font-size:1.1em}
+.ds.d-sp .d-tabs{position:relative;display:flex;gap:1.8em;border-bottom:.1em solid var(--ln);font-size:1.1em}
+.ds.d-sp .d-tabs span{padding-bottom:.7em;color:var(--mu);animation:dsp 9s var(--io) infinite}
+.ds.d-sp .d-tabs span:nth-child(2){animation-delay:-6s}.ds.d-sp .d-tabs span:nth-child(3){animation-delay:-3s}
+@keyframes dsp{0%,30%{color:#111;box-shadow:inset 0 -.2em 0 #111}34%,96%{color:var(--mu);box-shadow:none}100%{color:#111;box-shadow:inset 0 -.2em 0 #111}}
+.ds.d-sp .d-pn{position:relative;margin-top:1.6em;height:17em}
+.ds.d-sp .d-pn>div{position:absolute;inset:0;opacity:0;animation:dpn 9s var(--io) infinite}
+.ds.d-sp .d-pn>div:nth-child(2){animation-delay:-6s}.ds.d-sp .d-pn>div:nth-child(3){animation-delay:-3s}
+@keyframes dpn{0%{opacity:0;transform:translateY(.6em)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-.3em)}}
+.ds.d-sp .d-demo{display:flex;justify-content:center;gap:.7em;padding:1.6em;border:.1em solid var(--ln);border-radius:.8em;background:repeating-conic-gradient(#f6f6f6 0 25%,#fff 0 50%) 0 0/1.6em 1.6em}
+.ds.d-sp .d-dd{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-top:1em}
+.ds.d-sp .d-dd>div{border:.1em solid var(--ln);border-radius:.8em;overflow:hidden}
+.ds.d-sp .d-dd .d-r{display:flex;justify-content:center;gap:.6em;padding:1.2em;border-bottom:.1em solid var(--ln)}
+.ds.d-sp .d-dd .d-btn{font-size:.95em;padding:0 .8em}
+.ds.d-sp .d-dd p{margin:0;padding:.8em 1em;font-size:1em;color:var(--mu)}
+.ds.d-sp .d-dd p b{margin-right:.4em}
+.ds.d-sp .d-props{width:100%;border-collapse:collapse;font-size:1em}
+.ds.d-sp .d-props td,.ds.d-sp .d-props th{text-align:left;white-space:nowrap;padding:.75em .6em;border-bottom:.1em solid var(--ln);font-weight:400}
+.ds.d-sp .d-props th{color:var(--mu);font-size:.95em}
+.ds.d-sp .d-props td:last-child,.ds.d-sp .d-props th:last-child{text-align:right}
+.ds.d-sp .d-props td:first-child{font-family:'Geist Mono',ui-monospace,monospace}
+.ds.d-sp .d-props td:nth-child(2){font-family:'Geist Mono',ui-monospace,monospace;color:var(--mu)}
+.ds.d-sp .d-ck{display:flex;flex-direction:column;gap:.9em;font-size:1.1em}
+.ds.d-sp .d-ck span{display:flex;align-items:center;gap:.8em}
+.ds.d-sp .d-ck span::before{content:'✓';display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:.4em;background:var(--okb);color:var(--ok);font-size:.85em;font-weight:700;transform:scale(0);animation:dck 9s var(--io) infinite;animation-delay:inherit}
+.ds.d-sp .d-ck span:nth-child(1){animation-delay:-3s}
+.ds.d-sp .d-pn>div:nth-child(3) .d-ck span:nth-child(1)::before{animation-delay:-2.7s}
+.ds.d-sp .d-pn>div:nth-child(3) .d-ck span:nth-child(2)::before{animation-delay:-2.4s}
+.ds.d-sp .d-pn>div:nth-child(3) .d-ck span:nth-child(3)::before{animation-delay:-2.1s}
+.ds.d-sp .d-pn>div:nth-child(3) .d-ck span:nth-child(4)::before{animation-delay:-1.8s}
+@keyframes dck{0%,4%{transform:scale(0)}10%,30%{transform:scale(1)}34%,100%{transform:scale(0)}}
+
+@media (max-width:600px){.wb .clip{padding:12px}
+ .ds.d-th .d-st{grid-template-columns:1fr}.ds.d-th .d-st{font-size:calc(100cqw / 36)}
+ .ds.d-au .d-st,.ds.d-co .d-st{grid-template-columns:1fr;font-size:calc(100cqw / 36)}
+ .ds.d-au .d-c+.d-c{border-left:0;border-top:.1em solid var(--ln)}
+ .ds.d-co .d-cell:nth-child(odd){border-right:0}.ds.d-co .d-cell:nth-last-child(2){border-bottom:.1em solid var(--ln)}
+ .ds.d-sp .d-st{font-size:calc(100cqw / 44)}.ds.d-sp .d-st .d-win{grid-template-columns:1fr}.ds.d-sp .d-nav{display:none}.ds.d-sp .d-dd{grid-template-columns:1fr}.ds.d-sp .d-pn{height:24em}}
+@media (prefers-reduced-motion:reduce){.ds *,.ds *::before,.ds *::after{animation:none!important}
+ .ds.d-au .d-one{opacity:1}.ds.d-au .d-one code,.ds.d-co .d-in.d-f span{clip-path:none}
+ .ds.d-co .d-sv>span:nth-child(2),.ds.d-sp .d-pn>div:nth-child(2),.ds.d-sp .d-pn>div:nth-child(3),.ds.d-co .d-tip{opacity:0}
+ .ds.d-sp .d-pn>div:nth-child(1){opacity:1}.ds.d-sp .d-tabs span:nth-child(1){color:#111;box-shadow:inset 0 -.2em 0 #111}
+ .ds.d-th .d-tabs span:nth-child(1){background:#f3f3f3;color:#111}.ds.d-co .d-sb span:nth-child(2){background:#fff;color:#111}
+ .ds.d-co .d-hint .d-em{opacity:0}.ds.d-co .d-dlg{opacity:1}.ds.d-sp .d-ck span::before{transform:none}}
+
+.ds .d-cap{display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin-bottom:1em}
+.ds .d-cap b{font-size:1.3em;font-weight:600}
+.ds .d-cap small{font-family:'Geist Mono',ui-monospace,monospace;font-size:1em;color:var(--fa)}
+.ds .d-panel{background:#fff;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden}
+.ds .d-code{background:#0b0b0b;color:#e5e5e5;border-radius:.8em;padding:1.2em 1.4em;font-family:'Geist Mono',ui-monospace,monospace;font-size:1.05em;line-height:1.75;white-space:pre}
+.ds .d-code .k{color:#c4e0a0}.ds .d-code .v{color:#9cb8ff}.ds .d-code .c{color:#7a7a7a}
+.ds .d-code .ln{display:block;margin:0 -.6em;padding:0 .6em;border-radius:.3em}
+
+/* foundations */
+.ds.d-fd .d-st{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden}
+.ds.d-fd .d-c{padding:2em}.ds.d-fd .d-c+.d-c{border-left:.1em solid var(--ln)}
+.ds.d-fd .d-rmp{display:grid;grid-template-columns:repeat(8,1fr);gap:.5em;margin-bottom:1em}
+.ds.d-fd .d-rmp span{display:flex;flex-direction:column;gap:.3em;font-family:'Geist Mono',ui-monospace,monospace;font-size:.9em;color:var(--mu)}
+.ds.d-fd .d-rmp i{display:block;height:3em;border-radius:.5em;box-shadow:inset 0 0 0 .1em rgba(0,0,0,.08)}
+.ds.d-fd .d-rmp .d-500 i{animation:dring 8s var(--io) infinite}
+.ds.d-fd .d-rmp .d-500{color:#111;font-weight:600}
+@keyframes dring{0%,8%{box-shadow:inset 0 0 0 .1em rgba(0,0,0,.08)}14%,70%{box-shadow:0 0 0 .2em #fff,0 0 0 .32em #111}80%,100%{box-shadow:inset 0 0 0 .1em rgba(0,0,0,.08)}}
+.ds.d-fd .d-sem{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-top:1.2em}
+.ds.d-fd .d-sem span{display:flex;align-items:center;gap:.7em;border:.1em solid var(--ln);border-radius:.8em;padding:.7em;white-space:nowrap;font-family:'Geist Mono',ui-monospace,monospace;font-size:.9em;color:#333;overflow-wrap:anywhere;opacity:0;animation:dpop 8s var(--io) infinite}
+.ds.d-fd .d-sem span i{flex:none;width:2.4em;height:2.4em;border-radius:.5em}
+.ds.d-fd .d-sem span:nth-child(2){animation-delay:.2s}.ds.d-fd .d-sem span:nth-child(3){animation-delay:.4s}.ds.d-fd .d-sem span:nth-child(4){animation-delay:.6s}
+@keyframes dpop{0%,16%{opacity:0;transform:translateY(.6em)}26%,90%{opacity:1;transform:none}100%{opacity:0}}
+.ds.d-fd .d-ty{display:grid;grid-template-columns:9em 1fr;align-items:center;min-height:2.8em;border-bottom:.1em solid var(--ln)}
+.ds.d-fd .d-ty:last-of-type{border-bottom:0}
+.ds.d-fd .d-ty small,.ds.d-fd .d-sp2 small{font-family:'Geist Mono',ui-monospace,monospace;font-size:.95em;color:var(--mu);white-space:nowrap}
+.ds.d-fd .d-ty span{white-space:nowrap;opacity:0;animation:dpop 8s var(--io) infinite}
+.ds.d-fd .d-ty:nth-of-type(2) span{animation-delay:.15s}.ds.d-fd .d-ty:nth-of-type(3) span{animation-delay:.3s}.ds.d-fd .d-ty:nth-of-type(4) span{animation-delay:.45s}
+.ds.d-fd .d-sub2{margin-top:1.6em}
+.ds.d-fd .d-sp2{display:grid;grid-template-columns:9em 1fr;align-items:center;height:2.2em}
+.ds.d-fd .d-sp2 i{display:block;height:1em;border-radius:.25em;background:#d4d4d4;transform-origin:left;animation:dgrow 8s var(--io) infinite}
+@keyframes dgrow{0%,20%{transform:scaleX(0)}34%,90%{transform:none}100%{transform:scaleX(0)}}
+.ds.d-fd .d-rad{display:flex;gap:1em}
+.ds.d-fd .d-rad span{display:flex;flex-direction:column;align-items:center;gap:.4em;font-family:'Geist Mono',ui-monospace,monospace;font-size:.95em;color:var(--mu)}
+.ds.d-fd .d-rad i{display:block;width:4em;height:4em;background:#fafafa;border:.1em solid #d4d4d4;border-radius:0;animation:drad 8s var(--io) infinite}
+@keyframes drad{0%,34%{border-radius:0}46%,90%{border-radius:var(--r)}100%{border-radius:0}}
+
+/* names: Figma variables = tokens.json = tokens.css */
+.ds.d-nm .d-st{display:grid;grid-template-columns:1fr;background:#fff;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden}
+.ds.d-nm .d-bar{grid-column:1/-1}
+.ds.d-nm .d-bar .d-dots{display:flex;gap:.4em}.ds.d-nm .d-bar .d-dots i{width:.8em;height:.8em;border-radius:50%;background:#ddd}
+.ds.d-nm .d-vt{font-size:1.05em}
+.ds.d-nm .d-vr{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;height:2.9em;padding:0 1.4em;border-bottom:.1em solid var(--ln);white-space:nowrap}
+.ds.d-nm .d-vr:first-child{color:var(--mu);background:#fafafa}
+.ds.d-nm .d-vr .d-mono{font-size:.95em}
+.ds.d-nm .d-vr em{font-style:normal;display:inline-flex;align-items:center;gap:.5em;font-family:'Geist Mono',ui-monospace,monospace;font-size:.92em;color:#444}
+.ds.d-nm .d-vr em i{width:1.2em;height:1.2em;border-radius:.3em;box-shadow:inset 0 0 0 .1em rgba(0,0,0,.12)}
+.ds.d-nm .d-vr.a{animation:dhlA 8s var(--io) infinite}.ds.d-nm .d-vr.b{animation:dhlB 8s var(--io) infinite}
+@keyframes dhlA{0%,6%,46%,100%{background:transparent}12%,40%{background:#fff8e1}}
+@keyframes dhlB{0%,52%,94%,100%{background:transparent}58%,88%{background:#fff8e1}}
+.ds.d-nm .d-cd{padding:1.4em;background:#fafafa;display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.2em;align-items:start}
+.ds.d-nm .d-cd>div{display:flex;flex-direction:column;gap:.5em}
+.ds.d-nm .d-cd small{font-size:1em;color:var(--mu)}
+.ds.d-nm .ln.a{animation:dclA 8s var(--io) infinite}.ds.d-nm .ln.b{animation:dclB 8s var(--io) infinite}
+@keyframes dclA{0%,8%,46%,100%{background:transparent}14%,40%{background:rgba(255,194,26,.18)}}
+@keyframes dclB{0%,54%,94%,100%{background:transparent}60%,88%{background:rgba(255,194,26,.18)}}
+
+/* colour rules: yellow + status */
+.ds.d-yl .d-st{display:flex;flex-direction:column;gap:1.2em}
+.ds.d-yl .d-two{display:grid;grid-template-columns:1fr 1fr;border-radius:1.2em;overflow:hidden;border:.1em solid var(--ln)}
+.ds.d-yl .d-tm{padding:1.8em;background:#fff;display:flex;flex-direction:column;gap:.9em}
+.ds.d-yl .d-tm.dk{background:#0b0b0b;color:#f5f5f5}
+.ds.d-yl .d-tm>small{font-size:1.1em;color:var(--mu)}.ds.d-yl .d-tm.dk>small{color:#8a8a8a}
+.ds.d-yl .d-yr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em;font-size:1.05em;opacity:0;animation:dpop 9s var(--io) infinite}
+.ds.d-yl .d-yr:nth-of-type(3){animation-delay:.25s}.ds.d-yl .d-yr:nth-of-type(4){animation-delay:.5s}
+.ds.d-yl .d-yr>span:nth-child(2){line-height:1.3}
+.ds.d-yl .d-ct{font-family:'Geist Mono',ui-monospace,monospace;font-size:.95em;padding:.3em .6em;border-radius:.4em;white-space:nowrap;color:#15803d;background:#ecfdf3}
+.ds.d-yl .dk .d-ct{color:#4ade80;background:rgba(34,197,94,.12)}
+.ds.d-yl .d-ct.bad{color:#b91c1c;background:#fef2f2;animation:dshake 9s var(--io) infinite}
+.ds.d-yl .d-ct.hex{color:#555;background:#f3f3f3}
+@keyframes dshake{0%,40%,52%,100%{transform:none}43%{transform:translateX(-.2em)}46%{transform:translateX(.2em)}49%{transform:translateX(-.1em)}}
+.ds.d-yl .dk .d-btn{background:#0b0b0b;border-color:#333;color:#f5f5f5}
+.ds.d-yl .d-btn.d-pr,.ds.d-yl .dk .d-btn.d-pr{background:var(--y);border-color:var(--y2);color:#111}
+.ds.d-yl .d-stt{background:#fff;border:.1em solid var(--ln);border-radius:1.2em;overflow:hidden}
+.ds.d-yl .d-sr{display:grid;grid-template-columns:11em 1fr 5.5em 5.5em;align-items:center;gap:.8em;min-height:3.2em;padding:0 1.4em;border-top:.1em solid var(--ln);font-size:1.05em;animation:dsrow 9s var(--io) infinite}
+.ds.d-yl .d-sr:first-child{border-top:0;color:var(--mu);background:#fafafa;animation:none}
+.ds.d-yl .d-sr:nth-child(3){animation-delay:1s}.ds.d-yl .d-sr:nth-child(4){animation-delay:2s}.ds.d-yl .d-sr:nth-child(5){animation-delay:3s}.ds.d-yl .d-sr:nth-child(6){animation-delay:4s}
+@keyframes dsrow{0%,2%,12%,100%{background:transparent}4%,10%{background:#fafafa}}
+.ds.d-yl .d-sr .d-mono{font-size:.95em;color:#15803d;white-space:nowrap}
+.ds.d-yl .d-sr.br{background:#fffcf0;animation:none}
+.ds.d-yl .d-pill.d-er{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+.ds.d-yl .d-pill.d-bd{color:#8a5d00;background:#fff8e1;border-color:#ffe08a}
+.ds.d-yl .d-ft{padding:1em 1.4em;border-top:.1em solid var(--ln);background:#fafafa;color:var(--mu);font-size:1em}
+
+/* idea to release */
+.ds.d-rl .d-st{background:#fff;border:.1em solid var(--ln);border-radius:1.2em;padding:2.4em 2em 2em;position:relative}
+.ds.d-rl .d-trk{position:absolute;left:10%;right:10%;top:1.5em;height:.3em;background:var(--ln);border-radius:.1em;overflow:hidden}
+.ds.d-rl .d-trk i{display:block;height:100%;background:#111;transform-origin:left;animation:dtrk 10s linear infinite}
+@keyframes dtrk{0%{transform:scaleX(0)}80%,96%{transform:none}100%{transform:scaleX(0)}}
+.ds.d-rl .d-sx{display:grid;grid-template-columns:repeat(5,1fr);gap:.8em;position:relative}
+.ds.d-rl .d-s{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7em}
+.ds.d-rl .d-n{position:relative;z-index:1;width:3em;height:3em;border-radius:50%;display:grid;place-items:center;font-size:1.1em;font-weight:600;background:#fff;border:.15em solid var(--ln);color:var(--mu)}
+.ds.d-rl .d-s b{font-size:1.15em;font-weight:600;line-height:1.3}
+.ds.d-rl .d-s small{font-size:1em;color:var(--mu);line-height:1.4}
+.ds.d-rl .d-tag{font-size:.95em;padding:.25em .7em;border-radius:1em;background:#f3f3f3;color:var(--mu);white-space:nowrap}
+.ds.d-rl .d-s:nth-child(1) .d-n{animation:dn1 10s linear infinite}.ds.d-rl .d-s:nth-child(1) .d-tag{animation:dt1 10s linear infinite}
+@keyframes dn1{0%,5%{background:var(--y);border-color:var(--y2);color:#111}7%,96%{background:#111;border-color:#111;color:#fff}100%{background:#fff;border-color:var(--ln);color:var(--mu)}}
+@keyframes dt1{0%,4%{background:#f3f3f3;color:var(--mu)}6%,96%{background:#ecfdf3;color:#15803d}100%{background:#f3f3f3;color:var(--mu)}}
+.ds.d-rl .d-s:nth-child(2) .d-n{animation:dn2 10s linear infinite}.ds.d-rl .d-s:nth-child(2) .d-tag{animation:dt2 10s linear infinite}
+@keyframes dn2{0%,19%{background:#fff;border-color:var(--ln);color:var(--mu)}20%,25%{background:var(--y);border-color:var(--y2);color:#111}27%,96%{background:#111;border-color:#111;color:#fff}100%{background:#fff;border-color:var(--ln);color:var(--mu)}}
+@keyframes dt2{0%,24%{background:#f3f3f3;color:var(--mu)}26%,96%{background:#ecfdf3;color:#15803d}100%{background:#f3f3f3;color:var(--mu)}}
+.ds.d-rl .d-s:nth-child(3) .d-n{animation:dn3 10s linear infinite}.ds.d-rl .d-s:nth-child(3) .d-tag{animation:dt3 10s linear infinite}
+@keyframes dn3{0%,39%{background:#fff;border-color:var(--ln);color:var(--mu)}40%,45%{background:var(--y);border-color:var(--y2);color:#111}47%,96%{background:#111;border-color:#111;color:#fff}100%{background:#fff;border-color:var(--ln);color:var(--mu)}}
+@keyframes dt3{0%,44%{background:#f3f3f3;color:var(--mu)}46%,96%{background:#ecfdf3;color:#15803d}100%{background:#f3f3f3;color:var(--mu)}}
+.ds.d-rl .d-s:nth-child(4) .d-n{animation:dn4 10s linear infinite}.ds.d-rl .d-s:nth-child(4) .d-tag{animation:dt4 10s linear infinite}
+@keyframes dn4{0%,59%{background:#fff;border-color:var(--ln);color:var(--mu)}60%,65%{background:var(--y);border-color:var(--y2);color:#111}67%,96%{background:#111;border-color:#111;color:#fff}100%{background:#fff;border-color:var(--ln);color:var(--mu)}}
+@keyframes dt4{0%,64%{background:#f3f3f3;color:var(--mu)}66%,96%{background:#ecfdf3;color:#15803d}100%{background:#f3f3f3;color:var(--mu)}}
+.ds.d-rl .d-s:nth-child(5) .d-n{animation:dn5 10s linear infinite}.ds.d-rl .d-s:nth-child(5) .d-tag{animation:dt5 10s linear infinite}
+@keyframes dn5{0%,79%{background:#fff;border-color:var(--ln);color:var(--mu)}80%,85%{background:var(--y);border-color:var(--y2);color:#111}87%,96%{background:#111;border-color:#111;color:#fff}100%{background:#fff;border-color:var(--ln);color:var(--mu)}}
+@keyframes dt5{0%,84%{background:#f3f3f3;color:var(--mu)}86%,96%{background:#ecfdf3;color:#15803d}100%{background:#f3f3f3;color:var(--mu)}}
+.ds.d-rl .d-rule{margin-top:1.8em;padding-top:1.2em;border-top:.1em dashed var(--ln);display:flex;justify-content:center;gap:.6em;font-size:1.1em;color:var(--mu)}
+.ds.d-rl .d-rule b{color:#111;font-weight:600}
+
+/* four layers */
+.ds.d-ly .d-st{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:.6em}
+.ds.d-ly .d-ar{align-self:center;color:var(--fa);font-size:1.6em}
+.ds.d-ly .d-l{background:#fff;border:.1em solid var(--ln);border-radius:1.2em;padding:1.4em;display:flex;flex-direction:column;gap:.9em;animation:dlay 8s var(--io) infinite}
+.ds.d-ly .d-l:nth-child(3){animation-delay:.6s}.ds.d-ly .d-l:nth-child(5){animation-delay:1.2s}.ds.d-ly .d-l:nth-child(7){animation-delay:1.8s}
+@keyframes dlay{0%,10%,34%,100%{border-color:var(--ln);box-shadow:none}16%,28%{border-color:var(--y2);box-shadow:0 0 0 .2em rgba(255,194,26,.25)}}
+.ds.d-ly .d-l small{font-size:.95em;color:var(--fa)}
+.ds.d-ly .d-l b{font-size:1.2em;font-weight:600;line-height:1.3;margin-top:-.5em}
+.ds.d-ly .d-sw{display:flex;gap:.3em}.ds.d-ly .d-sw i{flex:1;height:2em;border-radius:.35em;box-shadow:inset 0 0 0 .1em rgba(0,0,0,.06)}
+.ds.d-ly .d-tk{display:flex;flex-direction:column;gap:.3em;font-family:'Geist Mono',ui-monospace,monospace;font-size:.88em;color:#444;overflow-wrap:anywhere}
+.ds.d-ly .d-mini{border:.1em solid var(--ln);border-radius:.6em;overflow:hidden;background:#fafafa}
+.ds.d-ly .d-mini div{height:1.4em;border-bottom:.1em solid var(--ln);background:#fff;display:flex;gap:.3em;align-items:center;padding:0 .4em}
+.ds.d-ly .d-mini div i{width:2em;height:.5em;border-radius:.25em;background:#e5e5e5}
+.ds.d-ly .d-mini div i:first-child{background:var(--y)}
+.ds.d-ly .d-mini p{margin:.4em;height:.5em;border-radius:.25em;background:#e5e5e5}
+.ds.d-ly .d-mini p+p{width:60%}
+.ds.d-ly .d-l .d-r{display:flex;gap:.4em;flex-wrap:wrap}
+.ds.d-ly .d-l .d-btn,.ds.d-ly .d-l .d-pill{font-size:.9em}
+
+/* audit finding */
+.ds.d-af .d-st{background:#fff;border:.1em solid var(--ln);border-radius:1.2em;padding:2em;display:flex;flex-direction:column;gap:1.2em}
+.ds.d-af .d-top{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.ds.d-af .d-top small{font-family:'Geist Mono',ui-monospace,monospace;font-size:1em;color:var(--mu)}
+.ds.d-af h5{margin:-.4em 0 0;font-size:1.6em;font-weight:600;letter-spacing:-.01em}
+.ds.d-af .d-ds{font-size:1.15em;color:var(--mu);margin:-.6em 0 0}
+.ds.d-af .d-kv{display:grid;grid-template-columns:9em 1fr;row-gap:.7em;font-size:1.15em}
+.ds.d-af .d-kv span:nth-child(odd){color:var(--mu)}
+.ds.d-af .ln.c2{animation:dclA 8s var(--io) infinite}
+.ds.d-af .d-fix{border:.1em dashed #d4d4d4;border-radius:.8em;padding:1.2em 1.4em;opacity:0;animation:dfix 8s var(--io) infinite}
+.ds.d-af .d-fix b{display:block;font-size:1.15em;font-weight:600;margin-bottom:.3em}
+.ds.d-af .d-fix span{font-size:1.1em;color:var(--mu)}
+@keyframes dfix{0%,44%{opacity:0;transform:translateY(.6em)}54%,92%{opacity:1;transform:none}100%{opacity:0}}
+
+@media (max-width:600px){
+ .ds.d-fd .d-st,.ds.d-nm .d-st,.ds.d-yl .d-two{grid-template-columns:1fr;font-size:calc(100cqw / 36)}
+ .ds.d-fd .d-c+.d-c{border-left:0;border-top:.1em solid var(--ln)}
+ .ds.d-nm .d-cd{grid-template-columns:1fr}.ds.d-nm .d-vr{padding:0 .8em}
+ .ds.d-yl .d-st,.ds.d-af .d-st{font-size:calc(100cqw / 36)}
+ .ds.d-yl .d-sr{grid-template-columns:10em 1fr}.ds.d-yl .d-sr>:nth-child(n+3){display:none}
+ .ds.d-rl .d-st{font-size:calc(100cqw / 36)}.ds.d-rl .d-sx{grid-template-columns:1fr;gap:1.2em}.ds.d-rl .d-s{flex-direction:row;text-align:left;flex-wrap:wrap}.ds.d-rl .d-trk{display:none}
+ .ds.d-ly .d-st{grid-template-columns:1fr 1fr;font-size:calc(100cqw / 36)}.ds.d-ly .d-ar{display:none}}
+@media (prefers-reduced-motion:reduce){
+ .ds.d-fd .d-sem span,.ds.d-fd .d-ty span,.ds.d-yl .d-yr,.ds.d-af .d-fix{opacity:1}
+ .ds.d-rl .d-trk i{transform:none}.ds.d-rl .d-n{background:#111;border-color:#111;color:#fff}.ds.d-rl .d-s .d-tag{background:#ecfdf3;color:#15803d}}
+
+.wb .shot img{display:block;width:100%;height:auto;border-radius:var(--r-lg,20px);background:var(--sf)}
+.wb .shot figcaption{margin-top:8px;font-size:12px;line-height:16px;color:var(--faint)}
+.wb .wfb .shot{margin-top:16px}
+.wb:not(.light) .shot img{filter:brightness(.9)}
+
+.wb svg{stroke-width:2}.wb svg.ext{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px}
+</style>
+</helmet>
+<div class="wb {{theme}}">
+<nav class="toc" aria-label="On this page"><a class="tt" href="Home-Workbench-Blue.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Work</a><a href="#top" class="{{tc_top}}" onClick="{{go_top}}">Overview</a><a href="#problem" class="{{tc_problem}}" onClick="{{go_problem}}">The problem</a><a href="#research" class="{{tc_research}}" onClick="{{go_research}}">Research</a><a href="#flow" class="{{tc_flow}}" onClick="{{go_flow}}">The workflow</a><a href="#outcome" class="{{tc_outcome}}" onClick="{{go_outcome}}">Outcome</a><a href="#next" class="{{tc_next}}" onClick="{{go_next}}">Looking back</a></nav>
+<div class="frame" id="top">
+<header class="hbar"><div class="hl"><a class="hn" href="Home-Workbench-Blue.dc.html" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">{{now}} IST</span></span></div><nav class="hr" aria-label="Main"><a href="Home-Workbench-Blue.dc.html">/Work</a><a href="Resume.dc.html">/Resume</a><button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button></nav></header>
+<div class="row hero cs1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="Home-Workbench-Blue.dc.html">Work</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Design System</span></nav>
+<h1 class="h1">Krane Design System: one set of rules for every screen</h1>
+<figure class="clip d-th" role="img" aria-label="The same Run 4 results screen in the light and the dark theme. The filter moves from All to Needs check to Ready, in both at once."><div class="ds d-th"><div class="d-st"><div class="d-win"><div class="d-bar"><span class="d-sq"></span>Run 4 results<small class="d-mono">Light</small></div><div class="d-body"><div class="d-hd"><b>Harbor View</b><span class="d-btn">Export</span><span class="d-btn d-pr">Check 31 items</span></div><div class="d-tabs"><span>All</span><span>Needs check</span><span>Ready</span></div><div class="d-row r"><span>W-shapes</span><span class="d-mono">p. 4</span><span class="d-pill d-ok">Ready</span></div><div class="d-row n"><span>Anchor rods</span><span class="d-mono">p. 5</span><span class="d-pill d-nc">Needs check</span></div><div class="d-row r"><span>HSS columns</span><span class="d-mono">p. 4</span><span class="d-pill d-ok">Ready</span></div><div class="d-row n"><span>Roof deck</span><span class="d-mono">p. 12</span><span class="d-pill d-nc">Needs check</span></div></div></div><div class="d-win d-dk"><div class="d-bar"><span class="d-sq"></span>Run 4 results<small class="d-mono">Dark</small></div><div class="d-body"><div class="d-hd"><b>Harbor View</b><span class="d-btn">Export</span><span class="d-btn d-pr">Check 31 items</span></div><div class="d-tabs"><span>All</span><span>Needs check</span><span>Ready</span></div><div class="d-row r"><span>W-shapes</span><span class="d-mono">p. 4</span><span class="d-pill d-ok">Ready</span></div><div class="d-row n"><span>Anchor rods</span><span class="d-mono">p. 5</span><span class="d-pill d-nc">Needs check</span></div><div class="d-row r"><span>HSS columns</span><span class="d-mono">p. 4</span><span class="d-pill d-ok">Ready</span></div><div class="d-row n"><span>Roof deck</span><span class="d-mono">p. 12</span><span class="d-pill d-nc">Needs check</span></div></div></div></div></div><figcaption>Same components, two themes. Only the semantic tokens change.</figcaption></figure>
+<div class="wia" id="what"><p class="eb">What is the Krane Design System?</p><p class="p ">Krane makes software for construction teams. As its only designer, I built Krane's first design system: the tokens, components and rules that every screen is built on.</p></div>
+<dl class="meta"><div><dt>Role</dt><dd>The only designer, end to end</dd></div><div><dt>Team</dt><dd>2 developers</dd></div><div><dt>Timeline</dt><dd>4–5 months, live since early 2026</dd></div></dl>
+<p class="nda mi"><em>Krane work is under NDA, so all screens use made-up data.</em></p>
+
+<div class="big one"><div class="bx on"><span class="bn">Every new screen</span><span class="mi">is still built on it, months after launch</span></div><p class="bs ui">AutoLog and Delivery Board were built with it.</p></div>
+<dl class="gl"><div><dt>The problem</dt><dd>Each screen picked its own colours, sizes and spacing. <strong>So screens looked different, and one fix had to be made in many places.</strong></dd></div><div><dt>What I learned</dt><dd>Developers asked the same questions at every handoff: <strong>what a part looks like when it is loading, disabled or showing an error.</strong></dd></div><div><dt>What I changed</dt><dd><strong>No spec, no build:</strong> every state is written down before anyone builds.</dd></div><div><dt>Beyond UI</dt><dd><strong>I coded the components</strong> with the 2 developers who worked with me, inside real feature work.</dd></div></dl>
+</div>
+<div class="story"><section class="cs2" id="problem"><div class="row hd"><span class="ui">The problem</span></div><div class="row csb"><h2 class="h2">Every screen made the same choices again</h2><p class="p ">Krane had no shared rules. Each new screen picked its own colours, sizes and spacing. Krane has about 14 developers, and they built the same parts in different ways.</p><p class="p ">When I audited the product, I found:</p><ul class="bl "><li><span>the same button, built several ways</span></li><li><span>one-off greys typed straight into screens</span></li><li><span>parts rebuilt more than once</span></li><li><span>the brand yellow used in different ways from screen to screen</span></li></ul><figure class="clip d-au" role="img" aria-label="Before: the Save button, the border grey and the Ready status are each built several ways. After: one version of each appears, with its name from the system."><div class="ds d-au"><div class="d-st"><div class="d-c"><h5>Before</h5><span class="d-lb">Save button</span><div class="d-vs"><span class="d-btn d-pr" style="border-radius:.2em">Save</span><span class="d-btn d-pr" style="background:#f5b400;height:3em">Save</span><span class="d-btn d-pr" style="border-radius:2em;background:#ffd55c;border-color:#ffd55c">Save</span><span class="d-btn" style="border-color:#e0a800">Save</span></div><span class="d-lb">Border grey</span><div class="d-vs"><span class="d-g" style="background:#efefef;border-color:#e0e0e0"></span><span class="d-g" style="background:#e6e6e6;border-color:#d6d6d6"></span><span class="d-g" style="background:#e1e1e1;border-color:#d0d0d0"></span><span class="d-g" style="background:#dcdcdc;border-color:#cdcdcd"></span><span class="d-g" style="background:#d7d7d7;border-color:#c4c4c4"></span></div><span class="d-lb">"Ready" status</span><div class="d-vs"><span style="color:#16a34a;font-size:1.1em;font-weight:500">Ready</span><span style="color:#15803d;background:#dcfce7;padding:.3em .7em;border-radius:.3em;font-weight:500">Ready</span><span style="color:#fff;background:#22c55e;padding:.3em .8em;border-radius:1em;font-weight:500">Ready</span></div></div><div class="d-c"><h5>After</h5><span class="d-lb">Save button</span><div class="d-one"><span class="d-btn d-pr">Save</span><code>Button variant="primary"</code></div><span class="d-lb">Border grey</span><div class="d-one"><span class="d-g" style="background:#e7e7e7;border-color:#d4d4d4"></span><code>color.border.default</code></div><span class="d-lb">"Ready" status</span><div class="d-one"><span class="d-pill d-ok">Ready</span><code>StatusPill tone="ready"</code></div></div></div></div><figcaption>Before, several versions of each. After, one version with a name.</figcaption></figure><p class="so"><strong>So screens looked different, and one fix had to be made in many places.</strong></p></div></section><section class="cs2" id="research"><div class="row hd"><span class="ui">Research</span></div><div class="row csb"><h2 class="h2">What I learned</h2><blockquote class="ins"><strong>Developers asked the same questions at every handoff: what a part looks like when it is loading, disabled or showing an error.</strong></blockquote><p class="p ">I audited the product screen by screen, and talked to developers and our solution architect about handoffs.</p><ol class="nl"><li><span><strong>Nothing was shared, so each developer built their own.</strong> That's why the audit found copies of buttons, greys and even the yellow.</span></li><li><span><strong>States were missing at every handoff.</strong> Developers and the solution architect told me these were about states: what a part looks like when it is loading, disabled or showing an error. The designs didn't show them.</span></li><li><span><strong>Feature work always came first.</strong> A system that slowed developers down would not get used.</span></li></ol><p class="so"><strong>So the system had to answer every state before building, and be the fastest way to build.</strong></p></div></section><section class="cs2" id="flow"><div class="row hd"><span class="ui">The workflow</span></div><div class="row csb"><h2 class="h2">How a screen gets built</h2><ol class="wf sflow"><li><span class="wfn num" aria-hidden="true">1</span><div class="wfb"><h3 class="wfs">Pick colours, sizes and spacing</h3><div class="wfr v1"><span class="wft">Before</span><span>Chosen again for each screen, often typed straight in</span></div><div class="wfr v2"><span class="wft">After</span><span>Named tokens, the same in Figma and code, each with a light and a dark value</span></div><figure class="clip d-fd" role="img" aria-label="Foundations: the grey and yellow colour ramps, with yellow 500 picked out and turned into semantic colours; the type sizes; the spacing steps growing; and the radius steps rounding."><div class="ds d-fd"><div class="d-st"><div class="d-c"><div class="d-cap"><b>Color</b><small>primitive → semantic</small></div><div class="d-rmp"><span class=""><i style="background:#fafafa"></i>50</span><span class=""><i style="background:#f5f5f5"></i>100</span><span class=""><i style="background:#e5e5e5"></i>200</span><span class=""><i style="background:#d4d4d4"></i>300</span><span class=""><i style="background:#a3a3a3"></i>400</span><span class=""><i style="background:#737373"></i>500</span><span class=""><i style="background:#525252"></i>600</span><span class=""><i style="background:#0a0a0a"></i>950</span></div><div class="d-rmp"><span class=""><i style="background:#fffcf0"></i>25</span><span class=""><i style="background:#fff8e1"></i>50</span><span class=""><i style="background:#ffefb3"></i>100</span><span class=""><i style="background:#ffe08a"></i>200</span><span class=""><i style="background:#ffd24d"></i>400</span><span class="d-500"><i style="background:#ffc21a"></i>500</span><span class=""><i style="background:#e0a800"></i>600</span><span class=""><i style="background:#8a5d00"></i>700</span></div><div class="d-sem"><span><i style="background:#ffc21a"></i>brand.accent</span><span><i style="background:#16a34a"></i>status.ready</span><span><i style="background:#ea580c"></i>status.check</span><span><i style="background:#e5e5e5"></i>border.default</span></div></div><div class="d-c"><div class="d-cap"><b>Type</b><small>font.size.*</small></div><div class="d-ty"><small>font.size.11</small><span style="font-size:1.1em;color:#555">Small label</span></div><div class="d-ty"><small>font.size.13</small><span style="font-size:1.3em">Body text in tables and forms</span></div><div class="d-ty"><small>font.size.16</small><span style="font-size:1.6em;font-weight:500">Section title</span></div><div class="d-ty"><small>font.size.22</small><span style="font-size:2.2em;font-weight:600;letter-spacing:-.02em">Page title</span></div><div class="d-cap d-sub2"><b>Spacing</b><small>space.*</small></div><div class="d-sp2"><small>space.1 · 4</small><i style="width:0.4em;animation-delay:0.0s"></i></div><div class="d-sp2"><small>space.2 · 8</small><i style="width:0.8em;animation-delay:0.12s"></i></div><div class="d-sp2"><small>space.4 · 16</small><i style="width:1.6em;animation-delay:0.24s"></i></div><div class="d-sp2"><small>space.6 · 24</small><i style="width:2.4em;animation-delay:0.36s"></i></div><div class="d-sp2"><small>space.10 · 40</small><i style="width:4.0em;animation-delay:0.48s"></i></div><div class="d-cap d-sub2"><b>Radius</b><small>radius.*</small></div><div class="d-rad"><span><i style="--r:.4em"></i>sm</span><span><i style="--r:.8em"></i>md</span><span><i style="--r:1.2em"></i>lg</span><span><i style="--r:50%"></i>full</span></div></div></div></div><figcaption>Foundations: 88 raw tokens in 11 groups, here colour, type, spacing and radius.</figcaption></figure><figure class="clip d-nm" role="img" aria-label="Figma variables next to the token file and the CSS built from it. action/primary lights up in all three places, then text/brand, which has a different value in light and dark."><div class="ds d-nm"><div class="d-st"><div class="d-bar"><span class="d-dots"><i></i><i></i><i></i></span>Variables · Semantic<small>Figma</small></div><div class="d-vt"><div class="d-vr"><span>Name</span><span>Light</span><span>Dark</span></div><div class="d-vr "><span class="d-mono">brand/accent</span><em><i style="background:#ffc21a"></i>yellow.500</em><em><i style="background:#ffc21a"></i>yellow.500</em></div><div class="d-vr a"><span class="d-mono">action/primary</span><em><i style="background:#ffc21a"></i>yellow.500</em><em><i style="background:#ffc21a"></i>yellow.500</em></div><div class="d-vr "><span class="d-mono">action/on-primary</span><em><i style="background:#0a0a0a"></i>neutral.950</em><em><i style="background:#0a0a0a"></i>neutral.950</em></div><div class="d-vr b"><span class="d-mono">text/brand</span><em><i style="background:#8a5d00"></i>yellow.700</em><em><i style="background:#ffc21a"></i>yellow.500</em></div><div class="d-vr "><span class="d-mono">surface/page</span><em><i style="background:#ffffff"></i>neutral.0</em><em><i style="background:#0a0a0a"></i>neutral.950</em></div><div class="d-vr "><span class="d-mono">status/ready</span><em><i style="background:#16a34a"></i>green.600</em><em><i style="background:#4ade80"></i>green.400</em></div><div class="d-vr "><span class="d-mono">status/check</span><em><i style="background:#ea580c"></i>orange.600</em><em><i style="background:#fb923c"></i>orange.400</em></div></div><div class="d-cd"><div><small>tokens.json</small><div class="d-code"><span class="ln"><span class="k">"action"</span>: {</span><span class="ln a">  <span class="k">"primary"</span>: {</span><span class="ln a">    <span class="v">"$value"</span>: <span class="k">"{color.yellow.500}"</span></span><span class="ln a">  }</span><span class="ln">}</span></div></div><div><small>tokens.css · built from the file</small><div class="d-code"><span class="ln">:root {</span><span class="ln a">  <span class="v">--action-primary</span>: #FFC21A;</span><span class="ln b">  <span class="v">--text-brand</span>: #8A5D00;</span><span class="ln">}</span><span class="ln">[data-theme=<span class="k">"dark"</span>] {</span><span class="ln b">  <span class="v">--text-brand</span>: #FFC21A;</span><span class="ln">}</span></div></div></div></div></div><figcaption>One name in Figma, in the token file and in CSS. Each has a light and a dark value.</figcaption></figure><div class="wfd"><article class="dec {{dc1}}" id="d1"><h3 class="h3"><button class="dhd" aria-expanded="{{de1}}" aria-controls="db1" onClick="{{dt1}}"><span class="dtl"><span class="dlb">Decision</span>One set of names, in Figma and in code</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>names need a build step to convert them for each tool.</span></button></h3><div class="dbody" id="db1"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">nothing was shared, so each developer made their own.</div></div><div class="dr"><span class="dk">So</span><div class="dv">names had to work in Figma, CSS, JavaScript and TypeScript. I compared four styles:<div class="tw"><table class="ctab wide"><thead><tr><th>Style</th><th>Example</th><th>What happens</th></tr></thead><tbody><tr><td data-label="Style">Flat</td><td data-label="Example"><code>blue600</code></td><td data-label="What happens">No clear groups once there are hundreds of tokens</td></tr><tr><td data-label="Style">Hyphen</td><td data-label="Example"><code>font-size-14</code></td><td data-label="What happens">You can't tell where the group ends and the name begins</td></tr><tr><td data-label="Style">Underscore</td><td data-label="Example"><code>space_4</code></td><td data-label="What happens">Clear, but no tool treats it as a group</td></tr><tr><td data-label="Style"><strong>Dot (chosen)</strong></td><td data-label="Example"><code>color.yellow.500</code></td><td data-label="What happens">Each dot is a level, converted to what each tool expects</td></tr></tbody></table></div><p class="p ">Dots follow the W3C design token standard. Atlassian and GitLab name their tokens the same way. Each token has a light and a dark value, so dark mode is a change of values, not a redesign.</p></div></div></div></div></article><article class="dec {{dc3}}" id="d3"><h3 class="h3"><button class="dhd" aria-expanded="{{de3}}" aria-controls="db3" onClick="{{dt3}}"><span class="dtl"><span class="dlb">Decision</span>One yellow, used with care</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>selected rows and filters stay grey, so they stand out less.</span></button></h3><div class="dbody" id="db3"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the brand yellow was used in different ways from screen to screen.</div></div><div class="dr"><span class="dk">So</span><div class="dv">three rules. One yellow button per view. Yellow is only for the brand and the main action. Yellow never means a warning, so "Needs review" is orange. Each status has one colour and always comes with a word. Every pair passes WCAG AA contrast in both themes.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">2</span><div class="wfb"><h3 class="wfs">Pick parts</h3><div class="wfr v1"><span class="wft">Before</span><span>Each developer built their own, so one button existed several ways</span></div><div class="wfr v2"><span class="wft">After</span><span>Ready-made components from the library, built on shadcn/ui</span></div><figure class="clip d-co" role="img" aria-label="Six components play their states: the Save button shows Saving, a field gets typed into and another shows its error, the sidebar selection moves, a row menu is named for screen readers, and a delete dialog asks first."><div class="ds d-co"><div class="d-st"><div class="d-cell"><div class="d-ch">Button<small>variant · loading</small></div><div class="d-r"><span class="d-btn d-pr d-sv"><span>Save</span><span style="display:inline-flex;align-items:center;gap:.5em"><i class="d-spin"></i>Saving</span></span><span class="d-btn">Cancel</span><span class="d-btn d-gh">Skip</span><span class="d-btn d-dg">Delete</span></div><span class="d-note">Loading stops double clicks</span></div><div class="d-cell"><div class="d-ch">Input and label<small>hint · error</small></div><div class="d-fld"><div><label>Spec section</label><div class="d-in d-f"><span>05 12 00</span></div><div class="d-hint"><span class="d-hm">Six digits</span></div></div><div><label>Quantity <span style="color:var(--rd)">*</span></label><div class="d-in d-e">—</div><div class="d-hint"><span class="d-hm d-q">Whole number</span><span class="d-em">Enter a quantity</span></div></div></div></div><div class="d-cell"><div class="d-ch">Status pill<small>tone</small></div><div class="d-r"><span class="d-pill d-ok">Ready</span><span class="d-pill d-nc">Needs check</span><span class="d-pill d-sg">Suggested</span><span class="d-pill d-dr">Draft</span></div><span class="d-note">The word is always there, not colour alone</span></div><div class="d-cell"><div class="d-ch">Sidebar item<small>aria-current</small></div><div class="d-sb"><span>Overview</span><span>Materials</span><span>Deliveries</span></div></div><div class="d-cell"><div class="d-ch">Table row actions<small>aria-label</small></div><div class="d-tb"><div><span>Item</span><span>Status</span><span></span></div><div><span>W-shapes</span><span class="d-pill d-ok">Ready</span><i>···</i></div><div><span>Anchor rods</span><span class="d-pill d-nc">Needs check</span><i>···</i></div></div><span class="d-tip">More actions for Anchor rods</span></div><div class="d-cell"><div class="d-ch">Dialog<small>confirm first</small></div><div class="d-dlg"><b>Delete 12 items?</b><p>They’ll be removed from the materials log. You can’t undo this.</p><div class="d-r"><span class="d-btn d-gh">Cancel</span><span class="d-btn d-dg">Delete 12 items</span></div></div></div></div></div><figcaption>Each component with its states and the accessibility rule it follows.</figcaption></figure><figure class="clip d-yl" role="img" aria-label="The yellow rules in the light and the dark theme with their contrast ratios, then the five statuses with what each means and its contrast in both themes. Yellow is the brand, never a status."><div class="ds d-yl"><div class="d-st"><div class="d-two"><div class="d-tm"><small>Light theme</small><div class="d-yr"><span class="d-btn d-pr">Check 31 items</span><span>One yellow button per view</span><span class="d-ct">12.2 : 1</span></div><div class="d-yr"><span class="d-btn" style="background:#f5f5f5">Needs check</span><span>Selection stays neutral grey</span><span class="d-ct hex">#F5F5F5</span></div><div class="d-yr"><span class="d-btn" style="color:#ffc21a">Yellow text</span><span>Never on white</span><span class="d-ct bad">1.6 : 1</span></div></div><div class="d-tm dk"><small>Dark theme</small><div class="d-yr"><span class="d-btn d-pr">Check 31 items</span><span>Same button, same text</span><span class="d-ct">12.2 : 1</span></div><div class="d-yr"><span class="d-btn" style="color:#ffc21a">Brand text</span><span>Yellow reads well on dark</span><span class="d-ct">12.2 : 1</span></div><div class="d-yr"><span class="d-btn" style="color:#fb923c">Needs check</span><span>Orange, never yellow</span><span class="d-ct">8.8 : 1</span></div></div></div><div class="d-stt"><div class="d-sr"><span>Status</span><span>Means</span><span>Light</span><span>Dark</span></div><div class="d-sr"><span><span class="d-pill d-ok">Ready</span></span><span>Checked and safe to use</span><span class="d-mono">6.8 : 1</span><span class="d-mono">11.4 : 1</span></div><div class="d-sr"><span><span class="d-pill d-nc">Needs check</span></span><span>A person should look before using it</span><span class="d-mono">4.8 : 1</span><span class="d-mono">8.7 : 1</span></div><div class="d-sr"><span><span class="d-pill d-er">Error</span></span><span>Something failed, or this deletes data</span><span class="d-mono">5.9 : 1</span><span class="d-mono">7.2 : 1</span></div><div class="d-sr"><span><span class="d-pill d-sg">Suggested</span></span><span>The AI did or proposed it; nobody confirmed yet</span><span class="d-mono">5.2 : 1</span><span class="d-mono">10.3 : 1</span></div><div class="d-sr"><span><span class="d-pill d-dr">Draft</span></span><span>Not started, or not decided</span><span class="d-mono">6.1 : 1</span><span class="d-mono">7.8 : 1</span></div><div class="d-sr br"><span><span class="d-pill d-bd">Brand</span></span><span>Krane yellow. Never used as a status</span><span></span><span></span></div><div class="d-ft">Text on its own tint, measured against WCAG AA: 4.5 : 1 for normal text.</div></div></div></div><figcaption>One yellow, used with care. Each status has one colour and a word, and passes WCAG AA in both themes.</figcaption></figure><div class="wfd"><article class="dec {{dc5}}" id="d5"><h3 class="h3"><button class="dhd" aria-expanded="{{de5}}" aria-controls="db5" onClick="{{dt5}}"><span class="dtl"><span class="dlb">Decision</span>Make the system the easiest way to build</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>some behaviour follows shadcn's choices. For a while, old and new screens looked different.</span></button></h3><div class="dbody" id="db5"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">feature work always came first.</div></div><div class="dr"><span class="dk">So</span><div class="dv">I started from shadcn/ui (an open-source component kit) instead of building every part from scratch:<ul class="bl "><li><span><strong>We own the code.</strong> shadcn copies each part into our codebase, so we could change anything to fit our tokens.</span></li><li><span><strong>Accessibility comes built in.</strong> It's built on Radix, which already handles keyboard use, focus and screen readers.</span></li><li><span><strong>Theming matches our tokens.</strong> It uses CSS variables, so light and dark came from our token values.</span></li></ul><p class="p ">MUI comes with Google's Material look, which is hard to make our own. Radix alone has no styling, so we'd style every part from scratch.</p><p class="p ">2 developers, out of about 14 at Krane, worked with me on the system. I wrote the specs, and we coded the components together, inside real feature work. New screens used the system first, and old screens moved over in phases.</p></div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">3</span><div class="wfb"><h3 class="wfs">Hand off</h3><div class="wfr v1"><span class="wft">Before</span><span>Developers asked about states every time</span></div><div class="wfr v2"><span class="wft">After</span><span>Every state is in the spec: default, focus, error, disabled and loading</span></div><figure class="clip d-sp" role="img" aria-label="The Button docs page: the tabs move from Usage, with do and don’t examples, to Props, to the Accessibility checklist."><div class="ds d-sp"><div class="d-st"><div class="d-win"><div class="d-bar">Design system docs</div><div class="d-nav"><small>Foundations</small><span>Color</span><span>Type</span><span>Spacing</span><small>Components</small><span class="d-on">Button <i style="background:#22c55e"></i></span><span style="color:#111">Input <i style="background:#22c55e"></i></span><span>Label <i style="background:#86efac"></i></span><span style="color:#111">Dialog <i style="background:#ea580c"></i></span></div><div class="d-main"><div class="d-tt"><b>Button</b><span class="d-pill d-ok">Ready</span></div><p class="d-sub">Starts an action. Use one primary button per view.</p><div class="d-tabs"><span>Usage</span><span>Props</span><span>Accessibility</span></div><div class="d-pn"><div><div class="d-demo"><span class="d-btn d-pr">Save log</span><span class="d-btn">Cancel</span><span class="d-btn d-gh">Skip</span></div><div class="d-dd"><div><div class="d-r"><span class="d-btn">Cancel</span><span class="d-btn d-pr">Save log</span></div><p><b style="color:var(--ok)">Do</b>One primary action, with a clear verb.</p></div><div><div class="d-r"><span class="d-btn d-pr">Save</span><span class="d-btn d-pr">Export</span></div><p><b style="color:var(--rd)">Don’t</b>Two primary buttons in one view.</p></div></div></div><div><table class="d-props"><tr><th>Prop</th><th>Type</th><th>Default</th></tr><tr><td>variant</td><td>primary · secondary · ghost · danger</td><td>secondary</td></tr><tr><td>size</td><td>sm · md</td><td>md</td></tr><tr><td>loading</td><td>boolean</td><td>false</td></tr><tr><td>disabled</td><td>boolean</td><td>false</td></tr></table></div><div><div class="d-ck"><span>Reachable and usable with the keyboard</span><span>Visible focus ring on every variant</span><span>Loading is announced to screen readers</span><span>Label says what happens, not "Click here"</span></div></div></div></div></div></div></div><figcaption>Every component has a page: usage, props and an accessibility checklist.</figcaption></figure><div class="wfd"><article class="dec {{dc4}}" id="d4"><h3 class="h3"><button class="dhd" aria-expanded="{{de4}}" aria-controls="db4" onClick="{{dt4}}"><span class="dtl"><span class="dlb">Decision</span>No spec, no build</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>fewer components, each one complete. When a part had no spec yet, the team used the plain shadcn version, then swapped in ours once its spec was signed off.</span></button></h3><div class="dbody" id="db4"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">developers asked about states at every handoff.</div></div><div class="dr"><span class="dk">So</span><div class="dv">every component gets a written spec first, covering default, focus, error, disabled and loading. Each has a page: when to use it, props, do and don't, and an accessibility checklist. The same idea always has the same prop name.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">4</span><div class="wfb"><h3 class="wfs">Need a new part</h3><div class="wfr v1"><span class="wft">Before</span><span>Built on the spot</span></div><div class="wfr v2"><span class="wft">After</span><span>Request, spec, sign-off, then build. No spec, no build.</span></div><figure class="clip d-rl" role="img" aria-label="A new part moves through five steps: request, spec, sign-off, build and audit, release. Each step turns done in turn."><div class="ds d-rl"><div class="d-st"><div class="d-sx"><div class="d-trk"><i></i></div><div class="d-s"><span class="d-n">1</span><b>Request</b><small>A team asks for a part</small><span class="d-tag">Asked</span></div><div class="d-s"><span class="d-n">2</span><b>Spec</b><small>Every state written down</small><span class="d-tag">Written</span></div><div class="d-s"><span class="d-n">3</span><b>Sign-off</b><small>Design and code agree</small><span class="d-tag">Signed off</span></div><div class="d-s"><span class="d-n">4</span><b>Build and audit</b><small>Built, then checked against the spec</small><span class="d-tag">Checked</span></div><div class="d-s"><span class="d-n">5</span><b>Release</b><small>In the library for every screen</small><span class="d-tag">Live</span></div></div><div class="d-rule"><b>No spec, no build.</b>Until then, teams use the plain shadcn part.</div></div></div><figcaption>From idea to release.</figcaption></figure></div></li><li><span class="wfn num" aria-hidden="true">5</span><div class="wfb"><h3 class="wfs">Fix something</h3><div class="wfr v1"><span class="wft">Before</span><span>The same fix made in many places</span></div><div class="wfr v2"><span class="wft">After</span><span>Fix the token or component once, and every screen gets it</span></div><figure class="clip d-ly" role="img" aria-label="Four layers from left to right: primitive tokens, semantic tokens, components, product screens. A highlight passes through each in turn, the way one change reaches every screen."><div class="ds d-ly"><div class="d-st"><div class="d-l"><small>Layer 1</small><b>Primitive tokens</b><div class="d-sw"><i style="background:#fff8e1"></i><i style="background:#ffe08a"></i><i style="background:#ffc21a"></i><i style="background:#e0a800"></i><i style="background:#8a5d00"></i></div><div class="d-tk"><span>color.yellow.500</span><span>space.4</span></div></div><span class="d-ar">›</span><div class="d-l"><small>Layer 2</small><b>Semantic tokens</b><div class="d-sw"><i style="background:#ffc21a"></i><i style="background:#16a34a"></i><i style="background:#ea580c"></i><i style="background:#e5e5e5"></i></div><div class="d-tk"><span>color.brand.accent</span><span>color.action.primary</span></div></div><span class="d-ar">›</span><div class="d-l"><small>Layer 3</small><b>Components</b><div class="d-r"><span class="d-btn d-pr">Save</span><span class="d-pill d-ok">Ready</span></div><div class="d-tk"><span>Button variant="primary"</span><span>StatusPill tone="ready"</span></div></div><span class="d-ar">›</span><div class="d-l"><small>Layer 4</small><b>Product screens</b><div class="d-mini"><div><i></i><i></i><i></i></div><p></p><p></p></div><div class="d-tk"><span>AutoLog</span><span>Delivery Board</span></div></div></div></div><figcaption>Four layers, each built on the one before. Fix a token or a component once, and every screen gets it.</figcaption></figure><div class="wfd"><article class="dec {{dc2}}" id="d2"><h3 class="h3"><button class="dhd" aria-expanded="{{de2}}" aria-controls="db2" onClick="{{dt2}}"><span class="dtl"><span class="dlb">Decision</span>Four layers, each built on the one before</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>developers can't type a quick value into a screen. It has to go through the system.</span></button></h3><div class="dbody" id="db2"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the audit found one-off greys typed straight into screens.</div></div><div class="dr"><span class="dk">So</span><div class="dv">raw values (88 tokens in 11 groups, like colour, type, spacing, radius, motion and breakpoints) → tokens that say what a value is for → components → screens. Components use only the "what it's for" tokens. Screens use only components. So one change reaches every screen.</div></div></div></div></article></div></div></li></ol><p class="so"><strong>Each step now starts from something that already exists.</strong></p></div></section><section class="cs2" id="outcome"><div class="row hd"><span class="ui">Outcome</span></div><div class="row csb"><h2 class="h2">Every new screen is still built on it, months after launch</h2><ul class="bl oc2"><li><span><strong>AutoLog and Delivery Board were built with it.</strong></span></li><li><span><strong>One fix in the system reaches every screen.</strong></span></li><li><span><strong>Users see the same buttons and patterns on every page,</strong> with keyboard and screen reader support built in.</span></li><li><span><strong>Building got faster,</strong> with ready parts and every state written down. The team also moved from 15-day to 7-day sprints.</span></li></ul><p class="p "><strong>Once it was live, I audited it for a second round of fixes.</strong> Each finding says what's wrong, the proof in the code, and who it's for.</p><figure class="clip d-af" role="img" aria-label="One audit finding: long forms in a dialog can’t scroll. It lists who it affects and the proof in the code, highlights the line with no overflow set, then shows the fix."><div class="ds d-af"><div class="d-st"><div class="d-top"><small>Finding · Dialog</small><span class="d-pill d-nc">Highest impact</span></div><h5>Long forms in a dialog can’t scroll</h5><p class="d-ds">When a form is taller than the screen, the bottom fields and the Save button are cut off.</p><div class="d-kv"><span>Affects</span><span>Every form that opens in a dialog</span><span>Who</span><span>Anyone on a laptop screen or zoomed in</span><span>Proof</span><span>Checked in the component code</span></div><div class="d-code"><span class="ln"><span class="c">// DialogContent</span></span><span class="ln">&lt;<span class="v">div</span> className=<span class="k">"fixed max-h-screen"</span>&gt;</span><span class="ln c2">  {children}  <span class="c">// no overflow set</span></span><span class="ln">&lt;/<span class="v">div</span>&gt;</span></div><div class="d-fix"><b>Fix, written after all findings</b><span>Let the body scroll and keep the title and buttons fixed.</span></div></div></div><figcaption>Each audit finding says what’s wrong, who it affects, and the proof in the code.</figcaption></figure><p class="p ">The fixes shipped in three phases:</p><ol class="nl"><li><span><strong>Safety:</strong> ask before deleting many items at once, loading state on buttons, dialogs that scroll, a skip link, and row menus that say which row they act on.</span></li><li><span><strong>Tables:</strong> filter and sort.</span></li><li><span><strong>Access:</strong> show or hide things by role and permission, and a calendar that shows each person only their own projects.</span></li></ol><div class="nxs" id="next"><p class="eb">Looking back</p><h3 class="h3n">What I&#39;d do the same, and what I&#39;d change</h3><ul class="bl "><li><span><strong>Same: agree on names first.</strong> Design and code used the same names from day one.</span></li><li><span><strong>Change: start the form specs sooner,</strong> alongside the tokens. Forms are in every product, so they touch the most screens.</span></li></ul></div></div></section></div>
+<a class="row nx" href="CaseStudy-SideNav.dc.html"><span class="eb">Next case study</span><span class="nxt">Side navigation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+<div class="row cta" id="contact"><div class="ctl2"><span class="mi qlb">Get in touch</span><h2 class="cth">Hiring a product designer?</h2><p class="ui mu">Tell me about the product and the problem. I usually reply within 24 hours.</p><a class="ui rec" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank">9 recommendations on LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div><div class="btns"><button class="btn" onClick="{{copy}}"><svg viewBox="0 0 24 24"><path d="{{copyPath}}"/></svg>{{copyLabel}}</button></div></div>
+<footer><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank">LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="Resume.dc.html">Resume<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></span></footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9070}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.I = ["top", "problem", "research", "flow", "outcome", "next"]; this.state = { light: (() => { try { return localStorage.getItem('wb-theme') === 'light'; } catch (e) { return false; } })(), copied: false, now: this.time(), act: 'top', full: true, dopen: [false, false, false, false, false] }; }
+time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { return ''; } }
+componentDidMount() {
+this.th = (e) => { if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' }); }; window.addEventListener('storage', this.th);
+this.kd = (e) => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.classList.add('kbd'); };
+this.pd = () => document.documentElement.classList.remove('kbd');
+document.addEventListener('keydown', this.kd, true); document.addEventListener('pointerdown', this.pd, true);
+this.tk = setInterval(() => this.setState({ now: this.time() }), 1000);
+this.sc = () => { if (this.pin) { if (this.pin !== this.state.act) this.setState({ act: this.pin }); return; } const ids = this.I.slice(1); let a = 'top'; const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8; for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(); if (r.height === 0) continue; if (r.top < 160 || (bottom && r.top < window.innerHeight * 0.6)) a = id; } if (a !== this.state.act) this.setState({ act: a }); };
+this.unpin = () => { if (this.pin) { this.pin = null; this.sc(); } }; ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, this.unpin, { passive: true }));
+window.addEventListener('scroll', this.sc, { passive: true }); this.sc();
+}
+componentDidUpdate(pp, ps) { if (ps && ps.full !== this.state.full && this.sc) this.sc(); }
+componentWillUnmount() { window.removeEventListener('storage', this.th); ['wheel', 'touchmove', 'keydown'].forEach((t) => window.removeEventListener(t, this.unpin)); document.removeEventListener('keydown', this.kd, true); document.removeEventListener('pointerdown', this.pd, true); window.removeEventListener('scroll', this.sc); clearInterval(this.tk); clearTimeout(this.ct); }
+renderVals() {
+const s = this.state;
+const buzz = () => { try { if (navigator.vibrate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) navigator.vibrate(10); } catch (e) {} };
+const copy = () => { buzz(); const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); }; try { navigator.clipboard.writeText('sathisjun1@gmail.com').then(done, done); } catch (e) { done(); } };
+const go = (id) => (e) => { if (e) e.preventDefault(); this.pin = id; this.setState({ act: id }); const run = () => { const el = document.getElementById(id); if (!el) return; const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }; if (id !== 'top' && !this.state.full) { this.setState({ full: true }); setTimeout(run, 60); } else run(); };
+const back = (e) => { try { const r = document.referrer; if (r && new URL(r).origin === location.origin && history.length > 1) { if (e) e.preventDefault(); history.back(); } } catch (x) {} };
+const v = { buzz, copy, back,
+ theme: s.light ? 'light' : '', flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); }, now: s.now, fullCls: s.full ? 'open' : '', fullExp: s.full ? 'true' : 'false', copyLabel: s.copied ? 'Copied' : 'Copy email', copyPath: s.copied ? 'M20 6 9 17l-5-5' : 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' };
+for (let i = 0; i < 5; i++) { const o = s.dopen[i]; v['dc' + (i + 1)] = o ? 'open' : ''; v['de' + (i + 1)] = o ? 'true' : 'false'; v['dt' + (i + 1)] = () => { const d = this.state.dopen.slice(); d[i] = !d[i]; this.setState({ dopen: d }); }; }
+for (const id of this.I) { const k = id.replace(/-/g, ''); v['go_' + k] = go(id); v['tc_' + k] = s.act === id ? 'on' : ''; }
+return v;
+}
+}
+</script>
+</body>
+</html>
