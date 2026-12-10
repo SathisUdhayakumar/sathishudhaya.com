@@ -164,7 +164,7 @@ def page(frame, out, title, desc):
     if frame == 'CaseStudy-DeliveryBoard.dc.html':
         helmet = helmet.replace('</style>', '.wb .csb>.shot+.p,.wb .csb>.capx+.p,.wb .csb>.ctab+.p{margin-top:24px}.wb .csb>.h3n{margin-top:40px}.wb .csb>.h3n+.bl,.wb .csb>.h3n+.ctab{margin-top:16px}.wb .csb>.oc2+.nda{margin-top:12px}.wb .csb>.ctab+.shot{margin-top:24px}.wb .ctab td:first-child{width:30%}</style>', 1)
     if frame == 'Work.dc.html':
-        helmet = helmet.replace('</style>', '.wb .wkh{align-items:flex-start;text-align:left;padding:64px 32px 32px;gap:8px}.wb .stg.wimg img{display:block;max-width:88%;max-height:86%;width:auto;height:auto;border-radius:var(--r-md);box-shadow:0 0 0 0.5px var(--line2)}.wb .stg.wimg.trio{gap:16px}.wb .stg.wimg.trio img{max-width:26%}.wb .row.dc>.capt:first-child{padding-top:4px}@media (max-width:600px){.wb .stg .al,.wb .stg .db,.wb .stg .ds{zoom:.62}.wb .wkh{padding:48px 20px 24px}}</style>', 1)
+        helmet = helmet.replace('</style>', '.wb .wkh{align-items:flex-start;text-align:left;padding:64px 32px 32px;gap:8px}.wb .stg.wimg img{display:block;max-width:88%;max-height:86%;width:auto;height:auto;border-radius:var(--r-md);box-shadow:0 0 0 0.5px var(--line2)}.wb .stg.wimg.trio{gap:16px}.wb .stg.wimg.trio img{max-width:26%}.wb .row.dc>.capt:first-child{padding-top:4px}@media (max-width:600px){.wb .stg .al,.wb .stg .db,.wb .stg .ds,.wb .stg .xs,.wb .stg .xn,.wb .stg .xh{zoom:.62}.wb .stg .xp{zoom:.8}.wb .wkh{padding:48px 20px 24px}}</style>', 1)
     if frame == 'Resume.dc.html':
         # Keep the phone number in the PDF only, not on a crawlable page.
         # The PDF keeps the phone number: write a print-only copy for _design/resume_pdf.js.
