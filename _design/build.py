@@ -149,6 +149,10 @@ def page(frame, out, title, desc):
 
     # Frame-relative asset paths → site paths
     tpl = tpl.replace('src="assets/hanomi/', 'src="/hanomi/img/')
+    # The name in the header always goes Home (Home and Work frames have it as plain text).
+    if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
+        tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)
+        helmet = helmet.replace('</style>', '.wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}.wb .hn:hover{color:var(--acl)}</style>', 1)
     # "Work" in the header, breadcrumb and table of contents opens the All work page.
     for a, b in [('<a href="Home-Workbench-Blue.dc.html">/Work</a>', '<a href="Work.dc.html">/Work</a>'),
                  ('<a href="#work">/Work</a>', '<a href="Work.dc.html">/Work</a>'),
