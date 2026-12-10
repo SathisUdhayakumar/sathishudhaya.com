@@ -22,6 +22,7 @@ LINKS = {
     'Home-Workbench-Blue.dc.html': '/',
     'CaseStudy-AutoLog.dc.html': '/autolog/',
     'CaseStudy-DesignSystem.dc.html': '/design-system/',
+    'CaseStudy-DeliveryBoard.dc.html': '/delivery-board/',
     'CaseStudy-SideNav.dc.html': '/side-navigation/',
     'CaseStudy-SPI.dc.html': '/spi/',
     'CaseStudy-Hanomi.dc.html': '/hanomi/',
@@ -37,6 +38,8 @@ PAGES = [
      'Senior Product Designer in India. I turn complex workflows into simple, usable products: AI tools, web and mobile apps and design systems. Open to product design roles, remote, hybrid or relocation.'),
     ('CaseStudy-AutoLog.dc.html', 'autolog', 'AutoLog case study · Sathish Udhayakumar',
      'An AI tool only the support team could run. I redesigned it so customers run it themselves, and a person checks every AI result.'),
+    ('CaseStudy-DeliveryBoard.dc.html', 'delivery-board', 'Delivery Board case study · Sathish Udhayakumar',
+     'Site teams used two pages for the same deliveries, and neither showed what a delivery carried. I put them on one page and linked every delivery to its materials.'),
     ('CaseStudy-DesignSystem.dc.html', 'design-system', 'Krane Design System case study · Sathish Udhayakumar',
      'Krane’s first design tokens, component library and governance. Every new screen is still built on it after handoff.'),
     ('CaseStudy-SideNav.dc.html', 'side-navigation', 'Side navigation case study · Sathish Udhayakumar',
@@ -88,7 +91,8 @@ try:
 except ImportError:  # sizes are optional
     Image = None
 
-SHOT_CSS = ("@media (max-width:480px){.wb .clk{display:none}.wb .hl b,.wb .hn{white-space:nowrap}}"
+SHOT_CSS = (".wb .capx{margin-top:8px}"
+            "@media (max-width:480px){.wb .clk{display:none}.wb .hl b,.wb .hn{white-space:nowrap}}"
             ".wb .shot img{display:block;width:100%;height:auto;border-radius:var(--r-md);border:0.5px solid var(--line);background:var(--sf)}"
             ".wb .shot.phones{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}"
             ".wb .shot.phones img{border-radius:var(--r-lg)}"
@@ -148,6 +152,8 @@ def page(frame, out, title, desc):
         # The hero button downloads the PDF; the header link opens the resume page.
         helmet = helmet.replace('</style>', '@media (max-width:600px){.wb .btn{white-space:nowrap;font-size:15px;padding:0 14px}.wb .tl{flex-direction:column;gap:8px}.wb .tl li+li::before{display:none}.wb .stg .al,.wb .stg .db,.wb .stg .ds{zoom:.62}}</style>', 1)
         tpl = tpl.replace('<a class="btn pri" href="/resume/"', '<a class="btn pri" href="/Sathish-Udhayakumar-Resume.pdf" download')
+    if frame == 'CaseStudy-DeliveryBoard.dc.html':
+        helmet = helmet.replace('</style>', '.wb .csb>.shot+.p,.wb .csb>.capx+.p,.wb .csb>.ctab+.p{margin-top:24px}.wb .csb>.h3n{margin-top:40px}.wb .csb>.h3n+.bl,.wb .csb>.h3n+.ctab{margin-top:16px}.wb .csb>.oc2+.nda{margin-top:12px}.wb .csb>.ctab+.shot{margin-top:24px}.wb .ctab td:first-child{width:30%}</style>', 1)
     if frame == 'Resume.dc.html':
         # Keep the phone number in the PDF only, not on a crawlable page.
         # The PDF keeps the phone number: write a print-only copy for _design/resume_pdf.js.
