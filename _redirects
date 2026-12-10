@@ -1,5 +1,8 @@
 # Old pages from the previous site
-/about-me          /about/  301
+/about-me          /        301
+/about             /        301
+/about/            /        301
+/about/*           /        301
 /writing           /        302
 /writing/*         /        302
 /posts             /        302
