@@ -16,7 +16,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR = os.path.join(ROOT, '_design', 'frames')
 SITE = 'https://sathishudhaya.com'
-OG = SITE + '/og-2026c.png'
+OG = SITE + '/og-2026d.png'
 
 LINKS = {
     'Home-Workbench-Blue.dc.html': '/',
@@ -28,6 +28,10 @@ LINKS = {
     'CaseStudy-Hanomi.dc.html': '/hanomi/',
     'Resume.dc.html': '/resume/',
     'Work.dc.html': '/work/',
+    'CaseStudy-Powerplay.dc.html': '/powerplay/',
+    'CaseStudy-BOQ.dc.html': '/boq/',
+    'CaseStudy-DPR.dc.html': '/dpr/',
+    'About.dc.html': '/about/',
     'https://sathishudhaya.com/delivery-board/': '/delivery-board/',
     'https://sathishudhaya.com/powerplay/': '/powerplay/',
     'https://sathishudhaya.com/': '/work/',
@@ -51,6 +55,15 @@ PAGES = [
      'A home page for Hanomi, an AI tool that turns 3D CAD models into 2D engineering drawings: show the drawing, not the pitch.'),
     ('Work.dc.html', 'work', 'All work · Sathish Udhayakumar',
      'Case studies by Sathish Udhayakumar, Senior Product Designer: AutoLog, Delivery Board, Design System, Side navigation, SPI Service, Hanomi and Powerplay.'),
+    ('CaseStudy-Powerplay.dc.html', 'powerplay', 'Powerplay case study · Sathish Udhayakumar',
+     'Three and a half years designing site and office tools for construction companies across India, including a field app for people new to apps.'),
+    ('CaseStudy-BOQ.dc.html', 'boq', 'Bill of Quantities case study · Sathish Udhayakumar',
+     'A Powerplay feature that compares what a project spent with what it budgeted. From research to tested design in two sprints.'),
+    ('CaseStudy-DPR.dc.html', 'dpr', 'Daily Progress Report case study · Sathish Udhayakumar',
+     'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
+    ('About.dc.html', 'about', 'About · Sathish Udhayakumar',
+     'Five years in civil engineering, then five in product design at Powerplay and Krane. Engineer first. Designer now.'),
+    ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
     ('Resume.dc.html', 'resume', 'Resume · Sathish Udhayakumar',
      'Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.'),
 ]
@@ -155,6 +168,15 @@ def page(frame, out, title, desc):
     if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
         tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)
         helmet = helmet.replace('</style>', '.wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}.wb .hn:hover{color:var(--acl)}</style>', 1)
+    # Header: /About sits between /Work and /Resume on every page.
+    tpl = re.sub(r'(<a href="Resume\.dc\.html"[^>]*>/Resume</a>)', '<a href="About.dc.html"%s>/About</a>\\1' % (' aria-current="page"' if frame == 'About.dc.html' else ''), tpl, count=1)
+    # Footer: Resume is a page on this site, so no outside-link arrow.
+    tpl = re.sub(r'(<a href="Resume\.dc\.html">Resume)<svg class="ext"[^>]*>.*?</svg>', '\\1', tpl)
+    # "hover to pause" only where people can hover.
+    tpl = tpl.replace('<span class="mi" style="margin-left:8px">Live demos · hover to pause</span>', '<span class="mi hvo" style="margin-left:8px">Live demos · hover to pause</span>')
+    helmet = helmet.replace('</style>', '@media (hover:none),(max-width:600px){.wb .hvo{display:none}}.wb footer a{white-space:nowrap}@media (max-width:480px){.wb .hbar{padding:0 16px;gap:8px}.wb .hr{gap:10px}.wb .hr a{letter-spacing:0.02em}.wb .hn{overflow:hidden;text-overflow:ellipsis}}@media (max-width:400px){.wb .hr{gap:8px}.wb .hr a{letter-spacing:0}}</style>', 1)
+    # Same role line as the other Krane case studies.
+    tpl = tpl.replace('<dd>Senior Product Designer, start to finish</dd>', '<dd>The only designer, end to end</dd>')
     # "Work" in the header, breadcrumb and table of contents opens the All work page.
     for a, b in [('<a href="Home-Workbench-Blue.dc.html">/Work</a>', '<a href="Work.dc.html">/Work</a>'),
                  ('<a href="#work">/Work</a>', '<a href="Work.dc.html">/Work</a>'),
@@ -165,12 +187,12 @@ def page(frame, out, title, desc):
     # Site-specific copy changes
     if frame == 'Home-Workbench-Blue.dc.html':
         # The hero button downloads the PDF; the header link opens the resume page.
-        helmet = helmet.replace('</style>', '@media (max-width:600px){.wb .btn{white-space:nowrap;font-size:15px;padding:0 14px}.wb .tl{flex-direction:column;gap:8px}.wb .tl li+li::before{display:none}.wb .stg .al,.wb .stg .db,.wb .stg .ds{zoom:.62}}</style>', 1)
+        helmet = helmet.replace('</style>', '@media (max-width:600px){.wb .btn{white-space:nowrap;padding:0 12px}.wb .tl{flex-direction:column;gap:8px}.wb .tl li+li::before{display:none}.wb .stg .al{zoom:.7}.wb .stg .db{zoom:.64}.wb .stg .ds{zoom:.85}}</style>', 1)
         tpl = tpl.replace('<a class="btn pri" href="/resume/"', '<a class="btn pri" href="/Sathish-Udhayakumar-Resume.pdf" download')
     if frame == 'CaseStudy-DeliveryBoard.dc.html':
         helmet = helmet.replace('</style>', '.wb .csb>.shot+.p,.wb .csb>.capx+.p,.wb .csb>.ctab+.p{margin-top:24px}.wb .csb>.h3n{margin-top:40px}.wb .csb>.h3n+.bl,.wb .csb>.h3n+.ctab{margin-top:16px}.wb .csb>.oc2+.nda{margin-top:12px}.wb .csb>.ctab+.shot{margin-top:24px}.wb .ctab td:first-child{width:30%}</style>', 1)
     if frame == 'Work.dc.html':
-        helmet = helmet.replace('</style>', '.wb .wkh{align-items:flex-start;text-align:left;padding:64px 32px 32px;gap:8px}.wb .stg.wimg img{display:block;max-width:88%;max-height:86%;width:auto;height:auto;border-radius:var(--r-md);box-shadow:0 0 0 0.5px var(--line2)}.wb .stg.wimg.trio{gap:16px}.wb .stg.wimg.trio img{max-width:26%}.wb .row.dc>.capt:first-child{padding-top:4px}@media (max-width:600px){.wb .stg .al,.wb .stg .db,.wb .stg .ds,.wb .stg .xs,.wb .stg .xn,.wb .stg .xh{zoom:.62}.wb .stg .xp{zoom:.8}.wb .wkh{padding:48px 20px 24px}}</style>', 1)
+        helmet = helmet.replace('</style>', '.wb .wkh{align-items:flex-start;text-align:left;padding:64px 32px 32px;gap:8px}.wb .stg.wimg img{display:block;max-width:88%;max-height:86%;width:auto;height:auto;border-radius:var(--r-md);box-shadow:0 0 0 0.5px var(--line2)}.wb .stg.wimg.trio{gap:16px}.wb .stg.wimg.trio img{max-width:26%}.wb .row.dc>.capt:first-child{padding-top:4px}@media (max-width:600px){.wb .stg .al,.wb .stg .xs{zoom:.7}.wb .stg .db,.wb .stg .xh{zoom:.64}.wb .stg .ds,.wb .stg .xn{zoom:.85}.wb .stg .xp{zoom:1}.wb .wkh{padding:48px 20px 24px}}</style>', 1)
     if frame == 'Resume.dc.html':
         # Keep the phone number in the PDF only, not on a crawlable page.
         # The PDF keeps the phone number: write a print-only copy for _design/resume_pdf.js.
@@ -213,9 +235,14 @@ def page(frame, out, title, desc):
         '<script src="/js/dc-lite.js"></script>',
         '<script>', script.strip(), "dcMount(Component, 'dc-tpl', 'dc-root');", '</script>',
         '</body>', '</html>', ''])
-    d = os.path.join(ROOT, out)
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+    if out.endswith('.html'):
+        head = head.replace('<link rel="canonical" href="%s">' % url, '<meta name="robots" content="noindex">')
+        fpath = os.path.join(ROOT, out)
+    else:
+        d = os.path.join(ROOT, out)
+        os.makedirs(d, exist_ok=True)
+        fpath = os.path.join(d, 'index.html')
+    with open(fpath, 'w', encoding='utf-8') as f:
         f.write(head + '\n' + body)
     left = re.findall(r'href="[A-Za-z-]+\.dc\.html"', tpl)
     if left:
