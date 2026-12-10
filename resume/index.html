@@ -2,205 +2,282 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resume · Sathish Udhayakumar</title>
 <meta name="description" content="Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.">
 <link rel="canonical" href="https://sathishudhaya.com/resume/">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://sathishudhaya.com/resume/">
 <meta property="og:title" content="Resume · Sathish Udhayakumar">
-<meta property="og:description" content="I design simple products for complex work.">
+<meta property="og:description" content="Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.">
 <meta property="og:image" content="https://sathishudhaya.com/og-2026c.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
-ul{list-style:none}
-a{color:var(--c-ink)}
-a:hover{color:var(--c-accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px;border-radius:2px}
-b{font-weight:600}
-.col{max-width:1008px;margin:0 auto;padding:0 24px}
+body{margin:0;background:#0a0a0a}body:has(.wb.light){background:#fff}
 
-.nav{display:flex;justify-content:center;gap:24px;padding-top:24px;font-size:14px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;text-decoration:none;color:var(--c-t2)}
-.nav a:hover{color:var(--c-accent)}
-.nav a[aria-current]{color:var(--c-ink);text-decoration:underline wavy var(--c-accent) 1px;text-underline-offset:6px}
+body{margin:0;background:#0a0a0a}body:has(.wb.light){background:#fff}
+.wb *{margin:0;padding:0;box-sizing:border-box}
+/* ---------- Tokens · Workbench Blue ----------
+   colour: bg page · sf surface · tint raised/ghost · line/line2 hairlines · ink/mut/faint text
+           act = action blue (fills) · on = text on action · acl = blue for text/icons · acs = blue tint
+           live = status green (available, done) and the 'after' number in a result · warn = in-progress amber (demos only)
+           bad = red, only the 'before' number in a result
+   rule:   blue = clickable only. Status uses live green. Result card: before = bad red, after = live green. Demos may show blue as depicted UI.
+   type:   11 micro · 12 small · 13 ui · 16 body/sub/button · 20 title/hero line · 24 heading   (Geist 400/500)
+   space:  4 8 12 16 24 32 48 64 (2/3/6/10 only inside demos)
+   radius: 4 buttons, icon buttons, tags · 8 sm · 12 md · 20 lg · pill only for dots
+   size:   24 tag · 32 icon button · 40 button · 56 header
+   motion: 150 fast · 300 base · 450 slow   ease-standard / ease-spring */
+.wb{--bg:#0a0a0a;--sf:#141414;--tint:rgba(255,255,255,0.06);--line:rgba(255,255,255,0.1);--line2:rgba(255,255,255,0.15);--ink:#f5f5f5;--mut:#a1a1a1;--faint:#7a7a7a;--act:#3b5bff;--on:#ffffff;--acl:#7b93ff;--acs:rgba(59,91,255,0.18);--live:#34d399;--warn:#f5a524;--bad:#b85c5c;
+--r-btn:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;--t1:150ms;--t2:300ms;--t3:450ms;--es:cubic-bezier(0.4,0,0.2,1);--sp:cubic-bezier(0.34,1.56,0.64,1);
+background:var(--bg);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;min-height:100vh;transition:background var(--t2) var(--es),color var(--t2) var(--es);-webkit-font-smoothing:antialiased}
+.wb.light{--bg:#ffffff;--sf:#fafafa;--tint:rgba(0,0,0,0.05);--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--ink:#0a0a0a;--mut:#525252;--faint:#737373;--act:#3b5bff;--on:#ffffff;--acl:#3b5bff;--acs:rgba(59,91,255,0.12);--live:#059669;--warn:#d97706;--bad:#c25555}
+/* ---------- Base ---------- */
+.wb .num{font-variant-numeric:tabular-nums}
+.wb a,.wb button{font-family:inherit;color:inherit}
+.wb button{background:none;border:0;cursor:pointer}
+.wb :focus-visible{outline:2px solid var(--act);outline-offset:3px;border-radius:6px}
+html:not(.kbd) .wb :focus-visible{outline:none}
+.wb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wb .frame{width:100%;max-width:718px;margin:0 auto;border-left:0.5px solid var(--line);border-right:0.5px solid var(--line);min-height:100vh;position:relative}
+.wb .row{border-bottom:0.5px solid var(--line);padding:32px}
+/* type styles */
+.wb .mi{font-size:11px;line-height:16px;color:var(--faint)}
+.wb .ui{font-size:13px;line-height:20px}
+.wb .mu{color:var(--mut)}
+.wb .qlb{text-transform:uppercase;letter-spacing:0.12em}
+/* ---------- Header bar (sticky) ---------- */
+.wb .hbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px 0 32px;background:color-mix(in srgb,var(--sf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:0.5px solid var(--line)}
+.wb .hl{display:flex;align-items:center;gap:24px;min-width:0}
+.wb .hl b{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+.wb .clk,.wb .hr a{font:400 11px/16px 'Geist',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .clk{display:inline-flex;align-items:center;gap:8px}
+.wb .clk svg{display:none}
+.wb .hr{display:flex;align-items:center;gap:24px}
+.wb .hr a{text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .hr a:hover{color:var(--acl)}
+.wb .htog{width:32px;height:32px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background var(--t1) var(--es)}
+.wb .htog:hover{background:var(--tint)}
+.wb .htog svg{width:16px;height:16px}
+@media (max-width:600px){.wb .hl{gap:12px}.wb .clk{letter-spacing:0.06em}.wb .hr{gap:16px}}
+/* ---------- Hero ---------- */
+.wb .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:64px 32px 48px}
+.wb .hero>.stat{margin-bottom:16px}.wb .hero>.lead{margin-bottom:32px}.wb .hero>.tl{margin-top:48px}
+.wb .lead{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;max-width:560px}
+.wb .lead>.mu{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
+.wb.light .lead>.mu{color:var(--faint)}
+/* ---------- Tag (status · metric · meta) ---------- */
+.wb .stat,.wb .met{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:var(--r-btn);font-size:12px;line-height:16px;white-space:nowrap}
+.wb .stat{background:var(--sf);color:var(--ink)}
+.wb .stat .sx{color:var(--mut)}
+.wb .sdot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);animation:sdot 2.4s var(--es) infinite}
+@keyframes sdot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 0%,transparent)}}
+.wb .met{padding:0 8px;font-weight:500;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .co{color:var(--faint);font-size:12px;margin:0 4px}
+@media (max-width:600px){.wb .stat .sx{display:none}.wb .co{display:none}}
+/* ---------- Career strip ---------- */
+.wb .tl{list-style:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:16px}
+.wb .tl li{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.wb .tl li+li::before{content:"";width:24px;height:1px;background:var(--line2);margin:0 12px}
+.wb .tl .tn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--faint);margin-right:8px;vertical-align:1px}
+.wb .tl .ty{color:var(--faint)}
+.wb .tl .now{color:var(--ink)}
+.wb .tl .now .tn::before{background:var(--ink);box-shadow:none}
+.wb .tl .now .ty{color:var(--mut)}
+@media (max-width:600px){.wb .tl li+li::before{width:12px;margin:0 8px}}
+/* ---------- Button ---------- */
+.wb .btns{display:flex;gap:8px}
+.wb .btn{height:40px;padding:0 16px;border-radius:var(--r-btn);font-size:16px;line-height:24px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--tint);color:var(--ink);transition:transform 80ms var(--es),background var(--t1) var(--es),box-shadow 80ms var(--es)}
+.wb .btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.wb .btn{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.wb .btn.pri{background:var(--act);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--act) 62%,#000)}
+.wb .btn.pri:hover{background:color-mix(in srgb,var(--act) 88%,#000)}
+.wb .btn:active,.wb .btn.pri:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+.wb .btn[disabled]{opacity:0.4;pointer-events:none}
+/* ---------- Section header ---------- */
+.wb .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
+/* ---------- Work card (stage + caption) ---------- */
+.wb .dc{padding:16px}
+.wb .stg{position:relative;height:340px;border-radius:var(--r-lg);background:var(--sf);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wb .ctl{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:var(--r-btn);background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;opacity:0.8;transition:opacity var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .ctl svg{width:12px;height:12px}
+.wb .dc:hover .ctl,.wb .ctl:focus-visible,.wb .ctl[aria-pressed=true]{opacity:1;color:var(--ink)}
+.wb .capt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 12px 4px;font-size:13px;line-height:20px;text-decoration:none}
+.wb .capt b{font-weight:500;transition:color var(--t1) var(--es)}
+.wb .capt svg{color:var(--faint);transition:transform var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .capt:hover svg{transform:translate(2px,-2px)}
+.wb .capt:hover svg,.wb .capt:hover b{color:var(--acl)}
+.wb .capt:hover .met{background:var(--acs);color:var(--acl)}
+.wb .cr{display:inline-flex;align-items:center;gap:8px;flex:none}
+/* ---------- Demo: AutoLog ---------- */
+.wb .al{display:flex;align-items:center;gap:16px}
+.wb .doc{width:120px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.wb .pg{position:relative;width:96px;height:124px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.wb .pg i{height:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .pg i:nth-child(2n){width:72%}
+.wb .scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--live) 30%,transparent));border-bottom:1px solid var(--live);animation:sc 1.4s var(--es) infinite}
+.wb .al.p0 .scan,.wb .al.p6 .scan,.wb .paused .scan{animation-play-state:paused;opacity:0}
+@keyframes sc{from{top:-18px}to{top:124px}}
+.wb .flow{color:var(--faint);width:18px;height:18px}
+.wb .tbl{width:300px;border-radius:var(--r-md);background:var(--bg);border:0.5px solid var(--line2);overflow:hidden}
+.wb .th,.wb .tr{display:grid;grid-template-columns:1.4fr 1fr 0.6fr;gap:8px;padding:0 12px;align-items:center;font-size:11px;line-height:16px}
+.wb .th{height:30px;color:var(--faint);border-bottom:0.5px solid var(--line)}
+.wb .tb{height:156px}
+.wb .tr{height:26px;opacity:0;transform:translateY(6px);transition:opacity var(--t2) var(--es),transform var(--t3) var(--sp)}
+.wb .tr span:last-child,.wb .th span:last-child{text-align:right}
+.wb .tf{display:flex;justify-content:space-between;padding:8px 12px;border-top:0.5px solid var(--line)}
+.wb .al.p1 .tr:nth-child(-n+1),.wb .al.p2 .tr:nth-child(-n+2),.wb .al.p3 .tr:nth-child(-n+3),.wb .al.p4 .tr:nth-child(-n+4),.wb .al.p5 .tr:nth-child(-n+5),.wb .al.p6 .tr:nth-child(-n+6){opacity:1;transform:none}
+/* ---------- Demo: Delivery Board ---------- */
+.wb .db{position:relative;width:520px}
+.wb .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb .cl{border-radius:var(--r-md);background:var(--tint);padding:10px;display:flex;flex-direction:column;gap:8px;height:220px}
+.wb .cl .mi i{font-style:normal;color:var(--mut);margin-left:4px}
+.wb .gh{height:44px;border-radius:var(--r-sm);border:0.5px dashed var(--line2)}
+.wb .mv{position:absolute;top:34px;left:10px;width:calc((100% - 16px)/3 - 20px);height:58px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform var(--t3) var(--sp)}
+.wb .db.c1 .mv{transform:translateX(calc(100% + 28px))}
+.wb .db.c2 .mv{transform:translateX(calc(200% + 56px))}
+.wb .mt{font-size:12px;font-weight:500}
+.wb .ms{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.wb .sd{width:6px;height:6px;border-radius:var(--r-pill);background:var(--faint);transition:background var(--t2) var(--es)}
+.wb .db.c1 .sd{background:var(--warn)}.wb .db.c2 .sd{background:var(--live)}
+/* ---------- Demo: Design System ---------- */
+.wb .ds{display:flex;flex-direction:column;align-items:center;gap:24px}
+.wb .cmp{position:relative;padding:32px 40px;border-radius:var(--r-md);border:0.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;min-width:260px}
+.wb .tok{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--sf)}
+.wb .bt{height:40px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font-size:16px;font-weight:500;transition:all var(--t3) var(--sp)}
+.wb .ds.v0 .bt{background:var(--act);color:var(--on)}
+.wb .ds.v1 .bt{background:var(--tint);color:var(--ink)}
+.wb .ds.v2 .bt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--line2)}
+.wb .ds.v3 .bt{height:32px;padding:0 12px;font-size:13px;background:var(--act);color:var(--on)}
+.wb .vs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .vs span{height:24px;padding:0 12px;border-radius:var(--r-pill);display:flex;align-items:center;font-size:11px;color:var(--faint);transition:background var(--t2) var(--es),color var(--t2) var(--es)}
+.wb .ds.v0 .vs span:nth-child(1),.wb .ds.v1 .vs span:nth-child(2),.wb .ds.v2 .vs span:nth-child(3),.wb .ds.v3 .vs span:nth-child(4){background:var(--bg);color:var(--acl)}
+/* ---------- Contact ---------- */
+.wb .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 32px}
+.wb .ctl2{display:flex;flex-direction:column;gap:8px}
+.wb .cth{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px}
+.wb .cta .ui{max-width:480px}
+.wb .rec{display:inline-block;margin-top:8px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .rec:hover{color:var(--acl)}
+/* ---------- Footer ---------- */
+.wb footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-size:12px;line-height:16px;color:var(--faint)}
+.wb footer a{text-decoration:none;color:var(--mut);transition:color var(--t1) var(--es)}.wb footer a:hover{color:var(--acl)}
+@media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
 
-.label{font:400 14px/1.4 'DM Sans',sans-serif;color:var(--c-t2);letter-spacing:0}
-h1{margin-top:16px;font:600 clamp(40px,7vw,56px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-1.4px}
-.sub{margin-top:16px;font-size:16px;color:var(--c-t2)}
-.sub b{color:var(--c-ink);font-weight:500}
 
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:120px}
-.side{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
-.contact{text-align:right;font-size:14px;line-height:1.4}
-.contact a{display:inline-flex;align-items:center;min-height:28px;color:var(--c-t2);text-decoration:none}
-.contact a:hover{color:var(--c-accent)}
-.acts{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:1px 16px 0;border:1px solid var(--c-line);border-radius:999px;background:var(--c-bg);color:var(--c-ink);font:500 14px/1 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{border-color:var(--c-accent);color:var(--c-accent)}
-.btn.dark{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-bg)}
-.btn.dark:hover{background:var(--c-ink3);border-color:var(--c-ink3);color:var(--c-bg)}
+@page{size:A4;margin:0}
 
-.lead{margin-top:48px;font-size:20px;line-height:1.5;color:var(--c-t2);max-width:720px}
-.lead b{color:var(--c-ink);font-weight:500}
+.rs{
+ width:794px;height:1123px;margin:0 auto;background:var(--sf);border-radius:var(--r-sm);color:var(--mut);font:400 12px/18px 'Geist',ui-sans-serif,system-ui,sans-serif;
+ padding:48px;box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.rs *{margin:0;padding:0;box-sizing:border-box}
+.rs b{font-weight:500;color:var(--ink)}
+.rs .mu{color:var(--faint)}
+.rs a{color:var(--acl);text-decoration:none}
+.rs a:hover{text-decoration:underline;text-underline-offset:2px}
+.rs .top{padding-bottom:12px;border-bottom:0.5px solid var(--line2)}
+.rs h1{font-size:20px;line-height:28px;font-weight:500;color:var(--ink);letter-spacing:-0.01em}
+.rs .ti{font-size:13px;line-height:20px;color:var(--mut);margin-top:4px}
+.rs .ct{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:12px;line-height:18px;color:var(--ink)}.rs .ct a{color:var(--ink)}
 
-section{padding-top:56px}
-section>h2{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-section>h2::after{content:"";flex:1;height:1px;background:var(--c-line)}
-.job+.job{margin-top:40px}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.job h3{font:600 20px/1.3 'Bricolage Grotesque',sans-serif;letter-spacing:-.2px}
-.job h3 span{font:400 16px 'DM Sans',sans-serif;color:var(--c-t2);letter-spacing:0}
-.date{font-size:14px;color:var(--c-t2);white-space:nowrap}
-.now{color:var(--c-green2)}
-.about{margin-top:4px;font-size:14px;line-height:1.5;color:var(--c-t2)}
-.pts{margin-top:16px;display:grid;gap:8px}
-.pts li{position:relative;padding-left:20px;font-size:16px;line-height:1.55;color:var(--c-t2)}
-.pts li::before{content:"–";position:absolute;left:0;color:var(--c-t3)}
-.pts li b{color:var(--c-ink);font-weight:500}
-.cs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:16px;font-size:14px}
-.cs .k{color:var(--c-t2)}
-.cs a{display:inline-flex;align-items:center;min-height:32px;color:var(--c-ink);text-decoration:none;font-weight:500}
-.cs a:hover{color:var(--c-accent)}
-.line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 0;font-size:16px;line-height:1.5}
-.line b{font-weight:500}
-.rows>div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:6px 0;font-size:16px;line-height:1.5}
-.rows dt{font-size:14px;color:var(--c-t2);line-height:1.7}
-.org{color:var(--c-t2)}
-
-footer{margin-top:48px;padding-bottom:72px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--c-t2)}
-footer a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--c-t2);text-decoration:none}
-footer a:hover{color:var(--c-accent)}
-
-@media (max-width:760px){
-  .top{flex-direction:column;align-items:flex-start;padding-top:72px}
-  .side{align-items:flex-start}
-  .contact{text-align:left}
-  .lead{margin-top:32px;font-size:18px}
-  section{padding-top:48px}
-  .hd,.line{flex-direction:column;gap:2px}
-  .rows>div{grid-template-columns:1fr;gap:0}
-}
+.rs .sum{font-size:12px;line-height:18px;margin-top:12px}
+.rs section{margin-top:24px}
+.rs h2{font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);padding-bottom:8px;border-bottom:0.5px solid var(--line);margin-bottom:8px}
+.rs .job+.job{margin-top:16px}
+.rs .job header{display:flex;align-items:center;gap:8px}.rs .job header .when{margin-left:auto}.rs .met{font-size:11px;line-height:20px;height:20px;font-weight:500;color:var(--ink);padding:0 8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs h3{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+.rs .when{font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs .sub{font-size:12px;color:var(--faint)}
+.rs .job ul{list-style:none;margin-top:8px;display:grid;gap:4px}
+.rs .job li{position:relative;padding-left:16px}
+.rs .job li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.rs .cs{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.rs .lb{color:var(--faint)}
+.rs .rows{list-style:none;display:grid;gap:4px}
+.rs .rows li{display:flex;justify-content:space-between;gap:16px}
+.rs .kv{display:grid;grid-template-columns:96px 1fr;gap:4px 16px}
+.rs .kv dt{color:var(--faint)}.rs .kv dd{color:var(--ink)}
+@media print{html,body{background:#fff}}
+.rs h1 a.hm{color:inherit}
+.wb.light .rs{background:var(--bg);box-shadow:0 0 0 0.5px var(--line2)}
+.wb.light .rpage{background:var(--sf)}
+.wb .rpage{padding:48px 32px 64px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.wb .rtop{width:794px;max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wb .rtop h2{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+.wb .rtop p{font-size:13px;line-height:20px;color:var(--faint)}
+.wb .hr a[aria-current]{color:var(--ink)}
+.wb .hn{text-decoration:none;color:var(--ink)}
+.wb .hbar{padding:0 max(24px,calc((100% - 794px)/2))}
+@media (max-width:840px){.wb .rs{transform-origin:top left}}
 @media print{
-  .nav,.acts,footer{display:none!important}
-  .top{padding-top:0}
-  section{padding-top:24px}
-  .job{break-inside:avoid}
-  .lead{margin-top:16px;font-size:14px}
-  .pts li{font-size:13px}
-  a{text-decoration:none}
+ .wb .hbar,.wb .rtop{display:none!important}
+ .wb,.wb .rpage{background:#fff!important;padding:0!important;min-height:0}
+ .wb .rs{--bg:#ffffff;--sf:#ffffff;--ink:#0a0a0a;--mut:#525252;--faint:#737373;--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--acl:#3b5bff;background:#fff!important;box-shadow:none!important;border-radius:0}
 }
-</style>
-<style>#talk h2{margin:0 0 16px!important}#talk a:hover{color:var(--c-accent)!important}#talk button:hover{color:var(--c-accent);border-color:var(--c-accent)!important}#talk button:focus-visible,#talk a:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}</style>
-<meta name="color-scheme" content="light dark" data-dm><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-dm><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" data-dm><script data-dm>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><style data-dm>:root{--c-ink:#0a0a0a;--c-ink2:#171717;--c-ink3:#262626;--c-t2:#5c5c5c;--c-t25:#737373;--c-dim:#8a8a8a;--c-t3:#a3a3a3;--c-line2:#d4d4d4;--c-line:#e5e5e5;--c-line0:#eeeeee;--c-s3:#f5f5f5;--c-s2:#fafafa;--c-bg:#ffffff;--c-accent:#3e6dec;--c-green:#16a34a;--c-green2:#15803d;--c-accent-soft:#ecf1fd;--c-accent-line:#c5d3f9;--c-hl:#fef3c7;--c-green-soft:#ecfdf3;color-scheme:light}:root[data-theme=dark]{--c-ink:#ededed;--c-ink2:#e5e5e5;--c-ink3:#d4d4d4;--c-t2:#a3a3a3;--c-t25:#8f8f8f;--c-dim:#737373;--c-t3:#737373;--c-line2:#3a3a3a;--c-line:#262626;--c-line0:#222222;--c-s3:#1a1a1a;--c-s2:#141414;--c-bg:#0a0a0a;--c-accent:#7c9cf5;--c-green:#22c55e;--c-green2:#4ade80;--c-accent-soft:#1a2340;--c-accent-line:#2f3f6e;--c-hl:#3a3115;--c-green-soft:#0f2a1a;color-scheme:dark}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c-ink:#ededed;--c-ink2:#e5e5e5;--c-ink3:#d4d4d4;--c-t2:#a3a3a3;--c-t25:#8f8f8f;--c-dim:#737373;--c-t3:#737373;--c-line2:#3a3a3a;--c-line:#262626;--c-line0:#222222;--c-s3:#1a1a1a;--c-s2:#141414;--c-bg:#0a0a0a;--c-accent:#7c9cf5;--c-green:#22c55e;--c-green2:#4ade80;--c-accent-soft:#1a2340;--c-accent-line:#2f3f6e;--c-hl:#3a3115;--c-green-soft:#0f2a1a;color-scheme:dark}}html[data-theme=dark] .pgrid .g1{background:radial-gradient(100% 100% at 100% 0%,#3a2a12 0%,rgba(58,42,18,0) 65%),#151310}html[data-theme=dark] .pgrid .g2{background:radial-gradient(100% 100% at 100% 0%,#1b2647 0%,rgba(27,38,71,0) 65%),#11131a}html[data-theme=dark] .pgrid .g3{background:radial-gradient(100% 100% at 100% 0%,#363012 0%,rgba(54,48,18,0) 65%),#151410}html[data-theme=dark] .pgrid .g4{background:radial-gradient(100% 100% at 100% 0%,#14352a 0%,rgba(20,53,42,0) 65%),#101614}html[data-theme=dark] .pgrid .g5{background:radial-gradient(70% 140% at 100% 0%,#2a2147 0%,rgba(42,33,71,0) 65%),#141219}html[data-theme=dark] .pgrid article::after{background:rgba(10,10,10,.55)}html[data-theme=dark] .pgrid .go{box-shadow:none}html[data-theme=dark] .kn figure:nth-child(1){background:#1a1710}html[data-theme=dark] .kn figure:nth-child(2){background:#12151d}html[data-theme=dark] .kn figure:nth-child(3){background:#111a15}html[data-theme=dark] .sn figure:nth-child(1){background:#1a1710}html[data-theme=dark] .sn figure:nth-child(2){background:#12151d}html[data-theme=dark] .sn figure:nth-child(3){background:#111a15}html[data-theme=dark] img{filter:brightness(.92)}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .pgrid .g1{background:radial-gradient(100% 100% at 100% 0%,#3a2a12 0%,rgba(58,42,18,0) 65%),#151310}html:not([data-theme=light]) .pgrid .g2{background:radial-gradient(100% 100% at 100% 0%,#1b2647 0%,rgba(27,38,71,0) 65%),#11131a}html:not([data-theme=light]) .pgrid .g3{background:radial-gradient(100% 100% at 100% 0%,#363012 0%,rgba(54,48,18,0) 65%),#151410}html:not([data-theme=light]) .pgrid .g4{background:radial-gradient(100% 100% at 100% 0%,#14352a 0%,rgba(20,53,42,0) 65%),#101614}html:not([data-theme=light]) .pgrid .g5{background:radial-gradient(70% 140% at 100% 0%,#2a2147 0%,rgba(42,33,71,0) 65%),#141219}html:not([data-theme=light]) .pgrid article::after{background:rgba(10,10,10,.55)}html:not([data-theme=light]) .pgrid .go{box-shadow:none}html:not([data-theme=light]) .kn figure:nth-child(1){background:#1a1710}html:not([data-theme=light]) .kn figure:nth-child(2){background:#12151d}html:not([data-theme=light]) .kn figure:nth-child(3){background:#111a15}html:not([data-theme=light]) .sn figure:nth-child(1){background:#1a1710}html:not([data-theme=light]) .sn figure:nth-child(2){background:#12151d}html:not([data-theme=light]) .sn figure:nth-child(3){background:#111a15}html:not([data-theme=light]) img{filter:brightness(.92)}}.tt{position:absolute;top:24px;right:max(24px,calc((100vw - 960px)/2));z-index:20;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:22px;background:none;color:var(--c-t2);cursor:pointer;transition:color .2s,background .2s}.tt:hover{color:var(--c-accent);background:var(--c-s3)}.tt:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}@media (max-width:600px){nav[aria-label=Main]{justify-content:flex-start!important;gap:20px!important;padding-right:64px}nav[aria-label=Main][style]{padding-left:24px!important}}nav[aria-label=Main] a[aria-current]{text-decoration:none!important;position:relative;color:var(--c-ink)!important}nav[aria-label=Main] a[aria-current]::after{content:"";position:absolute;left:2px;right:2px;bottom:8px;height:2px;border-radius:2px;background:var(--c-ink)}.tt .sun{display:none}html[data-theme=dark] .tt .sun{display:block}html[data-theme=dark] .tt .moon{display:none}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .tt .sun{display:block}html:not([data-theme=light]) .tt .moon{display:none}}</style></head>
-<body><button class="tt" type="button" aria-label="Switch to dark theme" data-dm><svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><script data-dm>(function(){var b=document.querySelector(".tt"),r=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function dark(){var t=r.getAttribute("data-theme");return t?t==="dark":m.matches}function label(){b.setAttribute("aria-label",dark()?"Switch to light theme":"Switch to dark theme")}b.addEventListener("click",function(){var n=dark()?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}label()});if(m.addEventListener)m.addEventListener("change",label);label()})()</script>
-<div class="col" id="top">
-<nav class="nav" aria-label="Main">
-<a href="/">Home</a>
-<a href="/work/">Work</a>
-<a href="/about/">About</a>
-<a href="/resume/" aria-current="page">Resume</a>
-</nav>
-<main>
-<header class="top">
-<div>
-<p class="label">Resume</p>
-<h1>Sathish Udhayakumar</h1>
-<p class="sub"><b>Senior Product Designer</b> · Coimbatore, India · Remote or relocation</p>
-</div>
-<div class="side">
-<ul class="contact">
-<li><a href="mailto:sathisjun1@gmail.com">sathisjun1@gmail.com</a></li>
-<li><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in new tab)">linkedin.com/in/sathisudhaya ↗</a></li>
-</ul>
-<div class="acts">
-<a class="btn dark" href="/Sathish-Udhayakumar-Resume.pdf" download><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
-</div>
-</div>
-</header>
 
-<p class="lead">Senior product designer. I design simple products for complex work, from AI tools to web and mobile apps and design systems. At Krane I lead design for AI agents and decide <b>when the AI acts on its own and when a person checks first</b>. I led AutoLog, an AI tool that turns 500+ page specs into procurement logs, with <b>about 10× more weekly customer users</b> after launch. Before design, I spent five years in civil engineering. I used to be the user.</p>
-
-<section aria-labelledby="s1">
-<h2 id="s1" class="label">Experience</h2>
-<div class="job">
-<div class="hd"><h3>Senior Product Designer <span>· Krane</span></h3><span class="date">Apr 2025 – <span class="now">Present</span></span></div>
-<p class="about">US-based AI platform for construction procurement · Remote. Only designer until Sep 2026, then with a design agency.</p>
-<ul class="pts">
-<li>Led the design strategy for Krane’s AI agents: where they help, and <b>when they act or ask first</b>. It became the base of AutoLog V2.</li>
-<li>Led AutoLog, an AI tool that turns 500+ page specs into procurement logs. A person checks every result. <b>About 10× more weekly customer users</b> after launch.</li>
-<li>Redesigned and shipped Submittals: <b>three pages merged into one</b>, and a vague “Critical” label replaced with clear deadlines.</li>
-<li>Merged two delivery pages into one Delivery Board. Within weeks, <b>9 in 10 delivery visits</b> moved to it. I also designed how materials link to deliveries, now live.</li>
-<li>Set up Krane’s <b>first design tokens and type styles</b>. A later platform proposal built on them.</li>
-</ul>
-<p class="cs"><span class="k">Case studies</span><a href="/autolog/">AutoLog →</a><a href="/delivery-board/">Delivery Board →</a><a href="/design-system/">Design System →</a></p>
+@media screen and (max-width:840px){.wb .rpage{padding:24px 16px 48px}.rs{width:100%!important;height:auto!important;padding:24px 20px!important}.rs .job header{flex-wrap:wrap;row-gap:0}.rs .job header .when{margin-left:0;width:100%}.rs .rows li{flex-direction:column;gap:0}.rs .kv{grid-template-columns:80px minmax(0,1fr)}}@media (max-width:480px){.wb .clk{display:none}.wb .hl b,.wb .hn{white-space:nowrap}}.wb .shot img{display:block;width:100%;height:auto;border-radius:var(--r-md);border:0.5px solid var(--line);background:var(--sf)}.wb .shot.phones{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}.wb .shot.phones img{border-radius:var(--r-lg)}@media (max-width:600px){.wb .shot.phones{gap:8px}.wb .shot.phones img{border-radius:var(--r-md)}}</style>
+</head>
+<body>
+<div id="dc-root">
+<div class="wb ">
+<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="num">17:12:59 IST</span></span></div><nav class="hr" aria-label="Main"><a href="/">/Work</a><a href="/resume/" aria-current="page">/Resume</a><button class="htog" aria-label="Switch light and dark" data-dc-click="h1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"></path></svg></button></nav></header>
+<main class="rpage">
+<div class="rtop"><div><h2>Resume</h2><p>One page, A4</p></div><button class="btn pri" data-dc-click="h2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Save as PDF</button></div>
+<div class="rs">
+<div class="top"><h1><a class="hm" href="/">Sathish Udhayakumar</a></h1><p class="ti">Senior Product Designer · Coimbatore, India · Remote, hybrid or relocation</p>
+<ul class="ct"><li><a href="mailto:sathisjun1@gmail.com">sathisjun1@gmail.com</a></li><li><a href="/">sathishudhaya.com</a></li><li><a href="https://www.linkedin.com/in/sathisudhaya/">linkedin.com/in/sathisudhaya</a></li></ul></div>
+<p class="sum">Senior product designer. I design simple products for complex work, from AI tools to web and mobile apps and design systems. At Krane I lead design for AI agents and decide when the AI acts on its own and when a person checks first.</p>
+<section><h2>Experience</h2><article class="job"><header><h3>Senior Product Designer <span class="mu">·</span> Krane</h3><span class="met">80+ h → 6–7 h</span><span class="when">Apr 2025 – <b>Present</b></span></header><p class="sub">US-based AI platform for construction procurement · Remote · Only designer until Sep 2026, then with a design agency</p><ul><li>Led the design strategy for Krane’s AI agents: <b>where they help, and when they act or ask first</b>. It became the base of AutoLog V2.</li><li>Led AutoLog, an AI tool that turns 500+ page specs into procurement logs. A person checks every result. In the test run, <b>one list took 6–7 hours, down from 80+ by hand</b>.</li><li>Redesigned and shipped Submittals: <b>three pages merged into one</b>, and a vague “Critical” label replaced with clear deadlines.</li><li>Merged two delivery pages into one Delivery Board. Within weeks, <b>9 in 10 delivery visits moved to it</b>. I also designed how materials link to deliveries, now live.</li><li>Set up Krane’s <b>first design tokens and type styles</b>. A later platform proposal built on them.</li></ul><p class="cs"><a href="/autolog/">AutoLog<span aria-hidden="true"> ↗</span></a><a href="/delivery-board/">Delivery Board<span aria-hidden="true"> ↗</span></a><a href="/design-system/">Design System<span aria-hidden="true"> ↗</span></a><a href="/side-navigation/">Side navigation<span aria-hidden="true"> ↗</span></a></p></article><article class="job"><header><h3>Product Designer <span class="mu">·</span> Powerplay</h3><span class="met">15+ features</span><span class="when">Sep 2021 – Mar 2025</span></header><p class="sub">B2B SaaS that construction companies use to run their projects · Bengaluru</p><ul><li>Shipped <b>15+ features</b>, from field reporting and Bill of Quantities (BoQ) to materials and dashboards.</li><li>Led the field app <b>from zero to one</b> for site workers new to apps. Launched on Android.</li><li>Ran <b>50+ research sessions</b> with site and office teams. What I learned shaped the field app, BoQ and daily report.</li></ul><p class="cs"><a href="/powerplay/">Powerplay<span aria-hidden="true"> ↗</span></a></p></article><article class="job"><header><h3>Freelance Product Designer <span class="mu">·</span> Multiple companies</h3><span class="when"></span></header><p class="sub">Worked with SPI Service, Hanomi and Alignaura</p><ul><li>SPI Service: designed their first service app. The customer, the service engineer and accounts <b>work on one shared ticket</b>, instead of passing the job on by phone. Being built now.</li><li>Hanomi: designed the <b>marketing website</b> for an AI tool that turns 3D CAD models into 2D engineering drawings.</li></ul><p class="cs"><a href="/spi/">SPI Service<span aria-hidden="true"> ↗</span></a><a href="/hanomi/">Hanomi<span aria-hidden="true"> ↗</span></a></p></article></section>
+<section><h2>Before design</h2><ul class="rows"><li><span><b>R&amp;D Project Manager</b> <span class="mu">· ESS Construction · Managed R&amp;D projects</span></span><span class="when">2019 – 2021</span></li><li><span><b>Quality Assurance Specialist</b> <span class="mu">· OEMCONCRETE · Tested concrete quality</span></span><span class="when">2017 – 2019</span></li><li><span><b>Site Civil Engineer</b> <span class="mu">· SSS Construction · Site work on building projects</span></span><span class="when">2016 – 2017</span></li></ul></section>
+<section><h2>Skills and education</h2><dl class="kv"><dt>Design</dt><dd>Product design, information architecture, design systems</dd><dt>AI</dt><dd>Agentic workflows, human-in-the-loop review, error and confidence states</dd><dt>Research</dt><dd>User interviews, workflow analysis, product analytics</dd><dt>Tools</dt><dd>Figma, FigJam, Mixpanel, PostHog, Linear, Jira, Notion</dd><dt>Education</dt><dd>B.E. Civil Engineering · Karpagam University</dd></dl></section>
 </div>
-<div class="job">
-<div class="hd"><h3>Product Designer <span>· Powerplay</span></h3><span class="date">Sep 2021 – Mar 2025</span></div>
-<p class="about">B2B SaaS that construction companies use to run their projects · Bengaluru</p>
-<ul class="pts">
-<li>Shipped <b>15+ features</b>, from field reporting and Bill of Quantities (BoQ) to materials and dashboards.</li>
-<li>Led the field app <b>from zero to one</b> for site workers new to apps. Launched on Android.</li>
-<li>Ran <b>50+ research sessions</b> with site and office teams. What I learned shaped the field app, BoQ and daily report.</li>
-</ul>
-<p class="cs"><span class="k">Case study</span><a href="/powerplay/">Powerplay →</a></p>
-</div>
-</section>
-
-<section aria-labelledby="s2">
-<h2 id="s2" class="label">Before design</h2>
-<div class="line"><span><b>R&amp;D Project Manager</b> <span class="org">· ESS Construction · Managed R&amp;D projects</span></span><span class="date">2019 – 2021</span></div>
-<div class="line"><span><b>Quality Assurance Specialist</b> <span class="org">· OEMCONCRETE · Tested concrete quality</span></span><span class="date">2017 – 2019</span></div>
-<div class="line"><span><b>Site Civil Engineer</b> <span class="org">· SSS Construction · Site work on building projects</span></span><span class="date">2016 – 2017</span></div>
-</section>
-
-<section aria-labelledby="s3">
-<h2 id="s3" class="label">Skills</h2>
-<dl class="rows">
-<div><dt>Lead</dt><dd>Design strategy for AI agents, cross-functional work with product and engineering, prototyping to decide</dd></div>
-<div><dt>Design</dt><dd>Product design, information architecture, design systems</dd></div>
-<div><dt>AI</dt><dd>Agentic workflows, human-in-the-loop review, error and confidence states</dd></div>
-<div><dt>Research</dt><dd>User interviews, workflow analysis, product analytics</dd></div>
-<div><dt>Tools</dt><dd>Figma, FigJam, Mixpanel, PostHog, Linear, Jira, Notion</dd></div>
-</dl>
-</section>
-
-<section aria-labelledby="s4">
-<h2 id="s4" class="label">Education</h2>
-<div class="line"><span><b>B.E. Civil Engineering</b> <span class="org">· Karpagam University</span></span></div>
-</section>
-
-<section id="talk" aria-labelledby="tk-h" style="padding-top:72px">
-<h2 id="tk-h" style="margin:0 0 16px;font:400 14px/1.4 'DM Sans',sans-serif;letter-spacing:0;color:var(--c-t2)">Let’s talk</h2>
-<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px">
-<a id="tk-mail" href="mailto:sathisjun1@gmail.com?subject=Hello%20from%20your%20portfolio" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:32px;line-height:1.2;letter-spacing:-0.6px;color:var(--c-ink);text-decoration:none;overflow-wrap:anywhere">sathisjun1@gmail.com</a>
-<button type="button" class="copy" data-mail="sathisjun1@gmail.com" aria-label="Copy email address" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:1px 12px 0;border-radius:999px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-ink);font:500 13px/1 'DM Sans',sans-serif;cursor:pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>Copy</span></button>
-<span id="tk-st" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
-</div>
-<p style="margin:8px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;line-height:1.5;color:var(--c-t2)"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--c-green);flex:none"></span>I usually reply within 24 hours · It’s <span id="tk-clock" style="color:var(--c-ink);font-variant-numeric:tabular-nums">--:--</span> in Coimbatore</p>
-<nav aria-label="Elsewhere" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:0 24px;font-size:14px">
-<a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)" style="display:inline-flex;align-items:center;min-height:44px;color:var(--c-ink);text-decoration:none">LinkedIn ↗</a>
-<a href="/Sathish-Udhayakumar-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF (opens in new tab)" style="display:inline-flex;align-items:center;min-height:44px;color:var(--c-ink);text-decoration:none">Resume ↗</a>
-</nav>
-</section>
 </main>
-<footer>
-<span>© 2026 Sathish Udhayakumar</span>
-<a href="#top">Back to top <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
-</footer>
 </div>
+</div>
+<script>try{if(localStorage.getItem("wb-theme")==="light"){var w=document.querySelector("#dc-root .wb");if(w)w.classList.add("light")}}catch(e){}</script>
+<template id="dc-tpl">
+<div class="wb {{theme}}">
+<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">{{now}} IST</span></span></div><nav class="hr" aria-label="Main"><a href="/">/Work</a><a href="/resume/" aria-current="page">/Resume</a><button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button></nav></header>
+<main class="rpage">
+<div class="rtop"><div><h2>Resume</h2><p>One page, A4</p></div><button class="btn pri" onClick="{{save}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Save as PDF</button></div>
+<div class="rs">
+<div class="top"><h1><a class="hm" href="/">Sathish Udhayakumar</a></h1><p class="ti">Senior Product Designer · Coimbatore, India · Remote, hybrid or relocation</p>
+<ul class="ct"><li><a href="mailto:sathisjun1@gmail.com">sathisjun1@gmail.com</a></li><li><a href="/">sathishudhaya.com</a></li><li><a href="https://www.linkedin.com/in/sathisudhaya/">linkedin.com/in/sathisudhaya</a></li></ul></div>
+<p class="sum">Senior product designer. I design simple products for complex work, from AI tools to web and mobile apps and design systems. At Krane I lead design for AI agents and decide when the AI acts on its own and when a person checks first.</p>
+<section><h2>Experience</h2><article class="job"><header><h3>Senior Product Designer <span class="mu">·</span> Krane</h3><span class="met">80+ h → 6–7 h</span><span class="when">Apr 2025 – <b>Present</b></span></header><p class="sub">US-based AI platform for construction procurement · Remote · Only designer until Sep 2026, then with a design agency</p><ul><li>Led the design strategy for Krane’s AI agents: <b>where they help, and when they act or ask first</b>. It became the base of AutoLog V2.</li><li>Led AutoLog, an AI tool that turns 500+ page specs into procurement logs. A person checks every result. In the test run, <b>one list took 6–7 hours, down from 80+ by hand</b>.</li><li>Redesigned and shipped Submittals: <b>three pages merged into one</b>, and a vague “Critical” label replaced with clear deadlines.</li><li>Merged two delivery pages into one Delivery Board. Within weeks, <b>9 in 10 delivery visits moved to it</b>. I also designed how materials link to deliveries, now live.</li><li>Set up Krane’s <b>first design tokens and type styles</b>. A later platform proposal built on them.</li></ul><p class="cs"><a href="/autolog/">AutoLog<span aria-hidden="true"> ↗</span></a><a href="/delivery-board/">Delivery Board<span aria-hidden="true"> ↗</span></a><a href="/design-system/">Design System<span aria-hidden="true"> ↗</span></a><a href="/side-navigation/">Side navigation<span aria-hidden="true"> ↗</span></a></p></article><article class="job"><header><h3>Product Designer <span class="mu">·</span> Powerplay</h3><span class="met">15+ features</span><span class="when">Sep 2021 – Mar 2025</span></header><p class="sub">B2B SaaS that construction companies use to run their projects · Bengaluru</p><ul><li>Shipped <b>15+ features</b>, from field reporting and Bill of Quantities (BoQ) to materials and dashboards.</li><li>Led the field app <b>from zero to one</b> for site workers new to apps. Launched on Android.</li><li>Ran <b>50+ research sessions</b> with site and office teams. What I learned shaped the field app, BoQ and daily report.</li></ul><p class="cs"><a href="/powerplay/">Powerplay<span aria-hidden="true"> ↗</span></a></p></article><article class="job"><header><h3>Freelance Product Designer <span class="mu">·</span> Multiple companies</h3><span class="when"></span></header><p class="sub">Worked with SPI Service, Hanomi and Alignaura</p><ul><li>SPI Service: designed their first service app. The customer, the service engineer and accounts <b>work on one shared ticket</b>, instead of passing the job on by phone. Being built now.</li><li>Hanomi: designed the <b>marketing website</b> for an AI tool that turns 3D CAD models into 2D engineering drawings.</li></ul><p class="cs"><a href="/spi/">SPI Service<span aria-hidden="true"> ↗</span></a><a href="/hanomi/">Hanomi<span aria-hidden="true"> ↗</span></a></p></article></section>
+<section><h2>Before design</h2><ul class="rows"><li><span><b>R&amp;D Project Manager</b> <span class="mu">· ESS Construction · Managed R&amp;D projects</span></span><span class="when">2019 – 2021</span></li><li><span><b>Quality Assurance Specialist</b> <span class="mu">· OEMCONCRETE · Tested concrete quality</span></span><span class="when">2017 – 2019</span></li><li><span><b>Site Civil Engineer</b> <span class="mu">· SSS Construction · Site work on building projects</span></span><span class="when">2016 – 2017</span></li></ul></section>
+<section><h2>Skills and education</h2><dl class="kv"><dt>Design</dt><dd>Product design, information architecture, design systems</dd><dt>AI</dt><dd>Agentic workflows, human-in-the-loop review, error and confidence states</dd><dt>Research</dt><dd>User interviews, workflow analysis, product analytics</dd><dt>Tools</dt><dd>Figma, FigJam, Mixpanel, PostHog, Linear, Jira, Notion</dd><dt>Education</dt><dd>B.E. Civil Engineering · Karpagam University</dd></dl></section>
+</div>
+</main>
+</div>
+</template>
+<script src="/js/morphdom.min.js"></script>
+<script src="/js/dc-lite.js"></script>
 <script>
-(function(){var c=document.getElementById('tk-clock');function t(){try{c.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).toLowerCase()}catch(e){}}t();setInterval(t,30000);
-var b=document.querySelector('.copy'),l=b.querySelector('span'),st=document.getElementById('tk-st');
-b.addEventListener('click',function(){function done(){l.textContent='Copied';st.textContent='Email address copied';setTimeout(function(){l.textContent='Copy';st.textContent=''},1600)}try{navigator.clipboard.writeText(b.dataset.mail).then(done,done)}catch(e){done()}})})();
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { light: (() => { try { return localStorage.getItem('wb-theme') === 'light'; } catch (e) { return false; } })(), now: this.time() }; }
+time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { return ''; } }
+componentDidMount() {
+this.th = (e) => { if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' }); }; window.addEventListener('storage', this.th);
+this.kd = (e) => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.classList.add('kbd'); };
+this.pd = () => document.documentElement.classList.remove('kbd');
+document.addEventListener('keydown', this.kd, true); document.addEventListener('pointerdown', this.pd, true);
+this.tk = setInterval(() => this.setState({ now: this.time() }), 1000);
+}
+componentWillUnmount() { window.removeEventListener('storage', this.th); document.removeEventListener('keydown', this.kd, true); document.removeEventListener('pointerdown', this.pd, true); clearInterval(this.tk); }
+renderVals() {
+const s = this.state;
+return { theme: s.light ? 'light' : '', now: s.now,
+ flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); },
+ save: () => { try { window.print(); } catch (e) {} } };
+}
+}
+dcMount(Component, 'dc-tpl', 'dc-root');
 </script>
 </body>
 </html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sathish Udhayakumar · Workbench, blue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+.wb *{margin:0;padding:0;box-sizing:border-box}
+/* ---------- Tokens · Workbench Blue ----------
+   colour: bg page · sf surface · tint raised/ghost · line/line2 hairlines · ink/mut/faint text
+           act = action blue (fills) · on = text on action · acl = blue for text/icons · acs = blue tint
+           live = status green (available, done) · warn = in-progress amber (demos only)
+   rule:   blue = clickable only. Status uses live green. Demos may show blue as depicted UI.
+   type:   11 micro · 12 small · 13 ui · 16 body/sub/button · 20 title/hero line · 24 heading   (Geist 400/500)
+   space:  4 8 12 16 24 32 48 64 (2/3/6/10 only inside demos)
+   radius: 4 buttons, icon buttons, tags · 8 sm · 12 md · 20 lg · pill only for dots
+   size:   24 tag · 32 icon button · 40 button · 56 header
+   motion: 150 fast · 300 base · 450 slow   ease-standard / ease-spring */
+.wb{--bg:#0a0a0a;--sf:#141414;--tint:rgba(255,255,255,0.06);--line:rgba(255,255,255,0.1);--line2:rgba(255,255,255,0.15);--ink:#f5f5f5;--mut:#a1a1a1;--faint:#7a7a7a;--act:#3b5bff;--on:#ffffff;--acl:#7b93ff;--acs:rgba(59,91,255,0.18);--live:#34d399;--warn:#f5a524;
+--r-btn:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;--t1:150ms;--t2:300ms;--t3:450ms;--es:cubic-bezier(0.4,0,0.2,1);--sp:cubic-bezier(0.34,1.56,0.64,1);
+background:var(--bg);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;min-height:100vh;transition:background var(--t2) var(--es),color var(--t2) var(--es);-webkit-font-smoothing:antialiased}
+.wb.light{--bg:#ffffff;--sf:#fafafa;--tint:rgba(0,0,0,0.05);--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--ink:#0a0a0a;--mut:#525252;--faint:#737373;--act:#3b5bff;--on:#ffffff;--acl:#3b5bff;--acs:rgba(59,91,255,0.12);--live:#059669;--warn:#d97706}
+/* ---------- Base ---------- */
+.wb .num{font-variant-numeric:tabular-nums}
+.wb a,.wb button{font-family:inherit;color:inherit}
+.wb button{background:none;border:0;cursor:pointer}
+.wb :focus-visible{outline:2px solid var(--act);outline-offset:3px;border-radius:6px}
+html:not(.kbd) .wb :focus-visible{outline:none}
+.wb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wb .frame{width:100%;max-width:718px;margin:0 auto;border-left:0.5px solid var(--line);border-right:0.5px solid var(--line);min-height:100vh;position:relative}
+.wb .row{border-bottom:0.5px solid var(--line);padding:32px}
+/* type styles */
+.wb .mi{font-size:11px;line-height:16px;color:var(--faint)}
+.wb .ui{font-size:13px;line-height:20px}
+.wb .mu{color:var(--mut)}
+.wb .qlb{text-transform:uppercase;letter-spacing:0.12em}
+/* ---------- Header bar (sticky) ---------- */
+.wb .hbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px 0 32px;background:color-mix(in srgb,var(--sf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:0.5px solid var(--line)}
+.wb .hl{display:flex;align-items:center;gap:24px;min-width:0}
+.wb .hl b{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+.wb .clk,.wb .hr a{font:400 11px/16px 'Geist',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
+.wb .clk{display:inline-flex;align-items:center;gap:8px}
+.wb .clk svg{display:none}
+.wb .hr{display:flex;align-items:center;gap:24px}
+.wb .hr a{text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .hr a:hover{color:var(--acl)}
+.wb .htog{width:32px;height:32px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background var(--t1) var(--es)}
+.wb .htog:hover{background:var(--tint)}
+.wb .htog svg{width:16px;height:16px}
+@media (max-width:600px){.wb .hl{gap:12px}.wb .clk{letter-spacing:0.06em}.wb .hr{gap:16px}}
+/* ---------- Hero ---------- */
+.wb .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:64px 32px 48px}
+.wb .hero>.stat{margin-bottom:16px}.wb .hero>.lead{margin-bottom:32px}.wb .hero>.tl{margin-top:48px}
+.wb .lead{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;max-width:560px}
+.wb .lead>.mu{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
+.wb.light .lead>.mu{color:var(--faint)}
+/* ---------- Tag (status · metric · meta) ---------- */
+.wb .stat,.wb .met{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:var(--r-btn);font-size:12px;line-height:16px;white-space:nowrap}
+.wb .stat{background:var(--sf);color:var(--ink)}
+.wb .stat .sx{color:var(--mut)}
+.wb .sdot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);animation:sdot 2.4s var(--es) infinite}
+@keyframes sdot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 0%,transparent)}}
+.wb .met{padding:0 8px;font-weight:500;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .co{color:var(--faint);font-size:12px;margin:0 4px}
+@media (max-width:600px){.wb .stat .sx{display:none}.wb .co{display:none}}
+/* ---------- Career strip ---------- */
+.wb .tl{list-style:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:16px}
+.wb .tl li{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.wb .tl li+li::before{content:"";width:24px;height:1px;background:var(--line2);margin:0 12px}
+.wb .tl .tn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--faint);margin-right:8px;vertical-align:1px}
+.wb .tl .ty{color:var(--faint)}
+.wb .tl .now{color:var(--ink)}
+.wb .tl .now .tn::before{background:var(--ink);box-shadow:none}
+.wb .tl .now .ty{color:var(--mut)}
+@media (max-width:600px){.wb .tl li+li::before{width:12px;margin:0 8px}}
+/* ---------- Button ---------- */
+.wb .btns{display:flex;gap:8px}
+.wb .btn{height:40px;padding:0 16px;border-radius:var(--r-btn);font-size:16px;line-height:24px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--tint);color:var(--ink);transition:transform 80ms var(--es),background var(--t1) var(--es),box-shadow 80ms var(--es)}
+.wb .btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.wb .btn{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.wb .btn.pri{background:var(--act);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--act) 62%,#000)}
+.wb .btn.pri:hover{background:color-mix(in srgb,var(--act) 88%,#000)}
+.wb .btn:active,.wb .btn.pri:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+.wb .btn[disabled]{opacity:0.4;pointer-events:none}
+/* ---------- Section header ---------- */
+.wb .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
+/* ---------- Work card (stage + caption) ---------- */
+.wb .dc{padding:16px}
+.wb .stg{position:relative;height:340px;border-radius:var(--r-lg);background:var(--sf);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wb .ctl{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:var(--r-btn);background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;opacity:0.8;transition:opacity var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .ctl svg{width:12px;height:12px}
+.wb .dc:hover .ctl,.wb .ctl:focus-visible,.wb .ctl[aria-pressed=true]{opacity:1;color:var(--ink)}
+.wb .capt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 12px 4px;font-size:13px;line-height:20px;text-decoration:none}
+.wb .capt b{font-weight:500;transition:color var(--t1) var(--es)}
+.wb .capt svg{color:var(--faint);transition:transform var(--t1) var(--es),color var(--t1) var(--es)}
+.wb .capt:hover svg,.wb .dc:hover .capt svg{transform:translate(2px,-2px)}
+.wb .capt:hover svg,.wb .capt:hover b,.wb .dc:hover .capt svg,.wb .dc:hover .capt b{color:var(--acl)}
+.wb .capt:hover .met,.wb .dc:hover .capt .met{background:var(--acs);color:var(--acl)}
+.wb .cr{display:inline-flex;align-items:center;gap:8px;flex:none}
+/* ---------- Demo: AutoLog ---------- */
+.wb .al{display:flex;align-items:center;gap:16px}
+.wb .doc{width:120px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.wb .pg{position:relative;width:96px;height:124px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.wb .pg i{height:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .pg i:nth-child(2n){width:72%}
+.wb .scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--live) 30%,transparent));border-bottom:1px solid var(--live);animation:sc 1.4s var(--es) infinite}
+.wb .al.p0 .scan,.wb .al.p6 .scan,.wb .paused .scan{animation-play-state:paused;opacity:0}
+@keyframes sc{from{top:-18px}to{top:124px}}
+.wb .flow{color:var(--faint);width:18px;height:18px}
+.wb .tbl{width:300px;border-radius:var(--r-md);background:var(--bg);border:0.5px solid var(--line2);overflow:hidden}
+.wb .th,.wb .tr{display:grid;grid-template-columns:1.4fr 1fr 0.6fr;gap:8px;padding:0 12px;align-items:center;font-size:11px;line-height:16px}
+.wb .th{height:30px;color:var(--faint);border-bottom:0.5px solid var(--line)}
+.wb .tb{height:156px}
+.wb .tr{height:26px;opacity:0;transform:translateY(6px);transition:opacity var(--t2) var(--es),transform var(--t3) var(--sp)}
+.wb .tr span:last-child,.wb .th span:last-child{text-align:right}
+.wb .tf{display:flex;justify-content:space-between;padding:8px 12px;border-top:0.5px solid var(--line)}
+.wb .al.p1 .tr:nth-child(-n+1),.wb .al.p2 .tr:nth-child(-n+2),.wb .al.p3 .tr:nth-child(-n+3),.wb .al.p4 .tr:nth-child(-n+4),.wb .al.p5 .tr:nth-child(-n+5),.wb .al.p6 .tr:nth-child(-n+6){opacity:1;transform:none}
+/* ---------- Demo: Delivery Board ---------- */
+.wb .db{position:relative;width:520px}
+.wb .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb .cl{border-radius:var(--r-md);background:var(--tint);padding:10px;display:flex;flex-direction:column;gap:8px;height:220px}
+.wb .cl .mi i{font-style:normal;color:var(--mut);margin-left:4px}
+.wb .gh{height:44px;border-radius:var(--r-sm);border:0.5px dashed var(--line2)}
+.wb .mv{position:absolute;top:34px;left:10px;width:calc((100% - 16px)/3 - 20px);height:58px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform var(--t3) var(--sp)}
+.wb .db.c1 .mv{transform:translateX(calc(100% + 28px))}
+.wb .db.c2 .mv{transform:translateX(calc(200% + 56px))}
+.wb .mt{font-size:12px;font-weight:500}
+.wb .ms{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.wb .sd{width:6px;height:6px;border-radius:var(--r-pill);background:var(--faint);transition:background var(--t2) var(--es)}
+.wb .db.c1 .sd{background:var(--warn)}.wb .db.c2 .sd{background:var(--live)}
+/* ---------- Demo: Design System ---------- */
+.wb .ds{display:flex;flex-direction:column;align-items:center;gap:24px}
+.wb .cmp{position:relative;padding:32px 40px;border-radius:var(--r-md);border:0.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;min-width:260px}
+.wb .tok{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--sf)}
+.wb .bt{height:40px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font-size:16px;font-weight:500;transition:all var(--t3) var(--sp)}
+.wb .ds.v0 .bt{background:var(--act);color:var(--on)}
+.wb .ds.v1 .bt{background:var(--tint);color:var(--ink)}
+.wb .ds.v2 .bt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--line2)}
+.wb .ds.v3 .bt{height:32px;padding:0 12px;font-size:13px;background:var(--act);color:var(--on)}
+.wb .vs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--tint)}
+.wb .vs span{height:24px;padding:0 12px;border-radius:var(--r-pill);display:flex;align-items:center;font-size:11px;color:var(--faint);transition:background var(--t2) var(--es),color var(--t2) var(--es)}
+.wb .ds.v0 .vs span:nth-child(1),.wb .ds.v1 .vs span:nth-child(2),.wb .ds.v2 .vs span:nth-child(3),.wb .ds.v3 .vs span:nth-child(4){background:var(--bg);color:var(--acl)}
+/* ---------- Contact ---------- */
+.wb .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 32px}
+.wb .ctl2{display:flex;flex-direction:column;gap:8px}
+.wb .cth{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px}
+.wb .cta .ui{max-width:480px}
+.wb .rec{display:inline-block;margin-top:8px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es)}
+.wb .rec:hover{color:var(--acl)}
+/* ---------- Footer ---------- */
+.wb footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-size:12px;line-height:16px;color:var(--faint)}
+.wb footer a{text-decoration:none;color:var(--mut);transition:color var(--t1) var(--es)}.wb footer a:hover{color:var(--acl)}
+/* ---------- Cursor arrow on work cards (mouse only) ---------- */
+.wb .cfol{position:fixed;left:0;top:0;z-index:50;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--act);color:var(--on);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0) scale(0.4);transition:opacity var(--t1) var(--es)}
+.wb .cfol svg{width:16px;height:16px;stroke-width:2;transition:transform var(--t2) var(--sp)}
+.wb .cfol.on{opacity:1}
+.wb .cfol.on svg{transform:none}
+.wb .cfol:not(.on) svg{transform:translate(-4px,4px)}
+@media (hover:hover) and (pointer:fine){.wb .row.dc .stg{cursor:none}.wb .row.dc .stg .ctl{cursor:pointer}}
+@media (hover:none),(pointer:coarse){.wb .cfol{display:none}}
+@media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
+.wb svg{stroke-width:2}.wb svg.ext{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px}
+</style>
+</helmet>
+<div class="wb {{theme}}">
+<div class="frame">
+<header class="hbar"><div class="hl"><b>Sathish Udhayakumar</b><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">{{now}} IST</span></span></div><nav class="hr" aria-label="Main"><a href="#work">/Work</a><a href="Resume.dc.html">/Resume</a><button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button></nav></header>
+
+<div class="row hero">
+<p class="stat"><span class="sdot" aria-hidden="true"></span>Open to product design roles <span class="sx">· Remote, hybrid or relocation</span></p>
+
+<p class="lead">I turn complex workflows into simple, usable products. <span class="mu">Senior Product Designer. 5+ years designing web and mobile apps.</span></p>
+<div class="btns"><a class="btn pri" href="Resume.dc.html" onClick="{{buzz}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download resume</a><button class="btn" onClick="{{copy}}"><svg viewBox="0 0 24 24"><path d="{{copyPath}}"/></svg>{{copyLabel}}</button></div>
+<ol class="tl" aria-label="Career"><li><span class="tn">Civil engineer</span><span class="ty num">2016 – 21</span></li><li><span class="tn">Powerplay</span><span class="ty num">2021 – 25</span></li><li class="now"><span class="tn">Krane</span><span class="ty num">2025 – now</span></li></ol>
+</div>
+
+
+
+
+<div class="row hd" id="work"><span class="ui">Highlighted works <span class="mi num">3</span> <span class="mi" style="margin-left:8px">Live demos · hover to pause</span></span><a class="ui mu" href="https://sathishudhaya.com/" target="_blank" style="text-decoration:none">All work<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+
+<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz0}}" aria-pressed="{{pa0}}" aria-label="{{pl0}}"><svg viewBox="0 0 24 24"><path d="{{pi0}}"/></svg></button><div class="al p{{p0}}"><div class="doc"><span class="mi">Spec.pdf</span><div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><b class="scan"></b></div><span class="mi num">Page {{alPage}} / 500</span></div><svg class="flow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><div class="tbl"><div class="th"><span>Item</span><span>Section</span><span>Qty</span></div><div class="tb"><div class="tr"><span>Rebar Fe500</span><span class="num">03 20 00</span><span class="num">12 t</span></div><div class="tr"><span>Ready-mix M30</span><span class="num">03 30 00</span><span class="num">84 m³</span></div><div class="tr"><span>Glazing units</span><span class="num">08 44 13</span><span class="num">36</span></div><div class="tr"><span>Fire doors</span><span class="num">08 11 13</span><span class="num">22</span></div><div class="tr"><span>Cable tray</span><span class="num">26 05 36</span><span class="num">410 m</span></div><div class="tr"><span>Chillers</span><span class="num">23 64 00</span><span class="num">2</span></div></div><div class="tf"><span class="mi">Procurement log</span><span class="mi num">{{alRows}} items</span></div></div></div></div><a class="capt" href="CaseStudy-AutoLog.dc.html"><span><b>AutoLog</b> <span class="co">Krane · 2026</span> <span class="mu">One spec, two lists: what to buy and what to get approved.</span></span><span class="cr"><span class="met num">80+ h → 6–7 h</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a></article>
+<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz1}}" aria-pressed="{{pa1}}" aria-label="{{pl1}}"><svg viewBox="0 0 24 24"><path d="{{pi1}}"/></svg></button><div class="db c{{dbCol}}"><div class="cols"><div class="cl"><span class="mi">Ordered <i class="num">{{dbA}}</i></span><div class="gh"></div><div class="gh"></div></div><div class="cl"><span class="mi">On the way <i class="num">{{dbB}}</i></span><div class="gh"></div></div><div class="cl"><span class="mi">Delivered <i class="num">{{dbC}}</i></span><div class="gh"></div><div class="gh"></div></div></div><div class="mv"><span class="mt">Rebar Fe500 · 12 t</span><span class="ms"><span class="sd"></span>{{dbStatus}}</span></div></div></div><a class="capt" href="https://sathishudhaya.com/delivery-board/" target="_blank"><span><b>Delivery Board</b> <span class="co">Krane · 2025</span> <span class="mu">Every delivery on one board, adopted within weeks.</span></span><span class="cr"><span class="met num">9 in 10 visits</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a></article>
+<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz2}}" aria-pressed="{{pa2}}" aria-label="{{pl2}}"><svg viewBox="0 0 24 24"><path d="{{pi2}}"/></svg></button><div class="ds v{{p2}}"><div class="cmp"><span class="tok mi">{{dsTok}}</span><span class="bt">{{dsLabel}}</span></div><div class="vs"><span>Primary</span><span>Secondary</span><span>Ghost</span><span>Small</span></div></div></div><a class="capt" href="CaseStudy-DesignSystem.dc.html"><span><b>Design System</b> <span class="co">Krane · 2025</span> <span class="mu">One set of parts, still used after handoff.</span></span><span class="cr"><span class="met num">Every new screen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a></article>
+
+<div class="row cta" id="contact"><div class="ctl2"><span class="mi qlb">Get in touch</span><h2 class="cth">Hiring a product designer?</h2><p class="ui mu">Tell me about the product and the problem. I usually reply within 24 hours.</p><a class="ui rec" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank">9 recommendations on LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div><div class="btns"><button class="btn" onClick="{{copy}}"><svg viewBox="0 0 24 24"><path d="{{copyPath}}"/></svg>{{copyLabel}}</button></div></div>
+<footer><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank">LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="Resume.dc.html">Resume<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></span></footer>
+</div>
+<div class="cfol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2110}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.N = [7, 3, 4, 4, 6]; this.state = { light: (() => { try { return localStorage.getItem('wb-theme') === 'light'; } catch (e) { return false; } })(), copied: false, hero: 0, p: [0, 0, 0, 0, 0], pause: [false, false, false, false, false], now: this.time(), xo: 0, qi: 0 }; }
+time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { return ''; } }
+componentDidMount() {
+this.fol = { x: -100, y: -100, tx: -100, ty: -100, s: 0.4, ts: 0.4, on: false, raf: 0 };
+const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const rmF = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick = () => { const f = this.fol, el = document.querySelector('.wb .cfol'); if (!el) { f.raf = 0; return; } const k = rmF() ? 1 : 0.35; f.x += (f.tx - f.x) * k; f.y += (f.ty - f.y) * k; f.s += (f.ts - f.s) * (rmF() ? 1 : 0.25); el.style.transform = 'translate3d(' + f.x + 'px,' + f.y + 'px,0) scale(' + f.s + ')'; el.classList.toggle('on', f.on); if (Math.abs(f.tx - f.x) > 0.3 || Math.abs(f.ty - f.y) > 0.3 || Math.abs(f.ts - f.s) > 0.01) f.raf = requestAnimationFrame(tick); else f.raf = 0; };
+this.fm = (e) => { if (!fine || e.pointerType === 'touch') return; const t = e.target && e.target.closest ? e.target : null; const stg = t && t.closest('.wb .row.dc .stg'); const over = !!stg && !t.closest('.ctl'); const f = this.fol; if (over && !f.on) { f.x = e.clientX; f.y = e.clientY; } f.on = over; f.tx = e.clientX; f.ty = e.clientY; f.ts = over ? 1 : 0.4; if (!f.raf) f.raf = requestAnimationFrame(tick); };
+this.fl = () => { this.fol.on = false; this.fol.ts = 0.4; if (!this.fol.raf) this.fol.raf = requestAnimationFrame(tick); };
+this.fc = (e) => { const t = e.target && e.target.closest ? e.target : null; if (!t) return; const stg = t.closest('.wb .row.dc .stg'); if (!stg || t.closest('.ctl')) return; const a = stg.parentNode && stg.parentNode.querySelector('.capt'); if (a) a.click(); };
+document.addEventListener('pointermove', this.fm, { passive: true }); document.documentElement.addEventListener('pointerleave', this.fl); window.addEventListener('scroll', this.fl, { passive: true }); document.addEventListener('click', this.fc);
+this.th = (e) => { if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' }); }; window.addEventListener('storage', this.th);
+this.kd = (e) => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.classList.add('kbd'); };
+this.pd = () => document.documentElement.classList.remove('kbd');
+document.addEventListener('keydown', this.kd, true); document.addEventListener('pointerdown', this.pd, true);
+this.tk = setInterval(() => this.setState({ now: this.time() }), 1000);
+this.lp = setInterval(() => { const s = this.state; this.setState({ hero: (s.hero + 1) % 3, p: s.p.map((v, i) => s.pause[i] ? v : (v + 1) % this.N[i]) }); }, 1400);
+}
+componentWillUnmount() { document.removeEventListener('pointermove', this.fm); document.documentElement.removeEventListener('pointerleave', this.fl); window.removeEventListener('scroll', this.fl); document.removeEventListener('click', this.fc); if (this.fol && this.fol.raf) cancelAnimationFrame(this.fol.raf); window.removeEventListener('storage', this.th); document.removeEventListener('keydown', this.kd, true); document.removeEventListener('pointerdown', this.pd, true); clearInterval(this.qt); clearInterval(this.tk); clearInterval(this.lp); clearTimeout(this.ct); }
+renderVals() {
+const s = this.state;
+const buzz = () => { try { if (navigator.vibrate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) navigator.vibrate(10); } catch (e) {} };
+const copy = () => { buzz(); const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); }; try { navigator.clipboard.writeText('sathisjun1@gmail.com').then(done, done); } catch (e) { done(); } };
+const H = [['Ordered', 'var(--faint)', 'Expected Thu, 10:00'], ['On the way', '#f5a524', 'Truck left the yard'], ['Delivered', 'var(--live)', 'Signed by site lead']];
+const QS = [['He takes ownership and delivers optimising on both speed and quality.', 'Anamika Sharma', 'Senior Product Manager, Powerplay'], ['He has very good design taste and is very product/solution oriented.', 'Prajwal Raj Basnet', 'Solution Architect, Krane'], ['He ran research with site and office teams, thought through edge cases before they became bugs.', 'Arvind Pachahara', 'Senior Manager, Product Design, Powerplay']];
+const qg = (k) => (e) => { if (e && e.detail > 0 && e.currentTarget) e.currentTarget.blur(); this.setState({ qi: k }); };
+const qnext = () => this.setState({ qi: (this.state.qi + 1) % 3 });
+const q = QS[s.qi] || QS[0];
+const xt = (k) => () => this.setState({ xo: this.state.xo === k ? -1 : k });
+const v = { buzz: buzz, qText: q[0], qName: q[1], qRole: q[2], qd0: s.qi === 0 ? 'on' : '', qc0: s.qi === 0 ? 'true' : 'false', qc1: s.qi === 1 ? 'true' : 'false', qc2: s.qi === 2 ? 'true' : 'false', qnext: qnext, qd1: s.qi === 1 ? 'on' : '', qd2: s.qi === 2 ? 'on' : '', qg0: qg(0), qg1: qg(1), qg2: qg(2), x0: s.xo === 0 ? 'open' : '', x1: s.xo === 1 ? 'open' : '', x2: s.xo === 2 ? 'open' : '', xa0: s.xo === 0 ? 'true' : 'false', xa1: s.xo === 1 ? 'true' : 'false', xa2: s.xo === 2 ? 'true' : 'false', xt0: xt(0), xt1: xt(1), xt2: xt(2), theme: s.light ? 'light' : '', flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); }, now: s.now, copy, copyLabel: s.copied ? 'Copied' : 'Copy email', copyPath: s.copied ? 'M20 6 9 17l-5-5' : 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+heroStatus: H[s.hero][0], heroDot: H[s.hero][1], heroNote: H[s.hero][2], hs0: 'on', hs1: s.hero >= 1 ? 'on' : '', hs2: s.hero >= 2 ? 'on' : '' };
+for (let i = 0; i < 5; i++) {
+v['p' + i] = String(s.p[i]);
+v['pz' + i] = () => { const pa = s.pause.slice(); pa[i] = !pa[i]; this.setState({ pause: pa }); };
+v['pa' + i] = s.pause[i] ? 'true' : 'false';
+v['pl' + i] = s.pause[i] ? 'Play demo' : 'Pause demo';
+v['pi' + i] = s.pause[i] ? 'M6 3l14 9-14 9z' : 'M6 4h4v16H6zM14 4h4v16h-4z';
+}
+const a = s.p[0]; v.alPage = String([0, 84, 167, 250, 333, 417, 500][a]); v.alRows = String(a >= 6 ? 248 : a);
+const d = s.p[1]; v.dbCol = String(d); v.dbStatus = ['Ordered', 'On the way', 'Delivered'][d]; v.dbA = String(d === 0 ? 3 : 2); v.dbB = String(d === 1 ? 2 : 1); v.dbC = String(d === 2 ? 9 : 8);
+const t = s.p[2]; v.dsLabel = ['Approve delivery', 'Approve delivery', 'Approve delivery', 'Approve'][t]; v.dsTok = ['button / primary · fill action', 'button / secondary · fill tint', 'button / ghost · line 0.5', 'button / small · h 28'][t];
+v.spiStatus = ['Raised by customer', 'Engineer on site', 'Invoice sent', 'Closed · one ticket'][s.p[3]];
+v.ppBtn = s.p[4] >= 5 ? 'Report sent ✓' : 'Send report';
+return v;
+}
+}
+</script>
+</body>
+</html>

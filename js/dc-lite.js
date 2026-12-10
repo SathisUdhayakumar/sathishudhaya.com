@@ -7,6 +7,7 @@
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   DCLogic.prototype.setState = function (o) {
     var n = typeof o === 'function' ? o(this.state) : o;
+    if (!this.__prev) { var c = {}; for (var j in this.state) c[j] = this.state[j]; this.__prev = c; }
     for (var k in n) this.state[k] = n[k];
     if (this.__schedule) this.__schedule();
   };
@@ -73,6 +74,7 @@
     var comp = new Comp({}), queued = false;
     function render() {
       queued = false; handlers = {}; hid = 0;
+      var prev = comp.__prev; comp.__prev = null;
       var vals = comp.renderVals ? comp.renderVals() : {};
       var frag = tpl.content.cloneNode(true), box = document.createElement('div');
       box.id = rootId;
@@ -84,6 +86,7 @@
           return true;
         }
       });
+      if (prev && comp.componentDidUpdate) comp.componentDidUpdate(comp.props, prev);
     }
     comp.__schedule = function () { if (!queued) { queued = true; requestAnimationFrame(render); } };
     ['click', 'input', 'change', 'keydown'].forEach(function (ev) {
