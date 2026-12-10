@@ -63,6 +63,7 @@ PAGES = [
      'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
     ('About.dc.html', 'about', 'About · Sathish Udhayakumar',
      'Five years in civil engineering, then five in product design at Powerplay and Krane. Engineer first. Designer now.'),
+    ('Locked-SideNav.dc.html', 'locked/side-navigation', 'Side navigation case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
     ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
     ('Resume.dc.html', 'resume', 'Resume · Sathish Udhayakumar',
      'Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.'),
@@ -177,6 +178,11 @@ def page(frame, out, title, desc):
     helmet = helmet.replace('</style>', '@media (hover:none),(max-width:600px){.wb .hvo{display:none}}.wb footer a{white-space:nowrap}@media (max-width:480px){.wb .hbar{padding:0 16px;gap:8px}.wb .hr{gap:10px}.wb .hr a{letter-spacing:0.02em}.wb .hn{overflow:hidden;text-overflow:ellipsis}}@media (max-width:400px){.wb .hr{gap:8px}.wb .hr a{letter-spacing:0}}</style>', 1)
     # Same role line as the other Krane case studies.
     tpl = tpl.replace('<dd>Senior Product Designer, start to finish</dd>', '<dd>The only designer, end to end</dd>')
+    # Locked case studies: say so before anyone hovers or clicks.
+    LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+    tpl = tpl.replace('<span class="met num">22 rows → 2 menus</span>', '<span class="met lkp">' + LOCK + 'Passcode</span><span class="met num">22 rows → 2 menus</span>')
+    tpl = tpl.replace('<span class="nxt">Side navigation', '<span class="nxt">Side navigation <span class="lkn">' + LOCK + 'Passcode</span>')
+    helmet = helmet.replace('</style>', '.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}</style>', 1)
     # "Work" in the header, breadcrumb and table of contents opens the All work page.
     for a, b in [('<a href="Home-Workbench-Blue.dc.html">/Work</a>', '<a href="Work.dc.html">/Work</a>'),
                  ('<a href="#work">/Work</a>', '<a href="Work.dc.html">/Work</a>'),
@@ -235,6 +241,9 @@ def page(frame, out, title, desc):
         '<script src="/js/dc-lite.js"></script>',
         '<script>', script.strip(), "dcMount(Component, 'dc-tpl', 'dc-root');", '</script>',
         '</body>', '</html>', ''])
+    if out.startswith('locked/'):
+        head = head.replace('<link rel="canonical" href="%s">' % url, '<meta name="robots" content="noindex">')
+        head = head.replace('</head>', '<script>if(location.search.indexOf("wrong=1")>-1)document.documentElement.classList.add("lkw")</script>\n</head>') if '</head>' in head else head
     if out.endswith('.html'):
         head = head.replace('<link rel="canonical" href="%s">' % url, '<meta name="robots" content="noindex">')
         fpath = os.path.join(ROOT, out)
