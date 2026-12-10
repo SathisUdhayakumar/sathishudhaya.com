@@ -9,7 +9,7 @@ import subprocess
 import threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['', 'autolog', 'delivery-board', 'design-system', 'side-navigation', 'spi', 'hanomi', 'work', 'resume']
+PAGES = ['', 'autolog', 'delivery-board', 'design-system', 'side-navigation', 'spi', 'hanomi', 'powerplay', 'boq', 'dpr', 'about', 'work', 'resume', '404.html']
 MARK = '<div id="dc-root"><!--prerender--></div>'
 END = '<script>try{if(localStorage'
 
@@ -21,11 +21,11 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     port = srv.server_address[1]
     for p in PAGES:
-        f = os.path.join(ROOT, p, 'index.html')
+        f = os.path.join(ROOT, p) if p.endswith('.html') else os.path.join(ROOT, p, 'index.html')
         src = open(f, encoding='utf-8').read()
         if MARK not in src:
             raise SystemExit('%s: run build.py first' % f)
-        url = 'http://127.0.0.1:%d/%s' % (port, p + '/' if p else '')
+        url = 'http://127.0.0.1:%d/%s' % (port, p if p.endswith('.html') else (p + '/' if p else ''))
         dom = subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu',
                               '--virtual-time-budget=3000', '--window-size=1440,900', '--dump-dom', url],
                              capture_output=True, text=True, timeout=120).stdout
