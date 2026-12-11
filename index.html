@@ -176,11 +176,11 @@ html:not(.kbd) .wb :focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
 .wb svg{stroke-width:2}.wb svg.ext{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px}
 
-/* ---------- Highlighted works: expanding row (after itssam.io) ---------- */
+/* ---------- Highlighted works: overlay cards (after itssam.io thumbnails) ---------- */
 .wb .acc{display:flex;flex-direction:column;gap:16px;padding:32px}
-.wb .ac{position:relative;padding:0;height:420px;border-radius:var(--r-lg);overflow:hidden;background:var(--sf)}
+.wb .ac{position:relative;padding:0;height:460px;border-radius:var(--r-lg);overflow:hidden;background:var(--sf)}
 .wb .ac .stg{position:absolute;inset:0;height:auto;border-radius:0;padding-bottom:112px}
-.wb .ac .stg .al{zoom:.8}.wb .ac .stg .db{zoom:.8}.wb .ac .stg .ds{zoom:.95}
+
 .wb .ac .ctl{z-index:3}
 .wb .ac .capt{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:var(--ink);text-decoration:none}
 .wb .ac .capt::before{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(to top,var(--sf) 56%,color-mix(in srgb,var(--sf) 0%,transparent));pointer-events:none;z-index:-1}
@@ -196,19 +196,6 @@ html:not(.kbd) .wb :focus-visible{outline:none}
 .wb .ac:hover .wks svg{transform:translateX(2px)}
 .wb .ac:hover .wkn b{color:var(--ink)}
 .wb .ac .capt:focus-visible{outline:2px solid var(--acl);outline-offset:-2px;border-radius:var(--r-lg)}
-@media (hover:hover) and (pointer:fine) and (min-width:601px){
-.wb .acc{flex-direction:row;gap:8px;height:484px}
-.wb .ac{height:auto;flex:0 0 88px;transition:flex-basis 500ms var(--es)}
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child,.wb .acc .ac:hover,.wb .acc:not(:hover) .ac:focus-within{flex:1 1 auto}
-.wb .ac .stg>:not(.ctl),.wb .ac .capt>*{transition:opacity 300ms var(--es)}
-.wb .ac .stg>:not(.ctl){min-width:430px}
-.wb .acc .ac .stg>:not(.ctl){opacity:.35}
-.wb .acc .ac .capt>*,.wb .acc .ac .capt::before,.wb .acc .ac .ctl{opacity:0}
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child .stg>:not(.ctl),.wb .acc .ac:hover .stg>:not(.ctl),.wb .acc:not(:hover) .ac:focus-within .stg>:not(.ctl){opacity:1}
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child .capt>*,.wb .acc .ac:hover .capt>*,.wb .acc:not(:hover) .ac:focus-within .capt>*,
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child .capt::before,.wb .acc .ac:hover .capt::before,.wb .acc:not(:hover) .ac:focus-within .capt::before{opacity:1;transition-delay:150ms}
-.wb .acc .ac:hover .ctl,.wb .acc .ac .ctl:focus-visible{opacity:1}
-}
 @media (max-width:600px){.wb .acc{padding:16px}.wb .ac .stg{padding-bottom:152px}.wb .ac .stg .al{zoom:.6}.wb .ac .stg .db{zoom:.6}.wb .ac .stg .ds{zoom:.85}.wb .ac{height:400px}.wb .ac .capt{padding:16px}.wb .ac .wkm{font-size:20px;line-height:28px}.wb .ac .wkl{flex-direction:column;gap:4px}}
 .wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}.wb .hn:hover{color:var(--acl)}@media (hover:none),(max-width:600px){.wb .hvo{display:none}}.wb footer a{white-space:nowrap}@media (max-width:480px){.wb .hbar{padding:0 16px;gap:8px}.wb .hr{gap:10px}.wb .hr a{letter-spacing:0.02em}.wb .hn{overflow:hidden;text-overflow:ellipsis}}@media (max-width:400px){.wb .hr{gap:8px}.wb .hr a{letter-spacing:0}}.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}@media (max-width:600px){.wb .btn{white-space:nowrap;padding:0 12px}.wb .tl{flex-direction:column;gap:8px}.wb .tl li+li::before{display:none}.wb .stg .al{zoom:.7}.wb .stg .db{zoom:.64}.wb .stg .ds{zoom:.85}}.wb .capx{margin-top:8px}@media (max-width:480px){.wb .clk{display:none}.wb .hl b,.wb .hn{white-space:nowrap}}.wb .shot img{display:block;width:100%;height:auto;border-radius:var(--r-md);border:0.5px solid var(--line);background:var(--sf)}.wb .shot.phones{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}.wb .shot.phones img{border-radius:var(--r-lg)}@media (max-width:600px){.wb .shot.phones{gap:8px}.wb .shot.phones img{border-radius:var(--r-md)}}</style>
 </head>
@@ -216,7 +203,7 @@ html:not(.kbd) .wb :focus-visible{outline:none}
 <div id="dc-root">
 <div class="wb ">
 <div class="frame">
-<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="num">18:52:28 IST</span></span></div><nav class="hr" aria-label="Main"><a href="/work/">/Work</a><a href="/resume/">/Resume</a><button class="htog" aria-label="Switch light and dark" data-dc-click="h1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"></path></svg></button></nav></header>
+<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="num">19:02:28 IST</span></span></div><nav class="hr" aria-label="Main"><a href="/work/">/Work</a><a href="/resume/">/Resume</a><button class="htog" aria-label="Switch light and dark" data-dc-click="h1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"></path></svg></button></nav></header>
 
 <div class="row hero">
 <p class="stat"><span class="sdot" aria-hidden="true"></span>Open to product design roles <span class="sx">· Remote, hybrid or relocation</span></p>

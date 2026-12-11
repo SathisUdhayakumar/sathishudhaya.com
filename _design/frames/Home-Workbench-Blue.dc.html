@@ -168,11 +168,11 @@ html:not(.kbd) .wb :focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
 .wb svg{stroke-width:2}.wb svg.ext{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px}
 
-/* ---------- Highlighted works: expanding row (after itssam.io) ---------- */
+/* ---------- Highlighted works: overlay cards (after itssam.io thumbnails) ---------- */
 .wb .acc{display:flex;flex-direction:column;gap:16px;padding:32px}
-.wb .ac{position:relative;padding:0;height:420px;border-radius:var(--r-lg);overflow:hidden;background:var(--sf)}
+.wb .ac{position:relative;padding:0;height:460px;border-radius:var(--r-lg);overflow:hidden;background:var(--sf)}
 .wb .ac .stg{position:absolute;inset:0;height:auto;border-radius:0;padding-bottom:112px}
-.wb .ac .stg .al{zoom:.8}.wb .ac .stg .db{zoom:.8}.wb .ac .stg .ds{zoom:.95}
+
 .wb .ac .ctl{z-index:3}
 .wb .ac .capt{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:var(--ink);text-decoration:none}
 .wb .ac .capt::before{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(to top,var(--sf) 56%,color-mix(in srgb,var(--sf) 0%,transparent));pointer-events:none;z-index:-1}
@@ -188,19 +188,6 @@ html:not(.kbd) .wb :focus-visible{outline:none}
 .wb .ac:hover .wks svg{transform:translateX(2px)}
 .wb .ac:hover .wkn b{color:var(--ink)}
 .wb .ac .capt:focus-visible{outline:2px solid var(--acl);outline-offset:-2px;border-radius:var(--r-lg)}
-@media (hover:hover) and (pointer:fine) and (min-width:601px){
-.wb .acc{flex-direction:row;gap:8px;height:484px}
-.wb .ac{height:auto;flex:0 0 88px;transition:flex-basis 500ms var(--es)}
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child,.wb .acc .ac:hover,.wb .acc:not(:hover) .ac:focus-within{flex:1 1 auto}
-.wb .ac .stg>:not(.ctl),.wb .ac .capt>*{transition:opacity 300ms var(--es)}
-.wb .ac .stg>:not(.ctl){min-width:430px}
-.wb .acc .ac .stg>:not(.ctl){opacity:.35}
-.wb .acc .ac .capt>*,.wb .acc .ac .capt::before,.wb .acc .ac .ctl{opacity:0}
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child .stg>:not(.ctl),.wb .acc .ac:hover .stg>:not(.ctl),.wb .acc:not(:hover) .ac:focus-within .stg>:not(.ctl){opacity:1}
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child .capt>*,.wb .acc .ac:hover .capt>*,.wb .acc:not(:hover) .ac:focus-within .capt>*,
-.wb .acc:not(:hover):not(:focus-within) .ac:first-child .capt::before,.wb .acc .ac:hover .capt::before,.wb .acc:not(:hover) .ac:focus-within .capt::before{opacity:1;transition-delay:150ms}
-.wb .acc .ac:hover .ctl,.wb .acc .ac .ctl:focus-visible{opacity:1}
-}
 @media (max-width:600px){.wb .acc{padding:16px}.wb .ac .stg{padding-bottom:152px}.wb .ac .stg .al{zoom:.6}.wb .ac .stg .db{zoom:.6}.wb .ac .stg .ds{zoom:.85}.wb .ac{height:400px}.wb .ac .capt{padding:16px}.wb .ac .wkm{font-size:20px;line-height:28px}.wb .ac .wkl{flex-direction:column;gap:4px}}
 </style>
 </helmet>
