@@ -162,6 +162,7 @@ def page(frame, out, title, desc):
     tpl = tpl.replace('src="assets/hanomi/', 'src="/hanomi/img/')
     tpl = tpl.replace('src="assets/sidenav/', 'src="/side-navigation/img/')
     tpl = tpl.replace('src="assets/ds/', 'src="/design-system/img/')
+    tpl = tpl.replace('href="assets/ds/', 'href="/design-system/img/')
     # The cursor follower is moved by script; keep re-renders from resetting its class and style.
     tpl = tpl.replace('<div class="cfol" aria-hidden="true">', '<div class="cfol" aria-hidden="true" data-keep>')
     # The name in the header always goes Home (Home and Work frames have it as plain text).
