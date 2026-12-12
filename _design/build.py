@@ -47,7 +47,7 @@ PAGES = [
     ('CaseStudy-DesignSystem.dc.html', 'design-system', 'Krane Design System case study · Sathish Udhayakumar',
      'Krane’s first design tokens, component library and governance. Every new screen is still built on it after handoff.'),
     ('CaseStudy-SideNav.dc.html', 'side-navigation', 'Side navigation case study · Sathish Udhayakumar',
-     'A 22-row menu turned into two short menus: one for the company, one for each project.'),
+     'A 21-row menu plus a top bar became two short menus: one for the company, one for each project. The top bar is gone.'),
     ('CaseStudy-SPI.dc.html', 'spi', 'SPI Service app case study · Sathish Udhayakumar',
      'A mobile app where the customer, the service engineer and accounts all work on the same ticket, from the shop floor to a paid bill.'),
     ('CaseStudy-Hanomi.dc.html', 'hanomi', 'Hanomi case study · Sathish Udhayakumar',
@@ -176,7 +176,7 @@ def page(frame, out, title, desc):
     tpl = tpl.replace('<dd>Senior Product Designer, start to finish</dd>', '<dd>The only designer, end to end</dd>')
     # Locked case studies: say so before anyone hovers or clicks.
     LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
-    tpl = tpl.replace('<span class="met num">22 rows → 2 menus</span>', '<span class="met lkp">' + LOCK + 'Passcode</span><span class="met num">22 rows → 2 menus</span>')
+    tpl = tpl.replace('<span class="met num">21 rows → 2 menus</span>', '<span class="met lkp">' + LOCK + 'Passcode</span><span class="met num">21 rows → 2 menus</span>')
     tpl = tpl.replace('<span class="nxt">Side navigation', '<span class="nxt">Side navigation <span class="lkn">' + LOCK + 'Passcode</span>')
     tpl = tpl.replace('<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz5}}"', '<article class="row dc lk"><div class="stg"><span class="lko" aria-hidden="true">' + LOCK + 'Passcode</span><button class="ctl" onClick="{{pz5}}"')
     helmet = helmet.replace('</style>', '.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}</style>', 1)
