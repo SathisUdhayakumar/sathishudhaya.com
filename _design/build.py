@@ -167,14 +167,14 @@ def page(frame, out, title, desc):
     # The cursor follower is moved by script; keep re-renders from resetting its class and style.
     tpl = tpl.replace('<div class="cfol" aria-hidden="true">', '<div class="cfol" aria-hidden="true" data-keep>')
     # Theme: Auto (sunrise/sunset) · Light · Dark, shared with Home through /js/theme.js.
-    # The old two-way toggle opens the same menu as Home; the icon shows the current choice.
+    # The header button cycles Default → Light → Dark (js/theme.js); the icon shows the current choice.
     tpl = tpl.replace('<button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button>',
-                      '<button class="htog" type="button" onClick="{{flip}}" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: {{themeName}}">'
+                      '<button class="htog" type="button" data-theme-toggle aria-label="Theme: {{themeName}}. Click to change.">'
                       '<svg class="ic ic-a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>'
                       '<svg class="ic ic-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
                       '<svg class="ic ic-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>')
     script = script.replace("flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); }",
-                            "themeName: window.siteTheme ? siteTheme.name() : 'Auto', flip: (e) => { if (window.siteTheme) siteTheme.menu(e.target.closest('.htog')); }")
+                            "themeName: window.siteTheme ? siteTheme.name() : 'Default', flip: () => {}")
     script = script.replace("if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' });",
                             "if (e.key === 'wb-theme') this.setState({ light: window.siteTheme ? siteTheme.apply() === 'light' : e.newValue === 'light' });")
     script = script.replace("localStorage.getItem('wb-theme') === 'light'", "(window.siteTheme ? siteTheme.apply() === 'light' : localStorage.getItem('wb-theme') === 'light')")

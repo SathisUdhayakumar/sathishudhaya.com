@@ -46,83 +46,60 @@
     var t = apply(); notify(); return t;
   }
 
-  /* The Auto · Light · Dark menu for pages that don't build their own (case studies, resume, work).
-     siteTheme.menu(button) opens it below the button, right-aligned. */
-  var NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  /* The theme button on every page: one click moves Default (auto) → Light → Dark → Default.
+     Hover or keyboard focus shows a small label under it: the current choice, with its icon.
+     Any button with data-theme-toggle works; the page draws the button and its icons. */
+  var ORDER = ['auto', 'light', 'dark'];
+  var NAMES = { auto: 'Default', light: 'Light', dark: 'Dark' };
   var ICON = {
     auto: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>',
     light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
     dark: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
   };
-  var CSS = '.stm{position:fixed;z-index:1000;width:288px;max-width:calc(100vw - 32px);padding:4px;border:1px solid #ededed;border-radius:10px;background:#fff;color:#121212;box-shadow:0 8px 24px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);font:400 14px/20px Geist,ui-sans-serif,system-ui,sans-serif}' +
-    '[data-theme=dark] .stm{background:#1c1c1c;border-color:#333;color:#ededed;box-shadow:0 8px 24px rgba(0,0,0,.5)}' +
-    '.stm button{display:grid;grid-template-columns:16px 1fr 16px;column-gap:12px;align-items:center;width:100%;margin:0;padding:8px 12px;border:0;border-radius:6px;background:none;color:#6b6b6b;font:inherit;text-align:left;cursor:pointer}' +
-    '[data-theme=dark] .stm button{color:#8d8d8d}' +
-    '.stm button:hover,.stm button:focus-visible{background:#ededed;color:#121212}[data-theme=dark] .stm button:hover,[data-theme=dark] .stm button:focus-visible{background:#262626;color:#ededed}' +
-    '.stm button:focus{outline:none}.stm button:focus-visible{outline:1px solid #c17d00;outline-offset:-1px}[data-theme=dark] .stm button:focus-visible{outline-color:#facc15}' +
-    '.stm button[aria-checked=true]{color:inherit;font-weight:500}' +
-    '.stm svg{width:16px;height:16px;color:#121212;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}' +
-    '.stm .hint{grid-column:2;font-size:12px;line-height:16px;font-weight:400;color:#6b6b6b}[data-theme=dark] .stm .hint{color:#8d8d8d}[data-theme=dark] .stm svg{color:#ededed}' +
-    '.stm .ck{grid-column:3;grid-row:1;visibility:hidden}.stm button[aria-checked=true] .ck{visibility:visible}' +
-    'html.fade,html.fade *{transition:background-color .2s,color .2s,border-color .2s!important}' +
-    '@media (prefers-reduced-motion:reduce){html.fade,html.fade *{transition:none!important}}';
-  var menuEl = null, opener = null;
+  var CSS = '.stt{position:fixed;z-index:1000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;background:#121212;color:#fff;font:500 12px/16px Geist,ui-sans-serif,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s}' +
+    '[data-theme=dark] .stt{background:#ededed;color:#121212}' +
+    '.stt.on{opacity:1;transform:none}' +
+    '.stt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}' +
+    'html.fade,html.fade *{transition:background-color .2s,color .2s,border-color .2s!important}html.fade .stt{transition:none!important}' +
+    '@media (prefers-reduced-motion:reduce){.stt,html.fade,html.fade *{transition:none!important}}';
+  var tip = null, tipFor = null;
+  (function () { var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st); })();
   function fade(fn) {
     var h = document.documentElement, before = h.dataset.theme;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('fade');
     fn();
     setTimeout(function () { h.classList.remove('fade'); }, h.dataset.theme === before ? 0 : 220);
   }
-  function build() {
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    menuEl = document.createElement('div');
-    menuEl.className = 'stm'; menuEl.setAttribute('role', 'menu'); menuEl.setAttribute('aria-label', 'Theme'); menuEl.hidden = true;
-    menuEl.innerHTML = ['auto', 'light', 'dark'].map(function (p) {
-      return '<button type="button" role="menuitemradio" tabindex="-1" data-p="' + p + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[p] + '</svg><span>' + NAMES[p] +
-        '</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' + (p === 'auto' ? '<span class="hint">Light by day, dark after sunset</span>' : '') + '</button>';
-    }).join('');
-    document.body.appendChild(menuEl);
-    var items = [].slice.call(menuEl.querySelectorAll('button'));
-    items.forEach(function (b, i) {
-      b.addEventListener('click', function () { fade(function () { set(b.getAttribute('data-p')); }); close(true); });
-      b.addEventListener('keydown', function (e) {
-        var n = null;
-        if (e.key === 'ArrowDown') n = items[(i + 1) % items.length];
-        else if (e.key === 'ArrowUp') n = items[(i + items.length - 1) % items.length];
-        else if (e.key === 'Home') n = items[0];
-        else if (e.key === 'End') n = items[items.length - 1];
-        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); return; }
-        else if (e.key === 'Tab') { close(false); return; }
-        if (n) { e.preventDefault(); n.focus(); }
-      });
-    });
-    document.addEventListener('pointerdown', function (e) {
-      if (!menuEl.hidden && !menuEl.contains(e.target) && !(opener && opener.contains(e.target))) close(false);
-    }, true);
-    window.addEventListener('resize', function () { close(false); });
-    window.addEventListener('scroll', function () { if (!menuEl.hidden) place(); }, { passive: true });
-  }
-  function place() {
-    var r = opener.getBoundingClientRect();
-    menuEl.style.top = Math.round(r.bottom + 6) + 'px';
-    menuEl.style.right = Math.max(16, Math.round(window.innerWidth - r.right)) + 'px';
-  }
-  function close(back) {
-    if (!menuEl || menuEl.hidden) return;
-    menuEl.hidden = true;
-    if (opener) { opener.setAttribute('aria-expanded', 'false'); if (back) opener.focus(); }
-  }
-  function menu(btn) {
-    if (!menuEl) build();
-    if (!menuEl.hidden && opener === btn) { close(true); return; }
-    opener = btn; btn.setAttribute('aria-expanded', 'true');
+  function label(btn) { btn.setAttribute('aria-label', 'Theme: ' + NAMES[pref()] + '. Click to change.'); }
+  function showTip(btn) {
+    if (!tip) {
+      tip = document.createElement('div'); tip.className = 'stt'; tip.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(tip);
+    }
     var p = pref();
-    [].forEach.call(menuEl.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', b.getAttribute('data-p') === p ? 'true' : 'false'); });
-    menuEl.hidden = false; place();
-    (menuEl.querySelector('[aria-checked=true]') || menuEl.firstChild).focus();
+    tip.innerHTML = '<svg viewBox="0 0 24 24">' + ICON[p] + '</svg><span>' + NAMES[p] + '</span>';
+    var r = btn.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.round(Math.min(Math.max(8, r.left), window.innerWidth - w - 8)) + 'px';
+    tip.style.top = Math.round(r.bottom + 8) + 'px';
+    tip.classList.add('on'); tipFor = btn;
   }
+  function hideTip() { if (tip) tip.classList.remove('on'); tipFor = null; }
+  function cycle(btn) {
+    var next = ORDER[(ORDER.indexOf(pref()) + 1) % ORDER.length];
+    fade(function () { set(next); });
+    label(btn);
+    if (tipFor === btn || btn.matches(':hover') || btn === document.activeElement) showTip(btn);
+  }
+  function btnOf(e) { return e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null; }
+  document.addEventListener('click', function (e) { var b = btnOf(e); if (b) cycle(b); });
+  document.addEventListener('mouseover', function (e) { var b = btnOf(e); if (b) { label(b); showTip(b); } });
+  document.addEventListener('mouseout', function (e) { var b = btnOf(e); if (b && !b.contains(e.relatedTarget) && !b.matches(':focus-visible')) hideTip(); });
+  document.addEventListener('focusin', function (e) { var b = btnOf(e); if (b && b.matches(':focus-visible')) { label(b); showTip(b); } });
+  document.addEventListener('focusout', function (e) { if (btnOf(e)) hideTip(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
 
-  window.siteTheme = { pref: pref, apply: apply, set: set, menu: menu, name: function () { return NAMES[pref()]; }, fade: fade };
+  window.siteTheme = { pref: pref, apply: apply, set: set, name: function () { return NAMES[pref()]; }, fade: fade };
   apply();
   // Auto: re-check every minute so an open page turns dark at sunset.
   setInterval(function () {

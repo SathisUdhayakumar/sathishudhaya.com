@@ -92,24 +92,12 @@ img{display:block;max-width:100%;height:auto}
 .tools{display:flex;align-items:center;gap:1px;margin-left:-11px;position:relative}
 .clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
-.tbtn:hover,.tbtn[aria-expanded=true]{background:var(--hover)}
+.tbtn:hover{background:var(--hover)}
 .tbtn:focus-visible{outline-offset:0;border-radius:8px}
-.tbtn svg,.tmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tbtn svg .half,.tmenu svg .half{fill:currentColor;stroke:none}
+.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tbtn svg .half{fill:currentColor;stroke:none}
 .tbtn .ic{display:none}
 [data-pref=auto] .tbtn .ic-auto,[data-pref=light] .tbtn .ic-light,[data-pref=dark] .tbtn .ic-dark{display:block}
-.tmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:288px;max-width:calc(100vw - 32px);padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04)}
-[data-theme=dark] .tmenu{background:#1c1c1c;border-color:#333;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.tmenu[hidden]{display:none}
-.tmenu button{display:grid;grid-template-columns:16px 1fr 16px;column-gap:12px;align-items:center;width:100%;padding:8px 12px;border:0;border-radius:6px;background:none;color:var(--text-2);font:400 14px/20px var(--font);text-align:left;cursor:pointer}
-.tmenu button:hover,.tmenu button:focus-visible{background:var(--hover);color:var(--text)}
-.tmenu button:focus-visible{outline:1px solid var(--focus);outline-offset:-1px}
-.tmenu button[aria-checked=true]{color:var(--text);font-weight:500}
-.tmenu svg{width:16px;height:16px;color:var(--text)}
-.tmenu .hint{grid-column:2;font-size:12px;line-height:16px;font-weight:400;color:var(--text-2)}
-.tmenu .ck{grid-column:3;grid-row:1;visibility:hidden}
-.tmenu button[aria-checked=true] .ck{visibility:visible}
-html.fade,html.fade *{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)!important}
 
 /* ---------- Groups ---------- */
 .group+.group{margin-top:64px}
@@ -154,7 +142,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 @media (min-width:861px) and (max-height:700px){.side{position:static;height:auto;min-height:0;max-height:none}.bottom{margin-top:48px}}
 
 /* ---------- Narrower desktop ---------- */
-@media (max-width:1120px){.tmenu{width:256px}.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(100vh - 112px)}}
+@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(100vh - 112px)}}
 
 /* ---------- Phone and tablet: one column, sticky text tabs ---------- */
 @media (max-width:860px){
@@ -187,7 +175,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
   .foot-contact{display:block;margin-bottom:24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,html.fade,html.fade *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -197,17 +185,12 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   <div class="top">
     <div class="toprow">
       <div class="tools">
-        <button class="tbtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tmenu" aria-label="Theme: Auto">
+        <button class="tbtn" type="button" data-theme-toggle aria-label="Theme: Default. Click to change.">
           <svg class="ic ic-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
           <svg class="ic ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="ic ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
-        <div class="tmenu" id="tmenu" role="menu" aria-label="Theme" hidden>
-          <button type="button" role="menuitemradio" aria-checked="false" data-p="auto" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span>Auto</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="hint">Light by day, dark after sunset</span></button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-p="light" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-p="dark" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-        </div>
       </div>
     </div>
     <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
