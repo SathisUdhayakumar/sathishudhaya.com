@@ -27,40 +27,38 @@ LINKS = {
     'CaseStudy-SPI.dc.html': '/spi/',
     'CaseStudy-Hanomi.dc.html': '/hanomi/',
     'Resume.dc.html': '/resume/',
-    'Work.dc.html': '/work/',
+    'Work.dc.html': '/',
     'CaseStudy-Powerplay.dc.html': '/powerplay/',
     'CaseStudy-BOQ.dc.html': '/boq/',
     'CaseStudy-DPR.dc.html': '/dpr/',
     'https://sathishudhaya.com/delivery-board/': '/delivery-board/',
     'https://sathishudhaya.com/powerplay/': '/powerplay/',
-    'https://sathishudhaya.com/': '/work/',
+    'https://sathishudhaya.com/': '/',
 }
 
 PAGES = [
     # frame, output dir, title, description
-    ('Home-Workbench-Blue.dc.html', '', 'Sathish Udhayakumar · Senior Product Designer',
-     'Senior Product Designer in India. I turn complex workflows into simple, usable products: AI tools, web and mobile apps and design systems. Open to product design roles, remote, hybrid or relocation.'),
+    # Home ('/') is hand-written in index.html since 2026-12-15; not built from a frame.
     ('CaseStudy-AutoLog.dc.html', 'autolog', 'AutoLog case study · Sathish Udhayakumar',
      'An AI tool only the support team could run. I redesigned it so customers run it themselves, and a person checks every AI result.'),
     ('CaseStudy-DeliveryBoard.dc.html', 'delivery-board', 'Delivery Board case study · Sathish Udhayakumar',
      'Site teams used two pages for the same deliveries, and neither showed what a delivery carried. I put them on one page and linked every delivery to its materials.'),
     ('CaseStudy-DesignSystem.dc.html', 'design-system', 'Krane Design System case study · Sathish Udhayakumar',
      'Krane’s first design tokens, component library and governance. Every new screen is still built on it after handoff.'),
-    ('CaseStudy-SideNav.dc.html', 'side-navigation', 'Side navigation case study · Sathish Udhayakumar',
+    ('CaseStudy-SideNav.dc.html', 'side-navigation', 'App shell case study · Sathish Udhayakumar',
      'A 21-row menu plus a top bar became 6 items in 2 small groups, with the project on top. The top bar is gone.'),
     ('CaseStudy-SPI.dc.html', 'spi', 'SPI Service app case study · Sathish Udhayakumar',
      'A mobile app where the customer, the service engineer and accounts all work on the same ticket, from the shop floor to a paid bill.'),
     ('CaseStudy-Hanomi.dc.html', 'hanomi', 'Hanomi case study · Sathish Udhayakumar',
      'A home page for Hanomi, an AI tool that turns 3D CAD models into 2D engineering drawings: show the drawing, not the pitch.'),
-    ('Work.dc.html', 'work', 'All work · Sathish Udhayakumar',
-     'Case studies by Sathish Udhayakumar, Senior Product Designer: AutoLog, Delivery Board, Design System, Side navigation, SPI Service, Hanomi and Powerplay.'),
+    # Work ('/work/') is gone: all case studies are on Home since 2026-12-15; /work/ redirects to /.
     ('CaseStudy-Powerplay.dc.html', 'powerplay', 'Powerplay case study · Sathish Udhayakumar',
      'Three and a half years designing site and office tools for construction companies across India, including a field app for people new to apps.'),
     ('CaseStudy-BOQ.dc.html', 'boq', 'Bill of Quantities case study · Sathish Udhayakumar',
      'A Powerplay feature that compares what a project spent with what it budgeted. From research to tested design in two sprints.'),
     ('CaseStudy-DPR.dc.html', 'dpr', 'Daily Progress Report case study · Sathish Udhayakumar',
      'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
-    ('Locked-SideNav.dc.html', 'locked/side-navigation', 'Side navigation case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
+    ('Locked-SideNav.dc.html', 'locked/side-navigation', 'App shell case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
     ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
     ('Resume.dc.html', 'resume', 'Resume · Sathish Udhayakumar',
      'Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.'),
@@ -167,6 +165,16 @@ def page(frame, out, title, desc):
     tpl = tpl.replace('href="assets/db/', 'href="/delivery-board/img/')
     # The cursor follower is moved by script; keep re-renders from resetting its class and style.
     tpl = tpl.replace('<div class="cfol" aria-hidden="true">', '<div class="cfol" aria-hidden="true" data-keep>')
+    # Theme shared with Home through /js/theme.js.
+    # The header button switches light/dark (js/theme.js); with no choice saved it follows sunrise/sunset.
+    tpl = tpl.replace('<button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button>',
+                      '<button class="htog" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="{{themePressed}}">'
+                      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg></button>')
+    script = script.replace("flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); }",
+                            "themePressed: s.light ? 'false' : 'true', flip: () => {}")
+    script = script.replace("if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' });",
+                            "if (e.key === 'wb-theme') this.setState({ light: window.siteTheme ? siteTheme.apply() === 'light' : e.newValue === 'light' });")
+    script = script.replace("localStorage.getItem('wb-theme') === 'light'", "(window.siteTheme ? siteTheme.apply() === 'light' : localStorage.getItem('wb-theme') === 'light')")
     # The name in the header always goes Home (Home and Work frames have it as plain text).
     if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
         tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)
@@ -181,7 +189,7 @@ def page(frame, out, title, desc):
     # Locked case studies: say so before anyone hovers or clicks.
     LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
     tpl = tpl.replace('<span class="met num">21 rows → 6 items</span>', '<span class="met lkp">' + LOCK + 'Passcode</span><span class="met num">21 rows → 6 items</span>')
-    tpl = tpl.replace('<span class="nxt">Side navigation', '<span class="nxt">Side navigation <span class="lkn">' + LOCK + 'Passcode</span>')
+    tpl = tpl.replace('<span class="nxt">App shell', '<span class="nxt">App shell <span class="lkn">' + LOCK + 'Passcode</span>')
     tpl = tpl.replace('<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz5}}"', '<article class="row dc lk"><div class="stg"><span class="lko" aria-hidden="true">' + LOCK + 'Passcode</span><button class="ctl" onClick="{{pz5}}"')
     helmet = helmet.replace('</style>', '.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}</style>', 1)
     helmet = helmet.replace('</style>', '.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}</style>', 1)
@@ -230,6 +238,7 @@ def page(frame, out, title, desc):
         '<meta property="og:image" content="%s">' % OG,
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="color-scheme" content="dark light">',
+        '<script src="/js/theme.js"></script>',
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         '<link rel="icon" href="/favicon-32.png" sizes="32x32">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
@@ -237,7 +246,7 @@ def page(frame, out, title, desc):
     body = '\n'.join([
         '<div id="dc-root"><!--prerender--></div>',
         # Apply the saved theme before first paint of the prerendered page.
-        '<script>try{if(localStorage.getItem("wb-theme")==="light"){var w=document.querySelector("#dc-root .wb");if(w)w.classList.add("light")}}catch(e){}</script>',
+        '<script>try{var w=document.querySelector("#dc-root .wb");if(w)w.classList.toggle("light",window.siteTheme?siteTheme.apply()==="light":localStorage.getItem("wb-theme")==="light")}catch(e){}</script>',
         '<template id="dc-tpl">', tpl, '</template>',
         '<script src="/js/morphdom.min.js"></script>',
         '<script src="/js/dc-lite.js"></script>',
