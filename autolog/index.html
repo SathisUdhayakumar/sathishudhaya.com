@@ -1,624 +1,419 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="cs-open">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AutoLog case study · Sathish Udhayakumar</title>
-<meta name="description" content="An AI tool only the support team could run. I redesigned it so customers run it themselves, and a person checks every AI result.">
+<meta name="description" content="AutoLog reads a construction spec and makes the lists to buy and approve. Only support could run it; I redesigned it so customers run it themselves, in 6–7 hours instead of 80+.">
 <link rel="canonical" href="https://sathishudhaya.com/autolog/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sathishudhaya.com/autolog/">
 <meta property="og:title" content="AutoLog case study · Sathish Udhayakumar">
-<meta property="og:description" content="An AI tool only the support team could run. I redesigned it so customers run it themselves, and a person checks every AI result.">
+<meta property="og:description" content="AutoLog reads a construction spec and makes the lists to buy and approve. Only support could run it; I redesigned it so customers run it themselves, in 6–7 hours instead of 80+.">
 <meta property="og:image" content="https://sathishudhaya.com/og-2026d.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<script src="/js/theme.js"></script>
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
+<script src="/js/theme.js"></script>
 <style>
+/* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
+:root{
+  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --text-3:#a3a3a3; --hover:#ededed; --subtle:#fafafa;
+  --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
+  --focus:#c17d00;
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --text-3:#6b6b6b; --hover:#262626; --subtle:#1c1c1c;
+  --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
+  --focus:#facc15;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus{outline:none}
+:focus-visible{outline:1px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-48px;z-index:50;padding:8px 12px;border-radius:6px;background:var(--inverse);color:var(--on-inverse);font-weight:500}
+.skip:focus{top:16px}
+/* light/dark pictures: only the one for the current theme is shown (and loaded) */
+.id{display:none}
+[data-theme=dark] .il{display:none}
+[data-theme=dark] .id{display:block}
 
-body{margin:0;background:#0a0a0a}body:has(.wb.light){background:#fff}
-.wb *{margin:0;padding:0;box-sizing:border-box}
-/* ---------- Tokens · Workbench Blue ----------
-   colour: bg page · sf surface · tint raised/ghost · line/line2 hairlines · ink/mut/faint text
-           act = action blue (fills) · on = text on action · acl = blue for text/icons · acs = blue tint
-           live = status green (available, done) and the 'after' number in a result · warn = in-progress amber (demos only)
-           bad = red, only the 'before' number in a result
-   rule:   blue = clickable only. Status uses live green. Result card: before = bad red, after = live green. Demos may show blue as depicted UI.
-   type:   11 micro · 12 small · 13 ui · 16 body/sub/button · 20 title/hero line · 24 heading   (Geist 400/500)
-   space:  4 8 12 16 24 32 48 64 (2/3/6/10 only inside demos)
-   radius: 4 buttons, icon buttons, tags · 8 sm · 12 md · 20 lg · pill only for dots
-   size:   24 tag · 32 icon button · 40 button · 56 header
-   motion: 150 fast · 300 base · 450 slow   ease-standard / ease-spring */
-.wb{--bg:#0a0a0a;--sf:#141414;--tint:rgba(255,255,255,0.06);--line:rgba(255,255,255,0.1);--line2:rgba(255,255,255,0.15);--ink:#f5f5f5;--mut:#a1a1a1;--faint:#7a7a7a;--act:#3b5bff;--on:#ffffff;--acl:#7b93ff;--acs:rgba(59,91,255,0.18);--live:#34d399;--warn:#f5a524;--bad:#b85c5c;
---r-btn:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;--t1:150ms;--t2:300ms;--t3:450ms;--es:cubic-bezier(0.4,0,0.2,1);--sp:cubic-bezier(0.34,1.56,0.64,1);
-background:var(--bg);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;min-height:100vh;transition:background var(--t2) var(--es),color var(--t2) var(--es);-webkit-font-smoothing:antialiased}
-.wb.light{--bg:#ffffff;--sf:#fafafa;--tint:rgba(0,0,0,0.05);--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--ink:#0a0a0a;--mut:#525252;--faint:#737373;--act:#3b5bff;--on:#ffffff;--acl:#3b5bff;--acs:rgba(59,91,255,0.12);--live:#059669;--warn:#d97706;--bad:#c25555}
-/* ---------- Base ---------- */
-.wb .num{font-variant-numeric:tabular-nums}
-.wb a,.wb button{font-family:inherit;color:inherit}
-.wb button{background:none;border:0;cursor:pointer}
-.wb :focus-visible{outline:2px solid var(--act);outline-offset:3px;border-radius:6px}
-html:not(.kbd) .wb :focus-visible{outline:none}
-.wb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wb .frame{width:100%;max-width:718px;margin:0 auto;border-left:0.5px solid var(--line);border-right:0.5px solid var(--line);min-height:100vh;position:relative}
-.wb .row{border-bottom:0.5px solid var(--line);padding:32px}
-/* type styles */
-.wb .mi{font-size:11px;line-height:16px;color:var(--faint)}
-.wb .ui{font-size:13px;line-height:20px}
-.wb .mu{color:var(--mut)}
-.wb .qlb{text-transform:uppercase;letter-spacing:0.12em}
-/* ---------- Header bar (sticky) ---------- */
-.wb .hbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px 0 32px;background:color-mix(in srgb,var(--sf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:0.5px solid var(--line)}
-.wb .hl{display:flex;align-items:center;gap:24px;min-width:0}
-.wb .hl b{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
-.wb .clk,.wb .hr a{font:400 11px/16px 'Geist',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .clk{display:inline-flex;align-items:center;gap:8px}
-.wb .clk svg{display:none}
-.wb .hr{display:flex;align-items:center;gap:24px}
-.wb .hr a{text-decoration:none;transition:color var(--t1) var(--es)}
-.wb .hr a:hover{color:var(--acl)}
-.wb .htog{width:32px;height:32px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background var(--t1) var(--es)}
-.wb .htog:hover{background:var(--tint)}
-.wb .htog svg{width:16px;height:16px}
-@media (max-width:600px){.wb .hl{gap:12px}.wb .clk{letter-spacing:0.06em}.wb .hr{gap:16px}}
-/* ---------- Hero ---------- */
-.wb .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:64px 32px 48px}
-.wb .hero>.stat{margin-bottom:16px}.wb .hero>.lead{margin-bottom:32px}.wb .hero>.tl{margin-top:48px}
-.wb .lead{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;max-width:560px}
-.wb .lead>.mu{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
-.wb.light .lead>.mu{color:var(--faint)}
-/* ---------- Tag (status · metric · meta) ---------- */
-.wb .stat,.wb .met{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:var(--r-btn);font-size:12px;line-height:16px;white-space:nowrap}
-.wb .stat{background:var(--sf);color:var(--ink)}
-.wb .stat .sx{color:var(--mut)}
-.wb .sdot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);animation:sdot 2.4s var(--es) infinite}
-@keyframes sdot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 0%,transparent)}}
-.wb .met{padding:0 8px;font-weight:500;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background var(--t1) var(--es),color var(--t1) var(--es)}
-.wb .co{color:var(--faint);font-size:12px;margin:0 4px}
-@media (max-width:600px){.wb .stat .sx{display:none}.wb .co{display:none}}
-/* ---------- Career strip ---------- */
-.wb .tl{list-style:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:16px}
-.wb .tl li{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
-.wb .tl li+li::before{content:"";width:24px;height:1px;background:var(--line2);margin:0 12px}
-.wb .tl .tn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--faint);margin-right:8px;vertical-align:1px}
-.wb .tl .ty{color:var(--faint)}
-.wb .tl .now{color:var(--ink)}
-.wb .tl .now .tn::before{background:var(--ink);box-shadow:none}
-.wb .tl .now .ty{color:var(--mut)}
-@media (max-width:600px){.wb .tl li+li::before{width:12px;margin:0 8px}}
-/* ---------- Button ---------- */
-.wb .btns{display:flex;gap:8px}
-.wb .btn{height:40px;padding:0 16px;border-radius:var(--r-btn);font-size:16px;line-height:24px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--tint);color:var(--ink);transition:transform 80ms var(--es),background var(--t1) var(--es),box-shadow 80ms var(--es)}
-.wb .btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.wb .btn{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
-.wb .btn.pri{background:var(--act);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--act) 62%,#000)}
-.wb .btn.pri:hover{background:color-mix(in srgb,var(--act) 88%,#000)}
-.wb .btn:active,.wb .btn.pri:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
-.wb .btn[disabled]{opacity:0.4;pointer-events:none}
-/* ---------- Section header ---------- */
-.wb .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
-/* ---------- Work card (stage + caption) ---------- */
-.wb .dc{padding:16px}
-.wb .stg{position:relative;height:340px;border-radius:var(--r-lg);background:var(--sf);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.wb .ctl{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:var(--r-btn);background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;opacity:0.8;transition:opacity var(--t1) var(--es),color var(--t1) var(--es)}
-.wb .ctl svg{width:12px;height:12px}
-.wb .dc:hover .ctl,.wb .ctl:focus-visible,.wb .ctl[aria-pressed=true]{opacity:1;color:var(--ink)}
-.wb .capt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 12px 4px;font-size:13px;line-height:20px;text-decoration:none}
-.wb .capt b{font-weight:500;transition:color var(--t1) var(--es)}
-.wb .capt svg{color:var(--faint);transition:transform var(--t1) var(--es),color var(--t1) var(--es)}
-.wb .capt:hover svg{transform:translate(2px,-2px)}
-.wb .capt:hover svg,.wb .capt:hover b{color:var(--acl)}
-.wb .capt:hover .met{background:var(--acs);color:var(--acl)}
-.wb .cr{display:inline-flex;align-items:center;gap:8px;flex:none}
-/* ---------- Demo: AutoLog ---------- */
-.wb .al{display:flex;align-items:center;gap:16px}
-.wb .doc{width:120px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.wb .pg{position:relative;width:96px;height:124px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
-.wb .pg i{height:4px;border-radius:var(--r-pill);background:var(--tint)}
-.wb .pg i:nth-child(2n){width:72%}
-.wb .scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--live) 30%,transparent));border-bottom:1px solid var(--live);animation:sc 1.4s var(--es) infinite}
-.wb .al.p0 .scan,.wb .al.p6 .scan,.wb .paused .scan{animation-play-state:paused;opacity:0}
-@keyframes sc{from{top:-18px}to{top:124px}}
-.wb .flow{color:var(--faint);width:18px;height:18px}
-.wb .tbl{width:300px;border-radius:var(--r-md);background:var(--bg);border:0.5px solid var(--line2);overflow:hidden}
-.wb .th,.wb .tr{display:grid;grid-template-columns:1.4fr 1fr 0.6fr;gap:8px;padding:0 12px;align-items:center;font-size:11px;line-height:16px}
-.wb .th{height:30px;color:var(--faint);border-bottom:0.5px solid var(--line)}
-.wb .tb{height:156px}
-.wb .tr{height:26px;opacity:0;transform:translateY(6px);transition:opacity var(--t2) var(--es),transform var(--t3) var(--sp)}
-.wb .tr span:last-child,.wb .th span:last-child{text-align:right}
-.wb .tf{display:flex;justify-content:space-between;padding:8px 12px;border-top:0.5px solid var(--line)}
-.wb .al.p1 .tr:nth-child(-n+1),.wb .al.p2 .tr:nth-child(-n+2),.wb .al.p3 .tr:nth-child(-n+3),.wb .al.p4 .tr:nth-child(-n+4),.wb .al.p5 .tr:nth-child(-n+5),.wb .al.p6 .tr:nth-child(-n+6){opacity:1;transform:none}
-/* ---------- Demo: Delivery Board ---------- */
-.wb .db{position:relative;width:520px}
-.wb .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wb .cl{border-radius:var(--r-md);background:var(--tint);padding:10px;display:flex;flex-direction:column;gap:8px;height:220px}
-.wb .cl .mi i{font-style:normal;color:var(--mut);margin-left:4px}
-.wb .gh{height:44px;border-radius:var(--r-sm);border:0.5px dashed var(--line2)}
-.wb .mv{position:absolute;top:34px;left:10px;width:calc((100% - 16px)/3 - 20px);height:58px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform var(--t3) var(--sp)}
-.wb .db.c1 .mv{transform:translateX(calc(100% + 28px))}
-.wb .db.c2 .mv{transform:translateX(calc(200% + 56px))}
-.wb .mt{font-size:12px;font-weight:500}
-.wb .ms{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
-.wb .sd{width:6px;height:6px;border-radius:var(--r-pill);background:var(--faint);transition:background var(--t2) var(--es)}
-.wb .db.c1 .sd{background:var(--warn)}.wb .db.c2 .sd{background:var(--live)}
-/* ---------- Demo: Design System ---------- */
-.wb .ds{display:flex;flex-direction:column;align-items:center;gap:24px}
-.wb .cmp{position:relative;padding:32px 40px;border-radius:var(--r-md);border:0.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;min-width:260px}
-.wb .tok{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--sf)}
-.wb .bt{height:40px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font-size:16px;font-weight:500;transition:all var(--t3) var(--sp)}
-.wb .ds.v0 .bt{background:var(--act);color:var(--on)}
-.wb .ds.v1 .bt{background:var(--tint);color:var(--ink)}
-.wb .ds.v2 .bt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--line2)}
-.wb .ds.v3 .bt{height:32px;padding:0 12px;font-size:13px;background:var(--act);color:var(--on)}
-.wb .vs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--tint)}
-.wb .vs span{height:24px;padding:0 12px;border-radius:var(--r-pill);display:flex;align-items:center;font-size:11px;color:var(--faint);transition:background var(--t2) var(--es),color var(--t2) var(--es)}
-.wb .ds.v0 .vs span:nth-child(1),.wb .ds.v1 .vs span:nth-child(2),.wb .ds.v2 .vs span:nth-child(3),.wb .ds.v3 .vs span:nth-child(4){background:var(--bg);color:var(--acl)}
-/* ---------- Contact ---------- */
-.wb .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 32px}
-.wb .ctl2{display:flex;flex-direction:column;gap:8px}
-.wb .cth{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px}
-.wb .cta .ui{max-width:480px}
-.wb .rec{display:inline-block;margin-top:8px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es)}
-.wb .rec:hover{color:var(--acl)}
-/* ---------- Footer ---------- */
-.wb footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-size:12px;line-height:16px;color:var(--faint)}
-.wb footer a{text-decoration:none;color:var(--mut);transition:color var(--t1) var(--es)}.wb footer a:hover{color:var(--acl)}
-@media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
+/* ---------- Layout: fixed sidebar + one 680 column ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:64px 0 120px;display:grid;grid-template-columns:280px minmax(0,680px);column-gap:80px}
+.side{position:sticky;top:64px;align-self:start;height:calc(100vh - 128px);min-height:560px;max-height:820px;
+  display:flex;flex-direction:column;justify-content:space-between;width:280px}
+.bottom{width:240px}
+.tabs{display:none}
 
+/* ---------- Sidebar ---------- */
+.name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
+.tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
+.now{margin-top:12px;font-size:15px;line-height:24px}
+.nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
+.nl:hover,.nl:focus-visible{color:var(--text)}
+.nl.on{color:var(--text);font-weight:500}
 
-/* ---------- Case study layer (same tokens, same scale) ---------- */
-.wb .cs1{padding:64px 32px 48px;text-align:left;align-items:flex-start}
-.wb .part{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;font-size:11px;line-height:16px;color:var(--faint)}
-.wb .part .qlb{color:var(--ink);font-weight:500}
-.wb .h1{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px;margin-top:16px;max-width:560px}
-.wb .meta{display:grid;grid-template-columns:auto auto 1fr;gap:0;margin-top:32px;padding:16px 0;border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line);align-self:stretch}
-.wb .meta dt{font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
-.wb .meta dd{font-size:13px;line-height:20px;margin-top:4px;color:var(--ink);white-space:nowrap}
-.wb .meta>div{padding-right:16px}
-.wb .meta>div:last-child{padding-right:0}
-.wb .meta>div+div{padding-left:16px;border-left:0.5px solid var(--line)}
-.wb .nda{margin-top:12px}
-.wb .p{font-size:16px;line-height:24px;color:var(--mut)}
-.wb .p+.p,.wb .p+.bl,.wb .bl+.p,.wb .bl+.so,.wb .so+.p,.wb .p+.own,.wb .own+.bl{margin-top:16px}
-.wb .ld{color:var(--ink)}
-.wb .cs1 .ld{margin-top:32px}
-.wb strong{font-weight:500;color:var(--ink)}
-.wb em{font-style:normal}
-.wb .il{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color var(--t1) var(--es),text-decoration-color var(--t1) var(--es)}
-.wb .il:hover{color:var(--acl);text-decoration-color:currentColor}
-/* the result: the one number interviewers look for */
-.wb .big{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:24px;padding:24px;border:0.5px solid var(--line2);border-radius:var(--r-md)}
-.wb .big.sm{margin-top:0;margin-bottom:24px}
-.wb .bx{display:flex;flex-direction:column;gap:4px}
-.wb .bx.on{text-align:right}
-.wb .bn{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px;color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
-.wb .bx.on .bn{color:var(--live);text-decoration:none}
-.wb .ba{width:16px;height:16px;color:var(--faint)}
-.wb .bs{grid-column:1/-1;padding-top:16px;border-top:0.5px solid var(--line);color:var(--mut)}
-/* sections */
-.wb .cs{padding:48px 32px;scroll-margin-top:56px}
-.wb .part2{padding:24px 32px;background:var(--sf);scroll-margin-top:56px}
-.wb .eb{font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
-.wb .h2{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;margin-bottom:16px}
-.wb .h3{font-size:16px;line-height:24px;font-weight:500}
-.wb .h4{font-size:13px;line-height:20px;font-weight:500;margin-bottom:8px}
-.wb .dn{color:var(--faint);margin-right:4px}
-.wb .so{margin-top:24px;padding:12px 16px;border-left:2px solid var(--ink);font-size:16px;line-height:24px}
-/* insight */
-.wb .ins{font-size:20px;line-height:28px;letter-spacing:-0.3px;padding:24px;background:var(--tint);border-radius:var(--r-md);margin-bottom:24px}
-.wb .cs:not(#research) .ins{margin-bottom:0}
-.wb .ins strong{font-weight:500}
-/* lists */
-.wb .bl{list-style:none;display:flex;flex-direction:column;gap:8px}
-.wb .bl li{position:relative;padding-left:24px;font-size:16px;line-height:24px;color:var(--mut)}
-.wb .bl li::before{content:"";position:absolute;left:4px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-.wb .bl.src li{padding:12px 0 12px 0;border-top:0.5px solid var(--line)}
-.wb .bl.src{gap:0}
-.wb .bl.src li::before{display:none}
-.wb .own{padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-md);display:flex;flex-direction:column;gap:8px}
-.wb .own p{font-size:16px;line-height:24px;color:var(--mut)}
-.wb .own+.p{margin-top:16px}
-.wb .kd{list-style:none;counter-reset:k;display:flex;flex-direction:column}
-.wb .kd li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-top:0.5px solid var(--line);font-size:16px;line-height:24px;color:var(--mut)}
-.wb .kd li::before{content:counter(k,decimal-leading-zero);font-size:11px;line-height:24px;color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .oc,.wb .oc2{list-style:none;display:flex;flex-direction:column;gap:12px}
-.wb .oc li,.wb .oc2 li{display:grid;grid-template-columns:20px 1fr;font-size:16px;line-height:24px;color:var(--mut)}
-.wb .oc li::before,.wb .oc2 li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--live)}
-.wb .oc2+.p{margin-top:24px}
-.wb .bl.oc2 li{padding-left:0}
-.wb .bl.oc2 li::before{position:static;top:auto;left:auto;width:6px;height:6px}
-.wb .ld+.tw{margin-top:16px}
-/* table */
-.wb .tw{overflow-x:auto;border:0.5px solid var(--line2);border-radius:var(--r-sm)}
-.wb .ctab{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
-.wb .ctab th{text-align:left;font-weight:400;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);padding:12px 16px;background:var(--sf)}
-.wb .ctab td{padding:12px 16px;border-top:0.5px solid var(--line);vertical-align:top}
-.wb .ctab td:first-child{color:var(--faint);width:88px}
-.wb .ctab td:nth-child(2){color:var(--mut);width:34%}
-.wb .ctab td:nth-child(3){color:var(--ink);font-weight:500}
-.wb .ctab.wide td:nth-child(3){font-weight:400}
-/* decisions */
-.wb .dec{padding:24px 0;border-top:0.5px solid var(--line);scroll-margin-top:56px}
-.wb .dec:first-of-type{margin-top:24px}
-.wb .drs{display:flex;flex-direction:column;margin-top:12px}
-.wb .dr{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:8px 0;font-size:13px;line-height:20px}
-.wb .dk{color:var(--faint)}
-.wb .dv{color:var(--mut)}
-.wb .dr.to{margin-top:8px;padding:8px 12px;grid-template-columns:124px 1fr;background:var(--tint);border-radius:var(--r-btn)}
-.wb .dr.to .dk{color:var(--ink);font-weight:500}
-.wb .dr.to .dv{color:var(--ink)}
-.wb .tgl{list-style:none;display:flex;flex-direction:column;gap:8px}
-.wb .tgl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.wb .tg{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--r-btn);font-size:12px;line-height:16px;background:var(--tint);color:var(--mut);white-space:nowrap}
-.wb .tg::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
-.wb .tg.g::before{background:var(--live)}
-.wb .tg.w::before{background:var(--warn)}
-.wb .sub{margin-top:24px;padding:24px;background:var(--sf);border-radius:var(--r-md)}
-.wb .sub .p,.wb .sub .bl li{font-size:13px;line-height:20px}
-.wb .sub .bl li::before{top:8px}
-.wb .qs{list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:16px;margin-top:16px}
-.wb .qs li{counter-increment:q;font-size:13px;line-height:20px;display:flex;flex-direction:column;gap:8px}
-.wb .qs li>strong::before{content:counter(q) ". ";color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .ch{display:flex;flex-wrap:wrap;gap:8px}
-.wb .ch span{padding:4px 8px;border:0.5px solid var(--line2);border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut)}
-.wb .fn{margin-top:16px}
-/* pictures (depicted UI, made-up data) */
-.wb .pic{margin-top:24px}
-.wb .pic figcaption{margin-top:8px}
-.wb .stage{padding:24px;border:0.5px solid var(--line2);border-radius:var(--r-md);background:var(--bg);display:flex;justify-content:center}
-.wb .qcard{width:100%;max-width:400px;padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf)}
-.wb .qtop{display:flex;align-items:center;gap:8px}
-.wb .ai{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:var(--r-btn);background:var(--act);color:var(--on);font-size:10px;font-weight:600}
-.wb .skip{margin-left:auto}
-.wb .qq{font-size:13px;line-height:20px;font-weight:500;margin-top:12px}
-.wb .qa{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.wb .ans{padding:8px 10px;border:0.5px solid var(--line2);border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut);background:var(--bg)}
-.wb .ans.on{border-color:var(--act);color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--act)}
-.wb .qdots{display:flex;gap:4px;margin-top:12px}
-.wb .qdots i{width:16px;height:3px;border-radius:2px;background:var(--line2)}
-.wb .qdots i.on{background:var(--ink)}
-.wb .rv{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:stretch}
-.wb .rl,.wb .sp{border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf);padding:12px;display:flex;flex-direction:column;gap:6px}
-.wb .rh,.wb .sph{display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:0.5px solid var(--line)}
-.wb .ri{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:6px 8px;border-radius:var(--r-btn);font-size:12px;line-height:16px}
-.wb .ri .tg{height:20px;font-size:11px;padding:0 6px}
-.wb .ri.sel{background:var(--tint);box-shadow:inset 2px 0 0 var(--warn)}
-.wb .why{grid-column:1/-1}
-.wb .rb{display:flex;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:6px}
-.wb .pb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-btn);font-size:12px;line-height:16px;background:var(--tint);color:var(--ink)}
-.wb .pb svg{width:12px;height:12px}
-.wb .pb.pri{background:var(--act);color:var(--on)}
-.wb .spl{display:flex;flex-direction:column;gap:7px;padding:6px 4px}
-.wb .spl i{display:block;height:4px;border-radius:2px;background:var(--line2);width:92%}
-.wb .spl i.s{width:64%}
-.wb .spl i.t{width:40%;height:6px;background:var(--faint);opacity:.5}
-.wb .spl i.hl{background:color-mix(in srgb,var(--warn) 55%,transparent);outline:3px solid color-mix(in srgb,var(--warn) 18%,transparent)}
-.wb .cite{margin-top:auto}
-.wb .lk{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0}
-.wb .lkc{display:flex;flex-direction:column;gap:2px;padding:12px;border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf);font-size:12px;line-height:16px}
-.wb .lkc b{font-weight:500}
-.wb .lkm{display:flex;align-items:center}
-.wb .lkm .ln{flex:1;height:0;border-top:1px dashed var(--faint)}
-.wb .lkb{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--ink)}
-.wb .lkb svg{width:12px;height:12px}
-.wb .lkf{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.wb .off{opacity:.6}
+.status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+.sub{margin-top:12px;font-size:14px;line-height:22px;color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;height:36px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:500;transition:opacity .15s var(--ease)}
+.btn:hover{opacity:.86}
+.social{display:flex;margin-top:12px;margin-left:-11px}
+.ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;color:var(--text-2);transition:background .15s var(--ease),color .15s var(--ease)}
+.ico svg{width:18px;height:18px;fill:currentColor}
+.ico:hover{background:var(--hover);color:var(--text)}
+.ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border-radius:4px;background:var(--inverse);color:var(--on-inverse);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.ico:hover::after,.ico:focus-visible::after{opacity:1}
 
-/* way back */
-.wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}
-.wb .hn:hover{color:var(--acl)}
-.wb .back{display:inline-flex;align-items:center;gap:8px;height:32px;margin-left:-8px;padding:0 8px;border-radius:var(--r-btn);font-size:13px;line-height:20px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es),background var(--t1) var(--es)}
-.wb .back:hover{color:var(--acl);background:var(--tint)}
-.wb .back svg{transition:transform var(--t1) var(--es)}
-.wb .back:hover svg{transform:translateX(-2px)}
-.wb .hbar .hl:has(.back){gap:16px}
-.wb .hsep{width:0.5px;height:16px;background:var(--line2)}
-@media (max-width:600px){.wb .hbar .clk{display:none}}
-.wb .crumb{display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:13px;line-height:20px;color:var(--ink)}
-.wb .crumb a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color var(--t1) var(--es),text-decoration-color var(--t1) var(--es)}
-.wb .crumb a:hover{color:var(--acl);text-decoration-color:currentColor}
-.wb .crumb .sep{color:var(--faint)}
-.wb .ld+.wf{margin-top:24px}
-/* workflow as a step rail */
-.wb .wf{list-style:none;position:relative;display:flex;flex-direction:column;gap:24px}
-.wb .wf::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--line2)}
-.wb .wf>li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:16px}
-.wb .wfn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);font-size:11px;line-height:16px;color:var(--mut)}
-.wb .wfs{display:block;font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
-.wb .wfr{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:13px;line-height:20px}
-.wb .wfr+.wfr{margin-top:4px}
-.wb .wft{font-size:11px;line-height:20px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
-.wb .wfr.v1>span:last-child{color:var(--faint)}
-.wb .wfr.v2>span:last-child{color:var(--ink)}
-/* folded decisions */
-.wb .dec{padding:0}
-.wb .dec .h3{font:inherit}
-.wb .dhd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:24px 1fr 24px;align-items:start;gap:4px 8px;padding:16px 0;border-radius:var(--r-btn)}
-.wb .dhd .dn{font-size:16px;line-height:24px}
-.wb .dtl{font-size:16px;line-height:24px;font-weight:500;transition:color var(--t1) var(--es)}
-.wb .dhd:hover .dtl,.wb .dhd:hover .chev{color:var(--acl)}
-.wb .chev{width:16px;height:16px;margin:4px 0 0 8px;color:var(--faint)}
-.wb .dec .cu{display:none}.wb .dec.open .cu{display:inline}.wb .dec.open .cd{display:none}
-.wb .dto{grid-column:2/3;display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:20px;color:var(--ink)}
-.wb .dtk{flex:none;height:20px;padding:0 8px;border-radius:var(--r-btn);background:var(--tint);font-size:11px;line-height:20px;letter-spacing:0.06em;text-transform:uppercase;color:var(--mut)}
-.wb .dbody{padding:0 0 24px 32px}
-.wb .dec:not(.open) .dbody{display:none}
-html.kbd .wb .dhd:focus-visible{outline:2px solid var(--act);outline-offset:4px}
-/* next case study */
-.wb .nx{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:32px}
-.wb .nx .eb{margin:0}
-.wb .nxt{display:inline-flex;align-items:center;gap:8px;font-size:20px;line-height:28px;font-weight:500;transition:color var(--t1) var(--es)}
-.wb .nxt svg{width:16px;height:16px;transition:transform var(--t1) var(--es)}
-.wb .nx:hover .nxt{color:var(--acl)}.wb .nx:hover .nxt svg{transform:translateX(4px)}
-.wb .gl{margin-top:24px;display:flex;flex-direction:column}
-.wb .gl>div{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:12px 0;border-top:0.5px solid var(--line)}
-.wb .gl>div:last-child{border-bottom:0.5px solid var(--line)}
-.wb .gl dt{font-size:11px;line-height:24px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
-.wb .gl dd{font-size:16px;line-height:24px;color:var(--ink)}
-@media (max-width:600px){.wb .gl>div{grid-template-columns:1fr;gap:4px}}
-.wb .wia{margin-top:24px}
-.wb .wia .eb{margin-bottom:8px}
-/* sections share the Home's shell: header row 16/32 + body 48/32 */
-.wb .cs2{scroll-margin-top:56px}
-.wb .cs2 .hd{border-bottom:0.5px solid var(--line)}
-.wb .csb{padding:32px 32px 48px}
-.wb .sub.v1{scroll-margin-top:72px}
-.wb .big,.wb .gl,.wb .wia{align-self:stretch}
-.wb .sflow{margin-top:24px}
-.wb .sflow .wfs{font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
-.wb .wfd{margin-top:12px}
-.wb .wfd .dec{border-top:0.5px solid var(--line)}
-.wb .wfd .dec:last-child{border-bottom:0.5px solid var(--line)}
-.wb .wfd .dec:first-of-type{margin-top:0}
-.wb .wfd .dhd{grid-template-columns:1fr 24px}
-.wb .wfd .dto{grid-column:1/2}
-.wb .wfd .dbody{padding:0 0 24px}
-.wb .dlb{display:block;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
-.wb .oc2{margin-top:0}
-.wb .nxs{margin-top:48px;padding-top:32px;border-top:0.5px solid var(--line);scroll-margin-top:72px}
-.wb .h3n{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;margin-bottom:16px}
-.wb .cover{margin-top:24px;align-self:stretch}
-.wb .win{border:0.5px solid var(--line2);border-radius:var(--r-md);background:var(--sf);overflow:hidden}
-.wb .wbar{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-bottom:0.5px solid var(--line)}
-.wb .dots{display:flex;gap:6px}.wb .dots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
-.wb .wprog{margin-left:auto}
-.wb .wgrid{display:grid;grid-template-columns:184px 1fr}
-.wb .wsec{padding:12px;border-right:0.5px solid var(--line);display:flex;flex-direction:column;gap:2px}
-.wb .wlab{margin-bottom:6px}
-.wb .ws{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;white-space:nowrap;border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut)}
-.wb .ws .num{color:var(--faint)}
-.wb .ws span:first-child{overflow:hidden;text-overflow:ellipsis}
-.wb .wmain .ri .rn{white-space:nowrap}
-.wb .ws.on{background:var(--tint);color:var(--ink)}
-.wb .wmain{padding:12px;background:var(--bg)}
-.wb .wmain .rv{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
-.wb .v1s{justify-content:stretch}
-.wb .v1w{width:100%;display:flex;flex-direction:column;gap:12px;filter:grayscale(1);opacity:.85}
-.wb .v1steps{display:flex;gap:4px}
-.wb .v1steps span{flex:1;padding:6px 8px;border-radius:var(--r-btn);background:var(--tint);font-size:11px;line-height:16px;color:var(--faint);text-align:center}
-.wb .v1steps span.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--faint)}
-.wb .v1up{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wb .v1f{display:flex;flex-direction:column;gap:2px;padding:12px;border:0.5px dashed var(--line2);border-radius:var(--r-sm);font-size:12px;line-height:16px}
-.wb .v1f b{font-weight:500}
-.wb .v1f.ok{border-style:solid;background:var(--sf)}
-.wb .v1wait{display:flex;align-items:center;gap:8px;padding:12px;border-radius:var(--r-sm);background:var(--sf)}
-.wb .v1sp{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--faint)}
-.wb .bl+.pic{margin-top:24px}
-.wb .cgrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wb .cgrid.nx2{grid-template-columns:repeat(2,1fr)}
-.wb .cgrid li{display:flex;flex-direction:column;gap:4px;padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-md);font-size:13px;line-height:20px;color:var(--mut)}
-.wb .cgrid li b{font-size:13px;line-height:20px;font-weight:500;color:var(--ink)}
-.wb .ins+.cgrid{margin-top:0}
-.wb .own+.cgrid,.wb .ld+.cgrid{margin-top:16px}
-.wb .cgrid+.so{margin-top:24px}
-.wb .wfb>.pic{margin:12px 0 0}
-@media (max-width:760px){.wb .cgrid{grid-template-columns:1fr 1fr}.wb .wgrid{grid-template-columns:1fr}.wb .wsec{display:none}}
-@media (max-width:600px){.wb .cgrid,.wb .cgrid.nx2{grid-template-columns:1fr}.wb .wmain .rv{grid-template-columns:1fr}.wb .v1up{grid-template-columns:1fr}}
-.wb .ph .phb{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r-md);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--tint) 12px 13px)}
-.wb .phl{text-transform:uppercase;letter-spacing:0.12em}
-.wb .pht{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
-.wb .phd{font-size:13px;line-height:20px;color:var(--mut);max-width:440px}
-.wb .pic+.pic{margin-top:16px}
-/* hero rhythm: 48 between groups, 32 inside the intro group, 16/8 for pairs */
-.wb .cs1 .h1{margin-top:0}
-.wb .cs1 .wia{margin-top:32px}
-.wb .cs1 .meta{margin-top:32px}
-.wb .cs1 .nda{margin-top:8px}
-.wb .cs1 .ld{margin-top:48px}
-.wb .cs1 .big{margin-top:16px}
-.wb .cs1 .cover{margin-top:32px}
-.wb .cs1 .cover+.wia{margin-top:48px}
-.wb .cs1 .gl{margin-top:48px}
-.wb .cs1 .pic figcaption{margin-top:8px}
-/* consistency with Home: filled surfaces, no outlines; 20 corners for screens and big cards, 12 for small boxes */
-.wb .h1{font-size:20px;line-height:28px;letter-spacing:-0.3px}
-.wb .big{border:0;background:var(--sf);border-radius:var(--r-lg)}
-.wb .bs{border-top-color:var(--line2)}
-.wb .ph .phb{border:0;background:var(--sf) repeating-linear-gradient(135deg,transparent 0 12px,var(--tint) 12px 13px);border-radius:var(--r-lg)}
-.wb .stage,.wb .win{border:0;background:var(--sf);border-radius:var(--r-lg)}
-.wb .own{border:0;background:var(--sf)}
-.wb .cgrid li{border:0;background:var(--sf)}
-.wb .sub{background:var(--sf);border-radius:var(--r-md)}
-.wb .ins{background:var(--sf)}
-.wb .gl dd{color:var(--mut)}
-/* meta as label/value rows (roomier than 3 tight columns) */
-.wb .cs1 .meta{display:flex;flex-direction:column;gap:0;padding:0;border-bottom:0}
-.wb .cs1 .meta>div{display:grid;grid-template-columns:136px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-left:0;border-bottom:0.5px solid var(--line)}
-.wb .cs1 .meta>div+div{padding-left:0;border-left:0}
-.wb .cs1 .meta dd{margin-top:0;font-size:13px;line-height:20px;white-space:normal}
-.wb .cs1 .nda{margin-top:12px}
-@media (max-width:600px){.wb .cs1 .meta>div{grid-template-columns:1fr;gap:4px}}
-/* meta v5: quiet list (label left, value right, 8px rows, no lines) */
-.wb .cs1 .meta{display:flex;flex-direction:column;gap:8px;padding:0;border:0;margin-bottom:8px}
-.wb .cs1 .meta>div{display:grid;grid-template-columns:96px 1fr;align-items:baseline;gap:16px;padding:0;border:0}
-.wb .cs1 .meta>div+div{padding-left:0;border-left:0}
-.wb .cs1 .meta dd{margin-top:0;font-size:13px;line-height:20px;white-space:normal}
-/* full story opens on demand */
-.wb .full:not(.open){display:none}
-.wb .rfs.open{display:none}
-/* on-this-page nav, outside the 718 frame on wide screens */
-.wb .toc{position:fixed;top:96px;left:calc(50% - 359px - 200px);width:168px;display:flex;flex-direction:column;gap:2px;z-index:5}
-.wb .toc a{font-size:13px;line-height:20px;padding:4px 8px;border-radius:var(--r-btn);color:var(--faint);text-decoration:none;transition:color var(--t1) var(--es),background var(--t1) var(--es)}
-.wb .toc a:hover{color:var(--acl)}
-.wb .toc a:not(.tt){display:flex;align-items:center}
-.wb .toc a:not(.tt)::before{content:"";flex:none;width:0;height:6px;margin-right:0;border-radius:var(--r-pill);background:var(--live);transition:width var(--t2) var(--es),margin var(--t2) var(--es)}
-.wb .toc a.on{color:var(--ink);background:none}
-.wb .toc a.on::before{width:6px;margin-right:8px}
-.wb .toc .tt{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:var(--mut);margin-bottom:48px}
-.wb .toc .tt:hover{color:var(--acl)}
-/* DS audit 2026-12-10: page-level spacing snapped to 4/8 */
-.wb .toc{gap:4px}.wb .dlb{margin-bottom:4px}.wb .tg{gap:8px}
-@media (max-width:600px){.wb .dr{gap:4px}}
-.wb .oc li::before,.wb .oc2 li::before{background:var(--faint)}
-.wb .big.one .bn{color:var(--ink)}
-.wb :focus-visible{border-radius:var(--r-sm)}
-@media (max-width:1120px){.wb .toc{display:none}}
-@media (min-width:1121px){.wb .crumb{display:none}}
-@media (max-width:760px){.wb .meta{grid-template-columns:1fr 1fr}.wb .meta{gap:16px 0}.wb .meta>div+div{padding-left:0;border-left:0}}
-@media (max-width:600px){.wb .meta{grid-template-columns:1fr}.wb .dr{grid-template-columns:1fr;gap:2px}.wb .rv{grid-template-columns:1fr}.wb .big{grid-template-columns:1fr;text-align:left}.wb .bx.on{text-align:left}.wb .ba{transform:rotate(90deg)}.wb .lk{grid-template-columns:1fr}.wb .lkm{height:24px;justify-content:center}.wb .lkm .ln{display:none}}
+/* ---------- Top row: theme button, then the clock ---------- */
+.toprow{display:flex;align-items:center}
+.pbar{display:none}
+/* one big card per case study; small grey group label above each group's first card */
+.hg+.hg{margin-top:72px}
+.hg .hero+.hero{margin-top:48px}
+.glab+.hero{margin-top:0}
+.glab{margin-bottom:12px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-2)}
 
-/* Box rule v2 (no grey boxes): text asides sit on the page with a 2px line on the left */
-.wb .own,.wb .ins,.wb .sub,.wb .quote,.wb .cgrid li{background:none!important;border:0!important;border-radius:0!important;box-shadow:inset 2px 0 0 var(--line2)!important;padding:0 0 0 16px!important}
-.wb .cgrid{gap:24px}
-.wb .ins{margin-bottom:32px}
-.wb .so+.own,.wb .so+.sub,.wb .so+.ins,.wb .so+.quote{margin-top:24px!important}
+.tools{display:flex;align-items:center;gap:8px;margin-left:-11px;position:relative}
+.clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
+.tbtn:hover{background:var(--hover)}
+.tbtn:focus-visible{outline-offset:0;border-radius:8px}
+.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tbtn svg .half{fill:currentColor;stroke:none}
 
-.wb svg{stroke-width:2}.wb svg.ext{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px}
-@media (hover:none),(max-width:600px){.wb .hvo{display:none}}.wb footer a{white-space:nowrap}@media (max-width:480px){.wb .hbar{padding:0 16px;gap:8px}.wb .hr{gap:10px}.wb .hr a{letter-spacing:0.02em}.wb .hn{overflow:hidden;text-overflow:ellipsis}}@media (max-width:400px){.wb .hr{gap:8px}.wb .hr a{letter-spacing:0}}.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}.wb .capx{margin-top:8px}@media (max-width:480px){.wb .clk{display:none}.wb .hl b,.wb .hn{white-space:nowrap}}.wb .shot img{display:block;width:100%;height:auto;border-radius:var(--r-md);border:0.5px solid var(--line);background:var(--sf)}.wb .shot.phones{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}.wb .shot.phones img{border-radius:var(--r-lg)}@media (max-width:600px){.wb .shot.phones{gap:8px}.wb .shot.phones img{border-radius:var(--r-md)}}</style>
+/* ---------- Groups ---------- */
+.group+.group{margin-top:64px}
+.group h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
+.gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
+.hero{display:block;margin-top:20px}
+.media{position:relative;aspect-ratio:680/425;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.media picture.il,[data-theme=dark] .media picture.id{display:contents}
+[data-theme=dark] .media picture.il{display:none}
+a.hero:hover .media img{transform:scale(1.012)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start;margin-top:20px}
+.cap .r,.cap .soon{grid-column:1/-1}
+.t{display:block;font-size:16px;line-height:24px;font-weight:500}
+.r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
+.meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
+a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
+.rows{margin-top:24px}
+.rows li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:20px;padding:16px 0}
+.thumb{flex:none;width:128px;height:80px;border-radius:8px;overflow:hidden}
+.thumb img{width:100%;height:100%}
+.txt{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
+.txt .t{font-size:16px;line-height:24px;grid-column:1}
+.txt .r{margin-top:2px;font-size:14px;line-height:21px;grid-column:1}
+.txt .meta{grid-column:2;grid-row:1/span 2}
+.arr{flex:none;width:16px;height:16px;fill:none;stroke:var(--text-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease),stroke .2s var(--ease)}
+a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
+.row .soon{margin-top:0;flex:none}
+
+/* ---------- Quote + footer ---------- */
+.quote{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.quote blockquote p{font-size:20px;line-height:30px;font-weight:500}
+.quote figcaption{margin-top:16px;font-size:13px;line-height:20px;color:var(--text-2)}
+.more{display:inline-block;margin-top:16px;font-size:14px;line-height:20px;font-weight:500}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.foot{display:none}
+.foot-contact{display:none}
+.fine{font-size:13px;line-height:20px;color:var(--text-2)}
+.fine a:hover{color:var(--text)}
+
+/* ---------- Short desktop screens: sidebar scrolls with the page instead of being cut off ---------- */
+@media (min-width:861px) and (max-height:700px){.side{position:static;height:auto;min-height:0;max-height:none}.bottom{margin-top:48px}}
+
+/* ---------- Narrower desktop ---------- */
+@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(100vh - 112px)}}
+
+/* ---------- Phone and tablet: one column, sticky text tabs ---------- */
+
+/* ---------- About (Figma "About · Final") ---------- */
+.lead{font-size:15px;line-height:24px;color:var(--text)}
+.ap{margin-top:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.lead+.ap{margin-top:16px}
+.ap+.xh{margin-top:56px}
+.tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.tl:hover{text-decoration-thickness:2px}
+.xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
+.job{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
+.jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
+.jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
+.jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
+.before{margin-top:16px;font-size:14px;line-height:22px;color:var(--text-2)}
+.before+.xh{margin-top:56px}
+.tm{margin:0;padding:15px 0 16px;border-top:1px solid var(--line)}
+.tm blockquote{margin:0}
+.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
+.tm figcaption{margin-top:8px;font-size:14px;line-height:22px;color:var(--text-2)}
+.tmall{display:inline-block;margin-top:8px;font-size:14px;line-height:22px;color:var(--text)}
+.tmall:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Resume (Figma "Resume · Final") ---------- */
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rupd{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2)}
+.rtop+.xh{margin-top:48px}
+.btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
+.btn2:hover{background:var(--hover)}
+.rrow{display:flex;align-items:flex-start;gap:16px;padding:15px 0 16px;border-top:1px solid var(--line);font-weight:400}
+.rrow dd{margin:0}
+.rrows{margin:0;padding:0}
+.rjob .rrow{padding-bottom:0}
+.rjob+.rjob{margin-top:32px}
+.rsub,.rbl,.rcs{padding-left:216px}
+.rsub{padding-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}
+.rbl{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.rbl li{position:relative;padding-left:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.rbl li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-2)}
+.rbl strong{font-weight:500;color:var(--text)}
+.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px;padding-top:12px;font-size:14px;line-height:20px}
+.rcs a:hover{text-decoration:underline;text-underline-offset:4px}
+.rcs .nolk{color:var(--text-2)}
+@media (max-width:860px){
+  html{scroll-padding-top:64px}
+  .wrap{display:block;padding:40px 0 48px}
+  .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
+  .now,.nav,.bottom{display:none}
+  .pbar{display:block;position:sticky;top:0;z-index:10;margin:26px -24px 24px;background:var(--bg)}
+  .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
+  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
+  .pnav a.on{color:var(--text);font-weight:500}
+  .name{font-weight:500;margin-top:20px;font-size:16px;line-height:24px}
+  .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
+  .tabs{display:block;border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;font-size:13px;line-height:20px;color:var(--text-2);white-space:nowrap}
+  .tabs a[aria-current]{color:var(--text);font-weight:500}
+  .content{padding:0 24px}
+  .group+.group{margin-top:56px}
+  .gd{line-height:21px}
+  .media{border-radius:8px}
+  .hg+.hg{margin-top:56px}
+  .cap{margin-top:12px;column-gap:16px;align-items:center}
+  .t{font-size:16px;line-height:24px}
+  .r{margin-top:2px;font-size:14px;line-height:21px}
+  .hg .hero+.hero{margin-top:40px}
+  .foot{display:block}
+  .rows{margin-top:20px}
+  .row{gap:16px;padding:16px 0}
+  .thumb{width:96px;height:60px;border-radius:6px}
+  .txt{display:block}
+  .txt .t{font-size:16px;line-height:24px}
+  .txt .r{font-size:15px;line-height:21px}
+  .txt .meta{display:block;margin-top:4px}
+  .row .soon{display:none}
+  .quote blockquote p{font-size:20px;line-height:28px}
+  .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+  .foot-contact{display:block;margin-bottom:24px}
+  .foot-contact .status{font-size:14px;line-height:20px}
+  .foot-contact .sub{font-size:13px;line-height:20px}
+  .xh{margin-top:56px}
+  .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .jn{width:auto;flex:1 1 auto}
+  .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
+  .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .rsub,.rbl,.rcs{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
+.cs-open,.cs-open body{overflow:hidden}
+.cs-layer{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cs-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cs-sheet:focus{outline:none}
+.cs-sheet{position:relative;width:min(1160px,calc(100% - 80px));margin:40px auto;background:var(--bg);border-radius:16px;overflow:clip}
+.cs-head{position:sticky;top:0;z-index:2;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.cs-ht{font-size:15px;line-height:24px;color:var(--text-2)}
+.cs-ht b{font-weight:500;color:var(--text)}
+.cs-close{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--text);transition:background .15s var(--ease)}
+.cs-close:hover{background:var(--hover)}
+.cs-close:focus-visible{border-radius:20px;outline-offset:0}
+.cs-in{max-width:1160px;margin:0 auto;padding:56px 100px}
+.cs-title{font-size:32px;line-height:40px;font-weight:500;letter-spacing:0}
+.cs-lead{margin-top:24px;font-size:15px;line-height:24px}
+.cs-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.cs-fact{border-top:1px solid var(--line);padding-top:16px}
+.cs-fact dt{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-fact dd{margin:8px 0 0;font-size:15px;line-height:24px}
+.cs-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-stage{margin-top:24px}
+.cs-pic+.cs-pic{margin-top:40px}
+.cs-pic img{width:100%}
+.cs-pic figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-sec{margin-top:72px}
+.cs-eb{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-h{margin-top:12px;font-size:20px;line-height:28px;font-weight:500}
+.cs-body{margin-top:12px}
+.cs-body p{font-size:15px;line-height:24px}
+.cs-body p+p{margin-top:12px}
+.cs-body b{font-weight:600}
+.cs-beyond{margin-top:24px;font-size:15px;line-height:24px}
+.cs-bh{font-weight:500;margin-bottom:8px}
+.cs-beyond p:not(.cs-bh)+p{margin-top:12px}
+.cs-next{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-next a{font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
+.cs-next a:hover{text-decoration:underline;text-underline-offset:4px}
+.cs-layer{animation:cs-in .2s var(--ease)}
+.cs-layer .cs-sheet{animation:cs-up .28s var(--ease)}
+@keyframes cs-in{from{opacity:0}}
+@keyframes cs-up{from{transform:translateY(24px)}}
+@media (max-width:1120px){.cs-in{padding:48px 56px}}
+@media (max-width:860px){
+  .cs-sheet{width:100%;margin:16px 0 0;border-radius:16px 16px 0 0;min-height:calc(100% - 16px)}
+  .cs-head{height:56px;padding:0 8px 0 20px}
+  .cs-in{padding:32px 20px 40px}
+  .cs-title{font-size:26px;line-height:32px}
+  .cs-facts{grid-template-columns:1fr;row-gap:16px}
+  .cs-sec{margin-top:56px}
+  .cs-next{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
+</style>
 </head>
 <body>
-<div id="dc-root">
-<div class="wb light">
-<nav class="toc" aria-label="On this page"><a class="tt" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Work</a><a href="#top" class="on" data-dc-click="h1">Overview</a><a href="#problem" class="" data-dc-click="h2">The problem</a><a href="#research" class="" data-dc-click="h3">Research</a><a href="#flow" class="" data-dc-click="h4">The new flow</a><a href="#outcome" class="" data-dc-click="h5">Outcome</a><a href="#next" class="" data-dc-click="h6">What I'd do next</a></nav>
-<div class="frame" id="top">
-<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="num">12:13:32 IST</span></span></div><nav class="hr" aria-label="Main"><a href="/">/Work</a><a href="/resume/">/Resume</a><button class="htog" type="button" data-theme-toggle="" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"></path></svg></button></nav></header>
-<div class="row hero cs1">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AutoLog</span></nav>
-<h1 class="h1">AutoLog: customers can now run it themselves</h1>
-<figure class="pic shot cover"><img src="/autolog/proto/Check.webp" alt="AutoLog review: a flagged record, Anchor rods, open beside the spec page it came from, with grade choices and a Mark ready button." width="2160" height="1350" loading="eager" decoding="async"></figure>
-<div class="wia" id="what"><p class="eb">What is AutoLog?</p><p class="p ">AutoLog is a feature in Krane, software for construction teams. It uses <strong>AI to read a project's spec</strong>, a long document that says what the project needs. From it, AutoLog makes <strong>two lists: what to buy</strong> (procurement log) <strong>and what to get approved</strong> (submittal log).</p></div>
-<dl class="meta">
-<div><dt>Role</dt><dd>The only designer, end to end</dd></div>
-<div><dt>Team</dt><dd>PM, developers, support team</dd></div>
-<div><dt>Timeline</dt><dd>Aug–Sept 2026, released in stages</dd></div>
-</dl>
-<p class="nda mi"><em>Krane work is under NDA, so all screens use made-up data.</em></p>
-<p class="p ld">I redesigned an AI tool that only our support team could run. Now customers can run it and check every result.</p>
-<div class="big" role="img" aria-label="One list: 80+ hours by hand → 6–7 hours with AutoLog, in one test run.">
-<div class="bx"><span class="bn num">80+ hours</span><span class="mi">by hand</span></div>
-<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-<div class="bx on"><span class="bn num">6–7 hours</span><span class="mi">with AutoLog</span></div>
-<p class="bs ui">One list, in one test run.</p>
+<a class="skip" href="#main">Skip to work</a>
+<div class="wrap" inert>
+<aside class="side" aria-label="About Sathish">
+  <div class="top">
+    <div class="toprow">
+      <div class="tools">
+        <button class="tbtn" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+        </button>
+        <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
+      </div>
+    </div>
+    <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
+    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
+    <p class="now">Now: designing AI features at Krane</p>
+    <nav class="nav" aria-label="Site">
+<a class="nl on" href="/" aria-current="page">Work</a>
+      <a class="nl" href="/about/">About</a>
+      <a class="nl" href="/resume/">Resume</a>
+    </nav>
+  </div>
+  <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation. I usually reply within 24 hours.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+</aside>
+<main id="main" class="content">
+<div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav></div>
+<section class="hg" id="ai-features" aria-labelledby="h-ai-features">
+<h2 class="glab" id="h-ai-features">AI features</h2>
+<a href="/autolog/" data-sheet class="hero">
+  <div class="media"><picture class="il"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
+  <div class="cap"><h3 class="t">AutoLog</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
+</a>
+<a href="/hanomi/" class="hero">
+  <div class="media"><img class="il" src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"><img class="id" src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Hanomi</h3><span class="meta">Hanomi<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">One screen to explain it, more demos booked</p></div>
+</a>
+</section>
+<section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
+<h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
+<a href="/delivery-board/" class="hero">
+  <div class="media"><img class="il" src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"><img class="id" src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Delivery Board</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Active users went from 17% to 80%</p></div>
+</a>
+<div class="hero nolink">
+  <div class="media"><img class="il" src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"><img class="id" src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Custom columns</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2024</span><p class="r">Retention of active task users up 25%</p></div>
 </div>
-<dl class="gl">
-<div><dt>The problem</dt><dd>Version 1 used AI, but only our support team could run it, and it was <strong>barely faster than by hand</strong>.</dd></div>
-<div><dt>What I learned</dt><dd>People trust an item only if they can <strong>see where it came from</strong> in the spec.</dd></div>
-<div><dt>What I changed</dt><dd>Each item opens <strong>next to its spec page</strong>, with the exact lines highlighted.</dd></div>
-<div><dt>Beyond UI</dt><dd>I wrote the rules for when an item needs review, and <strong>the AI's prompts</strong>.</dd></div>
-</dl>
+<a href="/spi/" class="hero">
+  <div class="media"><img class="il" src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"><img class="id" src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">SPI Service</h3><span class="meta">SPI Service<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">One ticket to replace four handoffs, in build</p></div>
+</a>
+</section>
+<section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
+<h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
+<div class="hero nolink">
+  <div class="media"><img class="il" src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"><img class="id" src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Attendance</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Daily active users went from 20% to 55%</p></div>
 </div>
-
-
-
-
-<div class="story"><section class="cs2 " id="problem"><div class="row hd"><span class="ui">The problem</span></div><div class="row csb"><h2 class="h2">Customers couldn't use Version 1</h2><p class="p ">Our developers built Version 1 as a tool for our own team. It already used AI, but only support could run it. Support and customers worked apart, so customers had to wait, with no view of the work.</p><p class="p ">Version 1 had other problems too:</p><ul class="bl "><li><span>It needed 3 files to start: spec, drawings and schedule.</span></li><li><span>Everyone had to follow 5 fixed steps (upload, materials, submittals, link, export), with no choices.</span></li><li><span><strong>No one could see</strong> what the AI was doing.</span></li></ul><p class="so"><strong>So customers waited for us, and didn't trust the results.</strong></p><p class="p ">Version 1 had no designer. <strong>I took it on to make it work for customers.</strong></p><div class="own"><p><strong>My role:</strong> I owned AutoLog end to end: the research, the flow, every screen, the rules for when an item needs review, and the AI's prompts.</p><p><strong>My job:</strong> let customers use AutoLog on their own, and trust what it makes.</p></div></div></section><section class="cs2 " id="research"><div class="row hd"><span class="ui">Research</span></div><div class="row csb"><h2 class="h2">What I learned</h2><blockquote class="ins"><strong>People trust an item only if they can see where it came from in the spec.</strong></blockquote><p class="p ">I learned this from 3 project managers, talks with customer teams, our support team, real specs, other tools, and prototype tests with 3 users. Each finding sits with the decision it shaped, in The new flow.</p><p class="p ">For project managers, <strong>one wrong item can mean buying the wrong steel.</strong> Our support team said no one could trace a result back to the spec.</p><p class="so"><strong>So the design must show each item's source and follow the spec's order.</strong></p></div></section><section class="cs2 " id="flow"><div class="row hd"><span class="ui">The new flow</span></div><div class="row csb"><h2 class="h2">From 5 fixed steps to a guided flow</h2><p class="p ">Each finding from research led to one decision.</p><ol class="wf sflow"><li><span class="wfn num" aria-hidden="true">1</span><div class="wfb"><h3 class="wfs">Upload</h3><div class="wfr v1"><span class="wft">Version 1</span><span>3 files, all required</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>The spec is enough. Drawings are optional</span></div><div class="wfd"><article class="dec " id="d1"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db1" data-dc-click="h7"><span class="dtl"><span class="dlb">Decision</span>Start with just the spec</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>with only the spec, the lists have less detail from the drawings.</span></button></h3><div class="dbody" id="db1"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the spec is ready first. Drawings and the schedule often come later.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the spec alone is enough to start. Add drawings later if you have them.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">2</span><div class="wfb"><h3 class="wfs">Read</h3><div class="wfr v1"><span class="wft">Version 1</span><span>You wait. No progress shown</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>The AI says what it found in each file</span></div><figure class="pic shot"><img src="/autolog/img/al-4-unreadable.webp" alt="KAI says it could not read six scanned pages and offers two ways forward: read the scans, or add the items by hand." width="1680" height="1336" loading="lazy" decoding="async"></figure></div></li><li><span class="wfn num" aria-hidden="true">3</span><div class="wfb"><h3 class="wfs">Set up</h3><div class="wfr v1"><span class="wft">Version 1</span><span>No choices</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>The AI asks 3 quick questions. Tap an answer or skip. Your answers are saved for next time</span></div><figure class="pic shot"><img src="/autolog/img/al-s-setup.webp" alt="AutoLog setup: KAI asks three questions with choices before it builds the logs." width="2160" height="1350" loading="lazy" decoding="async"></figure><div class="wfd"><article class="dec " id="d2"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db2" data-dc-click="h8"><span class="dtl"><span class="dlb">Decision</span>Clear steps, chat on the side</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>less freedom, but results you can predict.</span></button></h3><div class="dbody" id="db2"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">chat tools give one long answer that's hard to check.</div></div><div class="dr"><span class="dk">So</span><div class="dv">I built both and tested them with users. Clear steps won. Buttons appear only when you need to decide. Chat is for questions.</div></div><div class="dr"><span class="dk">While it reads</span><div class="dv">the AI says what each file is and what it expects to find. So you're never left waiting, and you know early if a file won't help.</div></div></div><div class="sub"><p class="h4">The 3 setup questions</p><p class="p ">Before it builds the lists, the AI asks 3 questions. Each has 3 answers you tap. You can skip any of them. The questions can change by project.</p>
-<ol class="qs">
-<li><strong>How detailed should the list be?</strong><span class="ch"><span>One row per spec section</span><span>One row per article (a numbered part of a section)</span><span>One row per item</span></span></li>
-<li><strong>What should the approval list include?</strong><span class="ch"><span>Only what the spec's Submittals article asks for</span><span>That, plus test reports and qualifications</span><span>Everything</span></span></li>
-<li><strong>How should materials in one section be listed?</strong><span class="ch"><span>One line per type</span><span>One line for every material named (the default)</span><span>One line only when a section names 3 or more materials</span></span></li>
-</ol>
-<p class="fn mi"><em>The Submittals article is the part of each spec section that lists what must be sent for approval.</em></p></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">4</span><div class="wfb"><h3 class="wfs">Review</h3><div class="wfr v1"><span class="wft">Version 1</span><span>No check step. Everything linked by hand</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>Grouped by spec section. Each item is checked against its spec page, then marked ready or dismissed. The AI links submittals to materials</span></div><figure class="pic shot"><img src="/autolog/img/al-s-results.webp" alt="AutoLog results grouped by spec section, with a confidence bar, a flag reason and a status for each record." width="2160" height="1350" loading="lazy" decoding="async"></figure><div class="wfd"><article class="dec " id="d3"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db3" data-dc-click="h9"><span class="dtl"><span class="dlb">Decision</span>Nothing goes live without a person</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>one more step before anything goes live.</span></button></h3><div class="dbody" id="db3"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the main finding above: people need to see where each item came from.</div></div><div class="dr"><span class="dk">So</span><div class="dv">each item opens next to its spec page, with the exact lines highlighted.</div></div><div class="dr"><span class="dk">The AI tags each item</span><div class="dv"><ul class="tgl"><li><span class="tg d">Draft</span>still reading.</li><li><span class="tg g">Suggested</span>the AI found a clear match in the spec.</li><li><span class="tg w">Needs review</span>the AI has a doubt.</li></ul></div></div><div class="dr"><span class="dk">Why the AI has a doubt</span><div class="dv">I wrote the rules. Each item gets one reason: low confidence, two values (like Grade 36 in one place and 55 in another), missing detail, or an unreadable page. Each week, wrong answers became new rules.</div></div><div class="dr"><span class="dk">A person decides</span><div class="dv">mark it <strong>Ready</strong>, or <strong>Dismiss</strong> it.</div></div></div></div></article><article class="dec " id="d4"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db4" data-dc-click="h10"><span class="dtl"><span class="dlb">Decision</span>Review follows the spec</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>more clicks than one flat list.</span></button></h3><div class="dbody" id="db4"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">people read specs section by section.</div></div><div class="dr"><span class="dk">So</span><div class="dv">items are grouped by spec section. You can mark a whole section ready at once.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">5</span><div class="wfb"><h3 class="wfs">Finish</h3><div class="wfr v1"><span class="wft">Version 1</span><span>A file outside the project</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>Ready items are added to the project</span></div><figure class="pic shot"><img src="/autolog/img/al-s-links.webp" alt="Submittals log with links suggested by AutoLog, and one submittal linked to its material and schedule activity, each link with Undo." width="2160" height="1350" loading="lazy" decoding="async"></figure><div class="wfd"><article class="dec " id="d5"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db5" data-dc-click="h11"><span class="dtl"><span class="dlb">Decision</span>The AI links submittals to materials</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>links aren't final until a person confirms them.</span></button></h3><div class="dbody" id="db5"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">linking was done by hand.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the AI suggests which submittals go with each material. In tests with 3 users, people missed a separate confirm step, so we made it one "Confirm links" button.</div></div></div><div class="sub"><p class="h4">How linking works</p><ul class="bl "><li><span><strong>Submittal → material:</strong> the AI knows the spec section and page of every item. A submittal and a material from the same section get linked.</span></li><li><span><strong>Material → schedule activity:</strong> you pick it. Search the whole project schedule and choose the right activity.</span></li><li><span><strong>No schedule yet?</strong> Activity links are greyed out, with a note that says why.</span></li><li><span><strong>The AI suggests, a person confirms:</strong> one button confirms the links, and any link can be undone.</span></li></ul></div></div></article></div></div></li></ol><p class="so"><strong>So the AI does the slow work, and a person makes every final call.</strong></p></div></section><section class="cs2 " id="outcome"><div class="row hd"><span class="ui">Outcome and next steps</span></div><div class="row csb"><h2 class="h2">Faster lists, checked by people</h2><ul class="bl oc2"><li><span><strong>Faster:</strong> we asked a project manager to make one list from a large, real spec with AutoLog. It took <strong>6–7 hours, down from 80+ by hand</strong>, and they <strong>checked every item</strong>. Version 1 had been barely faster than by hand.</span></li><li><span><strong>Customers can run it:</strong> since Version 2 launched, customers can run AutoLog themselves instead of waiting for support.</span></li><li><span><strong>Project managers liked seeing the source:</strong> the project managers from our research tried it, and liked how each item shows its cited lines in the spec.</span></li></ul><p class="p "><strong>Version 2 went live in stages,</strong> from August to late September 2026.</p><div class="nxs" id="next"><p class="eb">What I'd do next</p><h3 class="h3n">Learn from how people use it</h3><p class="p ld"><strong>Version 2 works. Next, I'd learn where it can get better.</strong></p><div class="own"><p><strong>Looking back:</strong> I'd <strong>put it in front of customers sooner</strong>. Real runs show how long a full list really takes.</p></div><ul class="cgrid nx2"><li><b>Track dismissed items</b><span>See which items people dismiss most. That shows <strong>where the AI reads the spec wrong</strong>.</span></li><li><b>Track Needs review items</b><span>See <strong>how often the AI has a doubt</strong>, and in which spec sections.</span></li><li><b>Test more specs</b><span>Try specs from <strong>more kinds of projects</strong>, to check the results hold up.</span></li><li><b>Talk to customers again</b><span>Check that the 6–7 hours <strong>holds for other teams</strong>, not just one project manager.</span></li></ul><p class="so"><strong>So the next step is to measure, then improve the AI where people correct it most.</strong></p></div></div></section></div>
-<a class="row nx" href="/design-system/"><span class="eb">Next case study</span><span class="nxt">Design System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
-<div class="row cta" id="contact"><div class="ctl2"><span class="mi qlb">Get in touch</span><h2 class="cth">Hiring a product designer?</h2><p class="ui mu">Tell me about the product and the problem. I usually reply within 24 hours.</p><a class="ui rec" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank">9 recommendations on LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg></a></div><div class="btns"><button class="btn" data-dc-click="h12"><svg viewBox="0 0 24 24"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy email</button></div></div>
-<footer><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank">LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg></a><a href="/resume/">Resume</a></span></footer>
+<div class="hero nolink">
+  <div class="media"><img class="il" src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"><img class="id" src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Task updates</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Project manager drop-off went from 7% to none</p></div>
+</div>
+</section>
+<section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
+<h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
+<a href="/design-system/" class="hero">
+  <div class="media"><img class="il" src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"><img class="id" src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Design system</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
+</a>
+<a href="/side-navigation/" class="hero">
+  <div class="media"><img class="il" src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"><img class="id" src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">App shell</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">21 menu rows became 6, questions stopped</p></div>
+</a>
+</section>
+<section class="hg" id="experiments" aria-labelledby="h-experiments">
+<h2 class="glab" id="h-experiments">Experiments</h2>
+<div class="hero nolink">
+  <div class="media"><img class="il" src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"><img class="id" src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">AI that shows its work</h3><span class="meta">Experiment<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Four patterns for checking an AI answer</p></div>
+</div>
+</section><figure class="quote">
+  <blockquote><p>“Any team building complex B2B or AI products would be lucky to have him.”</p></blockquote>
+  <figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption>
+  <a class="more" href="/about/#teammates">More from teammates on About<span aria-hidden="true"> →</span></a>
+</figure>
+<footer class="foot">
+  <div class="foot-contact"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation. I usually reply within 24 hours.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+  <p class="fine"><a href="/resume/">Resume</a></p>
+</footer>
+</main>
+</div>
+<div class="cs-layer" id="cs-layer" data-cs="autolog" data-title="AutoLog case study · Sathish Udhayakumar">
+<div class="cs-scrim" aria-hidden="true"></div>
+<div class="cs-sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+<header class="cs-head"><p class="cs-ht"><b>AutoLog</b> · Krane</p>
+<a class="cs-close" href="/" data-cs-close aria-label="Close case study"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header>
+<article class="cs-in">
+<h1 class="cs-title" id="cs-title">AutoLog: a spec job that took 80+ hours now takes 6–7</h1>
+<p class="cs-lead">AutoLog is a feature in Krane, software for construction teams. It reads a project’s spec and makes two lists: what to buy and what to get approved. Only our support team could run it. I redesigned it so customers can run it themselves and check every result.</p>
+<dl class="cs-facts"><div class="cs-fact"><dt>Role</dt><dd>The only designer, end to end</dd></div><div class="cs-fact"><dt>Team</dt><dd>PM, developers, support team</dd></div><div class="cs-fact"><dt>Timeline</dt><dd>Aug to Sept 2026, in stages</dd></div></dl>
+<p class="cs-note">Krane work is under NDA, so names and numbers in the screens are changed.</p>
+<div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-hero-l.webp" width="960" height="578" alt="AutoLog review screen with the Assistant panel, a flagged item, reading progress and the finish message" loading="eager" decoding="async"><img class="id" src="/autolog/img/s-hero-d.webp" width="960" height="578" alt="AutoLog review screen with the Assistant panel, a flagged item, reading progress and the finish message" loading="lazy" decoding="async"><figcaption>AutoLog in one view: the review screen, the Assistant, why an item needs a look, reading progress, and the finish.</figcaption></figure></div>
+<section class="cs-sec" aria-labelledby="cs-s0"><p class="cs-eb">The problem</p><h2 class="cs-h" id="cs-s0">Only our support team could run it</h2><div class="cs-body"><p>Our support team said one list took 80+ hours by hand. Version 1 already used AI, but only support could run it, and one list still took 50–60 hours. It needed 3 files before it could start, and most teams don’t have all three before a project begins, so almost no one used it. It had 5 fixed steps, and no one could see what the AI was doing.</p><p>So customers waited for us, and didn’t trust the results. Version 1 had no designer. I took it on and owned it end to end: the research, the flow, every screen, the review rules and the AI’s prompts.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-flow-l.webp" width="960" height="226" alt="Version 1 flow: three files in, five fixed steps run by support" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-flow-d.webp" width="960" height="226" alt="Version 1 flow: three files in, five fixed steps run by support" loading="lazy" decoding="async"><figcaption>Version 1: 3 files in, 5 fixed steps only support could run, and an AI no one could see into.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-s1"><p class="cs-eb">Research</p><h2 class="cs-h" id="cs-s1">People trust what they can trace</h2><div class="cs-body"><p>I talked with 3 project managers, customer teams and our support team. I read real specs, looked at other tools, and tested prototypes with 3 users.</p><p>People trust an item only if they can see where it came from in the spec. So every item had to show its source, and the list had to follow the spec’s order.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-research-l.webp" width="960" height="284" alt="Six research sources that all pointed to one finding: show the source" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-research-d.webp" width="960" height="284" alt="Six research sources that all pointed to one finding: show the source" loading="lazy" decoding="async"><figcaption>Six sources, one finding: show the source.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-s2"><p class="cs-eb">Start</p><h2 class="cs-h" id="cs-s2">Start with just the spec</h2><div class="cs-body"><p>The spec is ready first, so it’s the only file you need. Drawings are optional, and both can come from Procore or Autodesk. The start button says how long reading will take.</p><p><b>Trade-off:</b> with only the spec, the lists have less detail from the drawings.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-start-l.webp" width="960" height="600" alt="AutoLog start screen with the spec upload and the Assistant panel" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-start-d.webp" width="960" height="600" alt="AutoLog start screen with the spec upload and the Assistant panel" loading="lazy" decoding="async"><figcaption>Start: only the spec is required. The Assistant is there from day one, with what happens next and questions to ask.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-s3"><p class="cs-eb">Read</p><h2 class="cs-h" id="cs-s3">You can see it working</h2><div class="cs-body"><p>Version 1 showed nothing while it worked. Now a stepper and a progress bar show where it is, and items appear as they are found. You can leave and get an email when it’s done.</p><p>I built a chat-only version and a step-by-step one, and tested both with users. Clear steps won, so the Assistant lives in one panel on the left, from the first screen to the last.</p><p><b>Trade-off:</b> less freedom than a chat, but results you can predict.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-read-l.webp" width="960" height="600" alt="AutoLog reading the spec, with steps, a progress bar and items found so far" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-read-d.webp" width="960" height="600" alt="AutoLog reading the spec, with steps, a progress bar and items found so far" loading="lazy" decoding="async"><figcaption>Read: steps, progress and what it found so far. The Assistant stays on the left, on every step.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-s4"><p class="cs-eb">Set up</p><h2 class="cs-h" id="cs-s4">Two quick choices, in your spec’s words</h2><div class="cs-body"><p>Before it builds the lists, AutoLog asks how detailed the list should be, and whether to keep your saved settings. The examples come from your own spec, and your saved answer is already picked. Skip keeps your saved setting.</p><p><b>Trade-off:</b> one short stop before the lists, so they come out the way you want.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-setup-l.webp" width="960" height="600" alt="AutoLog setup question with examples from the spec and the saved setting picked" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-setup-d.webp" width="960" height="600" alt="AutoLog setup question with examples from the spec and the saved setting picked" loading="lazy" decoding="async"><figcaption>Set up: examples from the uploaded spec, with the saved setting picked.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-s5"><p class="cs-eb">Review</p><h2 class="cs-h" id="cs-s5">Nothing goes live without a person</h2><div class="cs-body"><p>Each item opens next to its spec page, with the cited lines highlighted. AutoLog tags items Suggested or Needs review, and each Needs review item says why, like two values for the same grade. A person marks it Ready, or rejects it with a reason.</p><p>I wrote the rules for when an item needs review. Each week, wrong answers became new rules.</p><p>Items follow the spec, section by section, the way people read it. A section picker shows what still needs a look. You can mark a whole section ready after a quick confirm, and AutoLog calls out the parts it couldn’t read in the Assistant panel, so nothing is missed.</p><p><b>Trade-off:</b> one more step before anything goes live.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-review-l.webp" width="960" height="600" alt="AutoLog review: an item next to its spec page with the cited lines highlighted" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-review-d.webp" width="960" height="600" alt="AutoLog review: an item next to its spec page with the cited lines highlighted" loading="lazy" decoding="async"><figcaption>Review: the Assistant explains what to do. Check the item against its page, then mark it Ready or Reject it.</figcaption></figure><figure class="cs-pic"><img class="il" src="/autolog/img/s-reasons-l.webp" width="960" height="210" alt="Four reasons AutoLog asks a person to check an item" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-reasons-d.webp" width="960" height="210" alt="Four reasons AutoLog asks a person to check an item" loading="lazy" decoding="async"><figcaption>The 4 reasons I wrote for when AutoLog asks a person to check. Each flagged item shows one.</figcaption></figure><figure class="cs-pic"><img class="il" src="/autolog/img/s-reject-l.webp" width="960" height="600" alt="Reject dialog asking for a reason" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-reject-d.webp" width="960" height="600" alt="Reject dialog asking for a reason" loading="lazy" decoding="async"><figcaption>Reject asks for a reason. AutoLog learns which items it gets wrong.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-s6"><p class="cs-eb">Link and finish</p><h2 class="cs-h" id="cs-s6">Confirm links in one click</h2><div class="cs-body"><p>AutoLog links each submittal to its material from the same spec section. In tests, people missed a separate confirm step, so it became one Confirm links button. Activity links stay grayed out until there’s a schedule, with a note that says why.</p><p><b>Trade-off:</b> links aren’t final until a person confirms them.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-links-l.webp" width="960" height="600" alt="Submittals with suggested links and one Confirm links button" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-links-d.webp" width="960" height="600" alt="Submittals with suggested links and one Confirm links button" loading="lazy" decoding="async"><figcaption>Links: one button confirms the suggested links.</figcaption></figure><figure class="cs-pic"><img class="il" src="/autolog/img/s-added-l.webp" width="960" height="600" alt="140 items added to the project, the rest waiting in AutoLog" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-added-d.webp" width="960" height="600" alt="140 items added to the project, the rest waiting in AutoLog" loading="lazy" decoding="async"><figcaption>Finish: ready items go into the project. The rest wait in AutoLog.</figcaption></figure></div></section>
+<section class="cs-sec" aria-labelledby="cs-out"><p class="cs-eb">Outcome</p><h2 class="cs-h" id="cs-out">6–7 hours, down from 80+</h2><div class="cs-body"><p>In one test run, a project manager made one list from a large, real spec in 6–7 hours, and checked every item. Customers now run AutoLog themselves. That is one run on one spec. I’m checking it holds for other teams.</p></div><div class="cs-stage"><figure class="cs-pic cs-strip"><img class="il" src="/autolog/img/s-strip-l.webp" width="960" height="146" alt="80+ → 6–7 h per list, by hand and with AutoLog, in one test run. 3 → 1 files needed to start, now just the spec. 4 reasons I wrote for when AutoLog asks a person to check." loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-strip-d.webp" width="960" height="146" alt="80+ → 6–7 h per list, by hand and with AutoLog, in one test run. 3 → 1 files needed to start, now just the spec. 4 reasons I wrote for when AutoLog asks a person to check." loading="lazy" decoding="async"></figure></div><div class="cs-beyond"><p class="cs-bh">Beyond the screens</p><p>I wrote the AI’s prompts and the rules for when an item needs review.</p><p>The team wasn’t sure between chat and clear steps. I built both and tested them with users. Clear steps won, so we shipped that.</p></div></section>
+<section class="cs-sec" aria-labelledby="cs-nx"><p class="cs-eb">What’s next</p><h2 class="cs-h" id="cs-nx">Learn from real runs</h2><div class="cs-body"><p>Looking back, I’d put it in front of customers sooner. Real runs show how long a full list really takes.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-next-l.webp" width="960" height="260" alt="Measures to track next from real runs" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-next-d.webp" width="960" height="260" alt="Measures to track next from real runs" loading="lazy" decoding="async"><figcaption>What I’d measure next.</figcaption></figure></div></section>
+<nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/delivery-board/">Delivery Board<span aria-hidden="true"> →</span></a></nav>
+</article>
 </div>
 </div>
-</div>
-<script>try{var w=document.querySelector("#dc-root .wb");if(w)w.classList.toggle("light",window.siteTheme?siteTheme.apply()==="light":localStorage.getItem("wb-theme")==="light")}catch(e){}</script>
-<template id="dc-tpl">
-<div class="wb {{theme}}">
-<nav class="toc" aria-label="On this page"><a class="tt" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Work</a><a href="#top" class="{{tc_top}}" onClick="{{go_top}}">Overview</a><a href="#problem" class="{{tc_problem}}" onClick="{{go_problem}}">The problem</a><a href="#research" class="{{tc_research}}" onClick="{{go_research}}">Research</a><a href="#flow" class="{{tc_flow}}" onClick="{{go_flow}}">The new flow</a><a href="#outcome" class="{{tc_outcome}}" onClick="{{go_outcome}}">Outcome</a><a href="#next" class="{{tc_next}}" onClick="{{go_next}}">What I&#39;d do next</a></nav>
-<div class="frame" id="top">
-<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">{{now}} IST</span></span></div><nav class="hr" aria-label="Main"><a href="/">/Work</a><a href="/resume/">/Resume</a><button class="htog" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="{{themePressed}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg></button></nav></header>
-<div class="row hero cs1">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AutoLog</span></nav>
-<h1 class="h1">AutoLog: customers can now run it themselves</h1>
-<figure class="pic shot cover"><img src="/autolog/proto/Check.webp" alt="AutoLog review: a flagged record, Anchor rods, open beside the spec page it came from, with grade choices and a Mark ready button." width="2160" height="1350" loading="eager" decoding="async"></figure>
-<div class="wia" id="what"><p class="eb">What is AutoLog?</p><p class="p ">AutoLog is a feature in Krane, software for construction teams. It uses <strong>AI to read a project's spec</strong>, a long document that says what the project needs. From it, AutoLog makes <strong>two lists: what to buy</strong> (procurement log) <strong>and what to get approved</strong> (submittal log).</p></div>
-<dl class="meta">
-<div><dt>Role</dt><dd>The only designer, end to end</dd></div>
-<div><dt>Team</dt><dd>PM, developers, support team</dd></div>
-<div><dt>Timeline</dt><dd>Aug–Sept 2026, released in stages</dd></div>
-</dl>
-<p class="nda mi"><em>Krane work is under NDA, so all screens use made-up data.</em></p>
-<p class="p ld">I redesigned an AI tool that only our support team could run. Now customers can run it and check every result.</p>
-<div class="big" role="img" aria-label="One list: 80+ hours by hand → 6–7 hours with AutoLog, in one test run.">
-<div class="bx"><span class="bn num">80+ hours</span><span class="mi">by hand</span></div>
-<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-<div class="bx on"><span class="bn num">6–7 hours</span><span class="mi">with AutoLog</span></div>
-<p class="bs ui">One list, in one test run.</p>
-</div>
-<dl class="gl">
-<div><dt>The problem</dt><dd>Version 1 used AI, but only our support team could run it, and it was <strong>barely faster than by hand</strong>.</dd></div>
-<div><dt>What I learned</dt><dd>People trust an item only if they can <strong>see where it came from</strong> in the spec.</dd></div>
-<div><dt>What I changed</dt><dd>Each item opens <strong>next to its spec page</strong>, with the exact lines highlighted.</dd></div>
-<div><dt>Beyond UI</dt><dd>I wrote the rules for when an item needs review, and <strong>the AI's prompts</strong>.</dd></div>
-</dl>
-</div>
-
-
-
-
-<div class="story"><section class="cs2 " id="problem"><div class="row hd"><span class="ui">The problem</span></div><div class="row csb"><h2 class="h2">Customers couldn't use Version 1</h2><p class="p ">Our developers built Version 1 as a tool for our own team. It already used AI, but only support could run it. Support and customers worked apart, so customers had to wait, with no view of the work.</p><p class="p ">Version 1 had other problems too:</p><ul class="bl "><li><span>It needed 3 files to start: spec, drawings and schedule.</span></li><li><span>Everyone had to follow 5 fixed steps (upload, materials, submittals, link, export), with no choices.</span></li><li><span><strong>No one could see</strong> what the AI was doing.</span></li></ul><p class="so"><strong>So customers waited for us, and didn't trust the results.</strong></p><p class="p ">Version 1 had no designer. <strong>I took it on to make it work for customers.</strong></p><div class="own"><p><strong>My role:</strong> I owned AutoLog end to end: the research, the flow, every screen, the rules for when an item needs review, and the AI's prompts.</p><p><strong>My job:</strong> let customers use AutoLog on their own, and trust what it makes.</p></div></div></section><section class="cs2 " id="research"><div class="row hd"><span class="ui">Research</span></div><div class="row csb"><h2 class="h2">What I learned</h2><blockquote class="ins"><strong>People trust an item only if they can see where it came from in the spec.</strong></blockquote><p class="p ">I learned this from 3 project managers, talks with customer teams, our support team, real specs, other tools, and prototype tests with 3 users. Each finding sits with the decision it shaped, in The new flow.</p><p class="p ">For project managers, <strong>one wrong item can mean buying the wrong steel.</strong> Our support team said no one could trace a result back to the spec.</p><p class="so"><strong>So the design must show each item's source and follow the spec's order.</strong></p></div></section><section class="cs2 " id="flow"><div class="row hd"><span class="ui">The new flow</span></div><div class="row csb"><h2 class="h2">From 5 fixed steps to a guided flow</h2><p class="p ">Each finding from research led to one decision.</p><ol class="wf sflow"><li><span class="wfn num" aria-hidden="true">1</span><div class="wfb"><h3 class="wfs">Upload</h3><div class="wfr v1"><span class="wft">Version 1</span><span>3 files, all required</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>The spec is enough. Drawings are optional</span></div><div class="wfd"><article class="dec {{dc1}}" id="d1"><h3 class="h3"><button class="dhd" aria-expanded="{{de1}}" aria-controls="db1" onClick="{{dt1}}"><span class="dtl"><span class="dlb">Decision</span>Start with just the spec</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>with only the spec, the lists have less detail from the drawings.</span></button></h3><div class="dbody" id="db1"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the spec is ready first. Drawings and the schedule often come later.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the spec alone is enough to start. Add drawings later if you have them.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">2</span><div class="wfb"><h3 class="wfs">Read</h3><div class="wfr v1"><span class="wft">Version 1</span><span>You wait. No progress shown</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>The AI says what it found in each file</span></div><figure class="pic shot"><img src="/autolog/img/al-4-unreadable.webp" alt="KAI says it could not read six scanned pages and offers two ways forward: read the scans, or add the items by hand." width="1680" height="1336" loading="lazy" decoding="async"></figure></div></li><li><span class="wfn num" aria-hidden="true">3</span><div class="wfb"><h3 class="wfs">Set up</h3><div class="wfr v1"><span class="wft">Version 1</span><span>No choices</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>The AI asks 3 quick questions. Tap an answer or skip. Your answers are saved for next time</span></div><figure class="pic shot"><img src="/autolog/img/al-s-setup.webp" alt="AutoLog setup: KAI asks three questions with choices before it builds the logs." width="2160" height="1350" loading="lazy" decoding="async"></figure><div class="wfd"><article class="dec {{dc2}}" id="d2"><h3 class="h3"><button class="dhd" aria-expanded="{{de2}}" aria-controls="db2" onClick="{{dt2}}"><span class="dtl"><span class="dlb">Decision</span>Clear steps, chat on the side</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>less freedom, but results you can predict.</span></button></h3><div class="dbody" id="db2"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">chat tools give one long answer that's hard to check.</div></div><div class="dr"><span class="dk">So</span><div class="dv">I built both and tested them with users. Clear steps won. Buttons appear only when you need to decide. Chat is for questions.</div></div><div class="dr"><span class="dk">While it reads</span><div class="dv">the AI says what each file is and what it expects to find. So you're never left waiting, and you know early if a file won't help.</div></div></div><div class="sub"><p class="h4">The 3 setup questions</p><p class="p ">Before it builds the lists, the AI asks 3 questions. Each has 3 answers you tap. You can skip any of them. The questions can change by project.</p>
-<ol class="qs">
-<li><strong>How detailed should the list be?</strong><span class="ch"><span>One row per spec section</span><span>One row per article (a numbered part of a section)</span><span>One row per item</span></span></li>
-<li><strong>What should the approval list include?</strong><span class="ch"><span>Only what the spec's Submittals article asks for</span><span>That, plus test reports and qualifications</span><span>Everything</span></span></li>
-<li><strong>How should materials in one section be listed?</strong><span class="ch"><span>One line per type</span><span>One line for every material named (the default)</span><span>One line only when a section names 3 or more materials</span></span></li>
-</ol>
-<p class="fn mi"><em>The Submittals article is the part of each spec section that lists what must be sent for approval.</em></p></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">4</span><div class="wfb"><h3 class="wfs">Review</h3><div class="wfr v1"><span class="wft">Version 1</span><span>No check step. Everything linked by hand</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>Grouped by spec section. Each item is checked against its spec page, then marked ready or dismissed. The AI links submittals to materials</span></div><figure class="pic shot"><img src="/autolog/img/al-s-results.webp" alt="AutoLog results grouped by spec section, with a confidence bar, a flag reason and a status for each record." width="2160" height="1350" loading="lazy" decoding="async"></figure><div class="wfd"><article class="dec {{dc3}}" id="d3"><h3 class="h3"><button class="dhd" aria-expanded="{{de3}}" aria-controls="db3" onClick="{{dt3}}"><span class="dtl"><span class="dlb">Decision</span>Nothing goes live without a person</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>one more step before anything goes live.</span></button></h3><div class="dbody" id="db3"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the main finding above: people need to see where each item came from.</div></div><div class="dr"><span class="dk">So</span><div class="dv">each item opens next to its spec page, with the exact lines highlighted.</div></div><div class="dr"><span class="dk">The AI tags each item</span><div class="dv"><ul class="tgl"><li><span class="tg d">Draft</span>still reading.</li><li><span class="tg g">Suggested</span>the AI found a clear match in the spec.</li><li><span class="tg w">Needs review</span>the AI has a doubt.</li></ul></div></div><div class="dr"><span class="dk">Why the AI has a doubt</span><div class="dv">I wrote the rules. Each item gets one reason: low confidence, two values (like Grade 36 in one place and 55 in another), missing detail, or an unreadable page. Each week, wrong answers became new rules.</div></div><div class="dr"><span class="dk">A person decides</span><div class="dv">mark it <strong>Ready</strong>, or <strong>Dismiss</strong> it.</div></div></div></div></article><article class="dec {{dc4}}" id="d4"><h3 class="h3"><button class="dhd" aria-expanded="{{de4}}" aria-controls="db4" onClick="{{dt4}}"><span class="dtl"><span class="dlb">Decision</span>Review follows the spec</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>more clicks than one flat list.</span></button></h3><div class="dbody" id="db4"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">people read specs section by section.</div></div><div class="dr"><span class="dk">So</span><div class="dv">items are grouped by spec section. You can mark a whole section ready at once.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">5</span><div class="wfb"><h3 class="wfs">Finish</h3><div class="wfr v1"><span class="wft">Version 1</span><span>A file outside the project</span></div><div class="wfr v2"><span class="wft">Version 2</span><span>Ready items are added to the project</span></div><figure class="pic shot"><img src="/autolog/img/al-s-links.webp" alt="Submittals log with links suggested by AutoLog, and one submittal linked to its material and schedule activity, each link with Undo." width="2160" height="1350" loading="lazy" decoding="async"></figure><div class="wfd"><article class="dec {{dc5}}" id="d5"><h3 class="h3"><button class="dhd" aria-expanded="{{de5}}" aria-controls="db5" onClick="{{dt5}}"><span class="dtl"><span class="dlb">Decision</span>The AI links submittals to materials</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>links aren't final until a person confirms them.</span></button></h3><div class="dbody" id="db5"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">linking was done by hand.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the AI suggests which submittals go with each material. In tests with 3 users, people missed a separate confirm step, so we made it one "Confirm links" button.</div></div></div><div class="sub"><p class="h4">How linking works</p><ul class="bl "><li><span><strong>Submittal → material:</strong> the AI knows the spec section and page of every item. A submittal and a material from the same section get linked.</span></li><li><span><strong>Material → schedule activity:</strong> you pick it. Search the whole project schedule and choose the right activity.</span></li><li><span><strong>No schedule yet?</strong> Activity links are greyed out, with a note that says why.</span></li><li><span><strong>The AI suggests, a person confirms:</strong> one button confirms the links, and any link can be undone.</span></li></ul></div></div></article></div></div></li></ol><p class="so"><strong>So the AI does the slow work, and a person makes every final call.</strong></p></div></section><section class="cs2 " id="outcome"><div class="row hd"><span class="ui">Outcome and next steps</span></div><div class="row csb"><h2 class="h2">Faster lists, checked by people</h2><ul class="bl oc2"><li><span><strong>Faster:</strong> we asked a project manager to make one list from a large, real spec with AutoLog. It took <strong>6–7 hours, down from 80+ by hand</strong>, and they <strong>checked every item</strong>. Version 1 had been barely faster than by hand.</span></li><li><span><strong>Customers can run it:</strong> since Version 2 launched, customers can run AutoLog themselves instead of waiting for support.</span></li><li><span><strong>Project managers liked seeing the source:</strong> the project managers from our research tried it, and liked how each item shows its cited lines in the spec.</span></li></ul><p class="p "><strong>Version 2 went live in stages,</strong> from August to late September 2026.</p><div class="nxs" id="next"><p class="eb">What I&#39;d do next</p><h3 class="h3n">Learn from how people use it</h3><p class="p ld"><strong>Version 2 works. Next, I'd learn where it can get better.</strong></p><div class="own"><p><strong>Looking back:</strong> I'd <strong>put it in front of customers sooner</strong>. Real runs show how long a full list really takes.</p></div><ul class="cgrid nx2"><li><b>Track dismissed items</b><span>See which items people dismiss most. That shows <strong>where the AI reads the spec wrong</strong>.</span></li><li><b>Track Needs review items</b><span>See <strong>how often the AI has a doubt</strong>, and in which spec sections.</span></li><li><b>Test more specs</b><span>Try specs from <strong>more kinds of projects</strong>, to check the results hold up.</span></li><li><b>Talk to customers again</b><span>Check that the 6–7 hours <strong>holds for other teams</strong>, not just one project manager.</span></li></ul><p class="so"><strong>So the next step is to measure, then improve the AI where people correct it most.</strong></p></div></div></section></div>
-<a class="row nx" href="/design-system/"><span class="eb">Next case study</span><span class="nxt">Design System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-<div class="row cta" id="contact"><div class="ctl2"><span class="mi qlb">Get in touch</span><h2 class="cth">Hiring a product designer?</h2><p class="ui mu">Tell me about the product and the problem. I usually reply within 24 hours.</p><a class="ui rec" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank">9 recommendations on LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div><div class="btns"><button class="btn" onClick="{{copy}}"><svg viewBox="0 0 24 24"><path d="{{copyPath}}"/></svg>{{copyLabel}}</button></div></div>
-<footer><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank">LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="/resume/">Resume</a></span></footer>
-</div>
-</div>
-</template>
-<script src="/js/morphdom.min.js"></script>
-<script src="/js/dc-lite.js"></script>
-<script>
-class Component extends DCLogic {
-constructor(p) { super(p); this.I = ["top", "problem", "research", "flow", "outcome", "next"]; this.state = { light: (() => { try { return (window.siteTheme ? siteTheme.apply() === 'light' : localStorage.getItem('wb-theme') === 'light'); } catch (e) { return false; } })(), copied: false, now: this.time(), act: 'top', full: true, dopen: [false, false, false, false, false] }; }
-time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { return ''; } }
-componentDidMount() {
-this.th = (e) => { if (e.key === 'wb-theme') this.setState({ light: window.siteTheme ? siteTheme.apply() === 'light' : e.newValue === 'light' }); }; window.addEventListener('storage', this.th);
-this.kd = (e) => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.classList.add('kbd'); };
-this.pd = () => document.documentElement.classList.remove('kbd');
-document.addEventListener('keydown', this.kd, true); document.addEventListener('pointerdown', this.pd, true);
-this.tk = setInterval(() => this.setState({ now: this.time() }), 1000);
-this.sc = () => { if (this.pin) { if (this.pin !== this.state.act) this.setState({ act: this.pin }); return; } const ids = this.I.slice(1); let a = 'top'; const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8; for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(); if (r.height === 0) continue; if (r.top < 160 || (bottom && r.top < window.innerHeight * 0.6)) a = id; } if (a !== this.state.act) this.setState({ act: a }); };
-this.unpin = () => { if (this.pin) { this.pin = null; this.sc(); } }; ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, this.unpin, { passive: true }));
-window.addEventListener('scroll', this.sc, { passive: true }); this.sc();
-}
-componentDidUpdate(pp, ps) { if (ps && ps.full !== this.state.full && this.sc) this.sc(); }
-componentWillUnmount() { window.removeEventListener('storage', this.th); ['wheel', 'touchmove', 'keydown'].forEach((t) => window.removeEventListener(t, this.unpin)); document.removeEventListener('keydown', this.kd, true); document.removeEventListener('pointerdown', this.pd, true); window.removeEventListener('scroll', this.sc); clearInterval(this.tk); clearTimeout(this.ct); }
-renderVals() {
-const s = this.state;
-const buzz = () => { try { if (navigator.vibrate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) navigator.vibrate(10); } catch (e) {} };
-const copy = () => { buzz(); const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); }; try { navigator.clipboard.writeText('sathisjun1@gmail.com').then(done, done); } catch (e) { done(); } };
-const go = (id) => (e) => { if (e) e.preventDefault(); this.pin = id; this.setState({ act: id }); const run = () => { const el = document.getElementById(id); if (!el) return; const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }; if (id !== 'top' && !this.state.full) { this.setState({ full: true }); setTimeout(run, 60); } else run(); };
-const back = (e) => { try { const r = document.referrer; if (r && new URL(r).origin === location.origin && history.length > 1) { if (e) e.preventDefault(); history.back(); } } catch (x) {} };
-const v = { buzz, copy, back,
- theme: s.light ? 'light' : '', themePressed: s.light ? 'false' : 'true', flip: () => {}, now: s.now, fullCls: s.full ? 'open' : '', fullExp: s.full ? 'true' : 'false', copyLabel: s.copied ? 'Copied' : 'Copy email', copyPath: s.copied ? 'M20 6 9 17l-5-5' : 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' };
-for (let i = 0; i < 5; i++) { const o = s.dopen[i]; v['dc' + (i + 1)] = o ? 'open' : ''; v['de' + (i + 1)] = o ? 'true' : 'false'; v['dt' + (i + 1)] = () => { const d = this.state.dopen.slice(); d[i] = !d[i]; this.setState({ dopen: d }); }; }
-for (const id of this.I) { const k = id.replace(/-/g, ''); v['go_' + k] = go(id); v['tc_' + k] = s.act === id ? 'on' : ''; }
-return v;
-}
-}
-dcMount(Component, 'dc-tpl', 'dc-root');
-</script>
+<script src="/js/home.js" defer></script>
+<script src="/js/sheet.js" defer></script>
 </body>
 </html>

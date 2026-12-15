@@ -237,6 +237,59 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .rsub,.rbl,.rcs{padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
+.cs-open,.cs-open body{overflow:hidden}
+.cs-layer{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cs-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cs-sheet:focus{outline:none}
+.cs-sheet{position:relative;width:min(1160px,calc(100% - 80px));margin:40px auto;background:var(--bg);border-radius:16px;overflow:clip}
+.cs-head{position:sticky;top:0;z-index:2;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.cs-ht{font-size:15px;line-height:24px;color:var(--text-2)}
+.cs-ht b{font-weight:500;color:var(--text)}
+.cs-close{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--text);transition:background .15s var(--ease)}
+.cs-close:hover{background:var(--hover)}
+.cs-close:focus-visible{border-radius:20px;outline-offset:0}
+.cs-in{max-width:1160px;margin:0 auto;padding:56px 100px}
+.cs-title{font-size:32px;line-height:40px;font-weight:500;letter-spacing:0}
+.cs-lead{margin-top:24px;font-size:15px;line-height:24px}
+.cs-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.cs-fact{border-top:1px solid var(--line);padding-top:16px}
+.cs-fact dt{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-fact dd{margin:8px 0 0;font-size:15px;line-height:24px}
+.cs-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-stage{margin-top:24px}
+.cs-pic+.cs-pic{margin-top:40px}
+.cs-pic img{width:100%}
+.cs-pic figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-sec{margin-top:72px}
+.cs-eb{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-h{margin-top:12px;font-size:20px;line-height:28px;font-weight:500}
+.cs-body{margin-top:12px}
+.cs-body p{font-size:15px;line-height:24px}
+.cs-body p+p{margin-top:12px}
+.cs-body b{font-weight:600}
+.cs-beyond{margin-top:24px;font-size:15px;line-height:24px}
+.cs-bh{font-weight:500;margin-bottom:8px}
+.cs-beyond p:not(.cs-bh)+p{margin-top:12px}
+.cs-next{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-next a{font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
+.cs-next a:hover{text-decoration:underline;text-underline-offset:4px}
+.cs-layer{animation:cs-in .2s var(--ease)}
+.cs-layer .cs-sheet{animation:cs-up .28s var(--ease)}
+@keyframes cs-in{from{opacity:0}}
+@keyframes cs-up{from{transform:translateY(24px)}}
+@media (max-width:1120px){.cs-in{padding:48px 56px}}
+@media (max-width:860px){
+  .cs-sheet{width:100%;margin:16px 0 0;border-radius:16px 16px 0 0;min-height:calc(100% - 16px)}
+  .cs-head{height:56px;padding:0 8px 0 20px}
+  .cs-in{padding:32px 20px 40px}
+  .cs-title{font-size:26px;line-height:32px}
+  .cs-facts{grid-template-columns:1fr;row-gap:16px}
+  .cs-sec{margin-top:56px}
+  .cs-next{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
 </style>
 </head>
 <body>
@@ -291,5 +344,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </main>
 </div>
 <script src="/js/home.js" defer></script>
+
 </body>
 </html>
