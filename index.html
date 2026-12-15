@@ -23,7 +23,7 @@
 <style>
 /* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
 :root{
-  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --hover:#ededed;
+  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --hover:#ededed;
   --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
   --focus:#c17d00;
   --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -32,7 +32,7 @@
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --hover:#262626;
+  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --hover:#262626;
   --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
   --focus:#facc15;
   color-scheme:dark;
@@ -66,13 +66,14 @@ img{display:block;max-width:100%;height:auto}
 .now{margin-top:12px;font-size:14px;line-height:22px}
 .nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start}
 .nl{display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
-.nav>.nl:first-child{color:var(--text);font-weight:500}
+.nlab{padding:4px 0;font-size:13px;line-height:20px;color:var(--text-2)}
 .nl:hover,.nl[aria-current]{color:var(--text)}
-.wg{margin:4px 0;display:flex;flex-direction:column}
-.wg a{position:relative;display:block;padding:4px 0 4px 14px;font-size:14px;line-height:20px;color:var(--text-2);transition:color .15s var(--ease)}
-.wg a::before{content:"";position:absolute;left:0;top:4px;width:2px;height:20px;border-radius:1px;background:var(--line);transition:background .15s var(--ease)}
+.wg{position:relative;margin:4px 0 16px;display:flex;flex-direction:column}
+.wg::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line-strong)}
+.wg a{position:relative;display:block;padding:4px 0 4px 14px;font-size:13px;line-height:20px;color:var(--text-2);transition:color .15s var(--ease)}
+.wg a::before{content:"";position:absolute;left:0;top:4px;width:2px;height:20px;border-radius:1px;background:transparent;transition:background .15s var(--ease)}
 .wg a:hover{color:var(--text)}
-.wg a[aria-current]{color:var(--text)}
+.wg a[aria-current]{color:var(--text);font-weight:500}
 .wg a[aria-current]::before{background:var(--text)}
 
 .status{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
@@ -193,9 +194,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
     <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
     <p class="now">Now: designing AI features at Krane</p>
     <nav class="nav" aria-label="Site">
-      <a class="nl" href="#ai-features">Work</a>
-      <ul class="wg"><li><a href="#ai-features" data-spy="ai-features">AI features</a></li><li><a href="#workflow-tools" data-spy="workflow-tools">Workflow tools</a></li><li><a href="#apps-on-the-move" data-spy="apps-on-the-move">Apps for people on the move</a></li><li><a href="#systems-and-navigation" data-spy="systems-and-navigation">Systems and navigation</a></li></ul>
-      <a class="nl" href="#experiments" data-spy="experiments">Experiments</a>
+      <p class="nlab" id="nav-work">Work</p>
+      <ul class="wg" aria-labelledby="nav-work"><li><a href="#ai-features" data-spy="ai-features">AI features</a></li><li><a href="#workflow-tools" data-spy="workflow-tools">Workflow tools</a></li><li><a href="#apps-on-the-move" data-spy="apps-on-the-move">Apps for people on the move</a></li><li><a href="#systems-and-navigation" data-spy="systems-and-navigation">Systems and navigation</a></li><li><a href="#experiments" data-spy="experiments">Experiments</a></li></ul>
       <a class="nl" href="/resume/">Resume</a>
     </nav>
   </div>
