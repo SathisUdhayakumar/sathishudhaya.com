@@ -94,7 +94,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* ---------- Top row: theme button, then the clock ---------- */
 .toprow{display:flex;align-items:center}
-.pnav{display:none}
+.pbar{display:none}
 .tools{display:flex;align-items:center;gap:8px;margin-left:-11px;position:relative}
 .clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
@@ -155,21 +155,21 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
   .now,.nav,.bottom{display:none}
   .pg-work .name,.pg-work .tag{display:none}
-  .toprow{justify-content:space-between}
-  .pnav{display:flex;gap:20px}
-  .pnav a{padding:12px 0;font-size:15px;line-height:20px;color:var(--text-2)}
+  .pbar{display:block;position:sticky;top:0;z-index:10;margin:24px -24px 32px;background:var(--bg)}
+  .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px;border-bottom:1px solid var(--line)}
+  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
   .pnav a.on{color:var(--text);font-weight:500}
   .ph{margin-bottom:0}
   .ph h1{font-size:28px;line-height:36px}
-  .pg-work .tabs{margin:24px -24px 32px}
-  .pg-work .content{padding-top:24px}
+  html:has(.pg-work){scroll-padding-top:104px}
   .tag{font-size:15px;line-height:22px;margin-top:4px;max-width:520px}
-  .tabs{display:block;position:sticky;top:0;z-index:10;margin-top:26px;background:var(--bg);border-bottom:1px solid var(--line)}
-  .tabs-in{display:flex;gap:24px;padding:12px 24px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs{display:block;border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tabs-in::-webkit-scrollbar{display:none}
-  .tabs a{flex:none;font-size:15px;line-height:24px;color:var(--text-2);white-space:nowrap}
+  .tabs a{flex:none;font-size:13px;line-height:20px;color:var(--text-2);white-space:nowrap}
   .tabs a[aria-current]{color:var(--text);font-weight:500}
-  .content{padding:32px 24px 0}
+  .content{padding:0 24px}
+  .pg-work .content{padding-top:24px}
   .group+.group{margin-top:56px}
   .gd{line-height:21px}
   .media{border-radius:12px}
@@ -203,7 +203,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
         </button>
         <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
       </div>
-      <nav class="pnav" aria-label="Site"><a class="on" href="/work/" aria-current="page">Work</a><a href="/resume/">Resume</a></nav>
     </div>
     <p class="name"><a href="/">Sathish Udhayakumar</a></p>
     <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
@@ -220,7 +219,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </aside>
 <main id="main" class="content">
 <header class="ph"><h1>Work</h1><p>9 case studies, grouped by the kind of problem they solve.</p></header>
-<nav class="tabs" aria-label="Work groups"><div class="tabs-in"><a href="#ai-features" data-spy="ai-features">AI features</a><a href="#workflow-tools" data-spy="workflow-tools">Workflow tools</a><a href="#apps-on-the-move" data-spy="apps-on-the-move">Apps for people on the move</a><a href="#systems-and-navigation" data-spy="systems-and-navigation">Systems and navigation</a><a href="#experiments" data-spy="experiments">Experiments</a></div></nav><section class="group" id="ai-features" aria-labelledby="ai-features-h">
+<div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/work/" aria-current="page">Work</a><a href="/resume/">Resume</a></nav><nav class="tabs" aria-label="Work groups"><div class="tabs-in"><a href="#ai-features" data-spy="ai-features">AI features</a><a href="#workflow-tools" data-spy="workflow-tools">Workflow tools</a><a href="#apps-on-the-move" data-spy="apps-on-the-move">Apps for people on the move</a><a href="#systems-and-navigation" data-spy="systems-and-navigation">Systems and navigation</a><a href="#experiments" data-spy="experiments">Experiments</a></div></nav></div>
+<section class="group" id="ai-features" aria-labelledby="ai-features-h">
 <h2 id="ai-features-h">AI features</h2>
 <p class="gd">Features and sites where AI does the heavy lifting and people stay in control.</p>
 <a href="/autolog/" class="hero">
