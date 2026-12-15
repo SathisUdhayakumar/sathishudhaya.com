@@ -56,8 +56,10 @@ img{display:block;max-width:100%;height:auto}
 
 /* ---------- Layout: fixed sidebar + one 680 column ---------- */
 .wrap{max-width:1040px;margin:0 auto;padding:64px 0 120px;display:grid;grid-template-columns:280px minmax(0,680px);column-gap:80px}
-.side{position:sticky;top:64px;align-self:start;height:calc(100vh - 128px);min-height:560px;max-height:820px;
+.side{position:sticky;top:64px;align-self:start;height:calc(var(--vh,1vh)*100 - 128px);max-height:820px;
   display:flex;flex-direction:column;justify-content:space-between;width:280px}
+/* window too short for the pinned sidebar: let it scroll with the page */
+.side-flow .side{position:static;height:auto;max-height:none}
 .bottom{width:240px}
 .tabs{display:none}
 
@@ -144,7 +146,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 @media (min-width:861px) and (max-height:700px){.side{position:static;height:auto;min-height:0;max-height:none}.bottom{margin-top:48px}}
 
 /* ---------- Narrower desktop ---------- */
-@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(100vh - 112px)}}
+@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(var(--vh,1vh)*100 - 112px)}}
 
 /* ---------- Phone and tablet: one column, sticky text tabs ---------- */
 
@@ -335,6 +337,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 /* big screens: scale the whole page so it keeps the 1440 proportions (2026-12-15) */
 @media screen and (min-width:1700px){html{zoom:1.1}}@media screen and (min-width:1920px){html{zoom:1.2}}@media screen and (min-width:2200px){html{zoom:1.4}}@media screen and (min-width:2500px){html{zoom:1.6}}@media screen and (min-width:2800px){html{zoom:1.8}}@media screen and (min-width:3200px){html{zoom:2}}@media screen and (min-width:3600px){html{zoom:2.25}}
 </style>
+<script>(function(){var d=document.documentElement;function f(){var z=parseFloat(getComputedStyle(d).zoom)||1;d.style.setProperty('--vh',innerHeight/z/100+'px');var s=document.querySelector('.side');if(!s)return;d.classList.remove('side-flow');var a=s.firstElementChild,b=s.lastElementChild,c=getComputedStyle(s);if(c.position=='sticky'&&a!==b&&a.offsetHeight+b.offsetHeight+parseFloat(getComputedStyle(b).marginTop)>Math.min(innerHeight/z-2*parseFloat(c.top),parseFloat(c.maxHeight)||1e9)+1)d.classList.add('side-flow')}f();addEventListener('DOMContentLoaded',f);addEventListener('load',f);addEventListener('resize',f)})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to work</a>
