@@ -60,18 +60,35 @@ img{display:block;max-width:100%;height:auto}
   display:flex;flex-direction:column;justify-content:space-between;width:280px}
 /* bottom space lives inside the grid so the pinned sidebar never gets pushed up at the end of the page */
 @media (min-width:1121px){.wrap>main{padding-bottom:56px}}
-@media (min-width:861px){.hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
+@media (min-width:861px){.wrap:not(.wide) .hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
+/* Home · Grid (Figma 973:26029): page padding 80, content up to 920, 2 columns of 4:3 cards, no group labels */
+@media (min-width:861px){
+.wrap.wide{max-width:1440px;padding-left:80px;padding-right:80px;grid-template-columns:280px minmax(0,920px);column-gap:80px}
+.wide .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:40px}
+.wide .hg{display:contents}
+.wide .glab{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wide .hero,.wide .hg .hero+.hero{margin-top:0}
+.wide .media{aspect-ratio:4/3}
+.wide .hero .media img{width:100%;height:100%;object-fit:cover}
+.wide .cap{justify-content:flex-start;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:12px}
+.wide .cap .r{text-align:left}
+.wide .quote{max-width:600px}
+}
+@media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
+@media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
+@media (min-width:861px){.wide>main{container-type:inline-size}}
+@container (max-width:719px){.wide .grid{grid-template-columns:minmax(0,1fr)}}
 /* window too short for the pinned sidebar: let it scroll with the page */
 .side-flow .side{position:static;height:auto;max-height:none}
 .bottom{width:240px}
 .tabs{display:none}
 
 /* ---------- Sidebar ---------- */
-.name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
+.name{margin-top:40px;font-size:18px;line-height:26px;font-weight:600}
 .tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
 .now{margin-top:12px;font-size:15px;line-height:24px}
-.nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
+.nav{display:flex;align-items:center;gap:24px}  /* Work · About · Resume, one row at the top of the sidebar */
+.nl{position:relative;display:inline-block;padding:0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
 .nl:hover,.nl:focus-visible{color:var(--text)}
 .nl.on{color:var(--text);font-weight:500}
 
@@ -211,7 +228,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
   .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
   .pnav a.on{color:var(--text);font-weight:500}
-  .name{font-weight:500;margin-top:20px;font-size:16px;line-height:24px}
+  .name{font-weight:500;margin-top:0;font-size:16px;line-height:24px}
   .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
   .tabs{display:block;border-bottom:1px solid var(--line)}
   .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -355,22 +372,14 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <div class="wrap">
 <aside class="side" aria-label="About Sathish">
   <div class="top">
-    <div class="toprow">
-      <div class="tools">
-        <button class="tbtn" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
-        </button>
-        <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
-      </div>
-    </div>
-    <p class="name"><a href="/">Sathish Udhayakumar</a></p>
-    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
-    <p class="now">Now: designing AI features at Krane</p>
     <nav class="nav" aria-label="Site">
 <a class="nl" href="/">Work</a>
       <a class="nl" href="/about/">About</a>
       <a class="nl on" href="/resume/" aria-current="page">Resume</a>
     </nav>
+    <p class="name"><a href="/">Sathish Udhayakumar</a></p>
+    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
+    <p class="now">Now: designing AI features at Krane</p>
   </div>
   <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
 <p class="sub">Remote, hybrid or relocation.</p>
