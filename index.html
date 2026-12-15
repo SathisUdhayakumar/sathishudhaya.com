@@ -57,22 +57,23 @@ img{display:block;max-width:100%;height:auto}
 /* ---------- Layout: fixed sidebar + one 680 column ---------- */
 .wrap{max-width:1040px;margin:0 auto;padding:64px 0 120px;display:grid;grid-template-columns:280px minmax(0,680px);column-gap:80px}
 .side{position:sticky;top:64px;align-self:start;height:calc(100vh - 128px);min-height:560px;max-height:820px;
-  display:flex;flex-direction:column;justify-content:space-between;width:240px}
+  display:flex;flex-direction:column;justify-content:space-between;width:280px}
+.bottom{width:240px}
 .tabs{display:none}
 
 /* ---------- Sidebar ---------- */
-.name{margin-top:24px;font-size:16px;line-height:24px;font-weight:600}
-.tag{margin-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}
-.now{margin-top:12px;font-size:14px;line-height:22px}
+.name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
+.tag{margin-top:4px;font-size:16px;line-height:26px;color:var(--text-2)}
+.now{margin-top:12px;font-size:16px;line-height:26px}
 .nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
+.nl{position:relative;display:inline-block;padding:4px 0;font-size:16px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
 .nl:hover{color:var(--text)}
 .nl.on{color:var(--text);font-weight:500}
 .nl.on::before{content:"";position:absolute;left:-14px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--text)}
 
-.status{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
+.status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
-.sub{margin-top:12px;font-size:13px;line-height:20px;color:var(--text-2)}
+.sub{margin-top:12px;font-size:14px;line-height:22px;color:var(--text-2)}
 .btn{display:inline-flex;align-items:center;height:36px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:500;transition:opacity .15s var(--ease)}
 .btn:hover{opacity:.86}
 .social{display:flex;margin-top:12px;margin-left:-11px}
@@ -192,7 +193,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
   .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
   .pnav a.on{color:var(--text);font-weight:500}
-  .name{font-weight:500;margin-top:20px}
+  .name{font-weight:500;margin-top:20px;font-size:16px;line-height:24px}
   .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
   .tabs{display:block;border-bottom:1px solid var(--line)}
   .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -220,6 +221,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .quote blockquote p{font-size:20px;line-height:28px}
   .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
   .foot-contact{display:block;margin-bottom:24px}
+  .foot-contact .status{font-size:14px;line-height:20px}
+  .foot-contact .sub{font-size:13px;line-height:20px}
   .xh{margin-top:56px}
   .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .jn{width:auto;flex:1 1 auto}
