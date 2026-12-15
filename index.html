@@ -95,9 +95,8 @@ img{display:block;max-width:100%;height:auto}
 .tbtn:hover{background:var(--hover)}
 .tbtn:focus-visible{outline-offset:0;border-radius:8px}
 .tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tbtn svg .half{fill:currentColor;stroke:none}
 .tbtn .ic{display:none}
-[data-pref=auto] .tbtn .ic-auto,[data-pref=light] .tbtn .ic-light,[data-pref=dark] .tbtn .ic-dark{display:block}
+[data-theme=light] .tbtn .ic-light,[data-theme=dark] .tbtn .ic-dark{display:block}
 
 /* ---------- Groups ---------- */
 .group+.group{margin-top:64px}
@@ -185,8 +184,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   <div class="top">
     <div class="toprow">
       <div class="tools">
-        <button class="tbtn" type="button" data-theme-toggle aria-label="Theme: Default. Click to change.">
-          <svg class="ic ic-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+        <button class="tbtn" type="button" data-theme-toggle aria-label="Switch theme">
           <svg class="ic ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="ic ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>

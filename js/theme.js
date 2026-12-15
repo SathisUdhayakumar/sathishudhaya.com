@@ -1,4 +1,5 @@
-/* Site theme: Auto (light from sunrise to sunset where the visitor is, dark after), Light or Dark.
+/* Site theme: light or dark. Until the visitor picks one, it follows the sun:
+   light from sunrise to sunset where the visitor is, dark after.
    Load it in <head> without defer so the theme is set before first paint.
    A manual Light or Dark is saved in localStorage "wb-theme"; choosing Auto clears it.
    "Where" comes from the device's time zone (no location prompt); an unknown time zone
@@ -46,23 +47,12 @@
     var t = apply(); notify(); return t;
   }
 
-  /* The theme button on every page: one click moves Default (auto) → Light → Dark → Default.
-     Hover or keyboard focus shows a small label under it: the current choice, with its icon.
-     Any button with data-theme-toggle works; the page draws the button and its icons. */
-  var ORDER = ['auto', 'light', 'dark'];
-  var NAMES = { auto: 'Default', light: 'Light', dark: 'Dark' };
-  var ICON = {
-    auto: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>',
-    light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-    dark: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
-  };
-  var CSS = '.stt{position:fixed;z-index:1000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;background:#121212;color:#fff;font:500 12px/16px Geist,ui-sans-serif,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s}' +
-    '[data-theme=dark] .stt{background:#ededed;color:#121212}' +
-    '.stt.on{opacity:1;transform:none}' +
-    '.stt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}' +
-    'html.fade,html.fade *{transition:background-color .2s,color .2s,border-color .2s!important}html.fade .stt{transition:none!important}' +
-    '@media (prefers-reduced-motion:reduce){.stt,html.fade,html.fade *{transition:none!important}}';
-  var tip = null, tipFor = null;
+  /* The theme button on every page: one click switches between light and dark, and the
+     choice is remembered. With no choice saved, the theme follows sunrise and sunset.
+     Any button with data-theme-toggle works; the page draws the sun and moon icons
+     (shown by html[data-theme]). */
+  var CSS = 'html.fade,html.fade *{transition:background-color .2s,color .2s,border-color .2s!important}' +
+    '@media (prefers-reduced-motion:reduce){html.fade,html.fade *{transition:none!important}}';
   (function () { var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st); })();
   function fade(fn) {
     var h = document.documentElement, before = h.dataset.theme;
@@ -70,36 +60,20 @@
     fn();
     setTimeout(function () { h.classList.remove('fade'); }, h.dataset.theme === before ? 0 : 220);
   }
-  function label(btn) { btn.setAttribute('aria-label', 'Theme: ' + NAMES[pref()] + '. Click to change.'); }
-  function showTip(btn) {
-    if (!tip) {
-      tip = document.createElement('div'); tip.className = 'stt'; tip.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(tip);
-    }
-    var p = pref();
-    tip.innerHTML = '<svg viewBox="0 0 24 24">' + ICON[p] + '</svg><span>' + NAMES[p] + '</span>';
-    var r = btn.getBoundingClientRect(), w = tip.offsetWidth;
-    tip.style.left = Math.round(Math.min(Math.max(8, r.left), window.innerWidth - w - 8)) + 'px';
-    tip.style.top = Math.round(r.bottom + 8) + 'px';
-    tip.classList.add('on'); tipFor = btn;
-  }
-  function hideTip() { if (tip) tip.classList.remove('on'); tipFor = null; }
-  function cycle(btn) {
-    var next = ORDER[(ORDER.indexOf(pref()) + 1) % ORDER.length];
-    fade(function () { set(next); });
-    label(btn);
-    if (tipFor === btn || btn.matches(':hover') || btn === document.activeElement) showTip(btn);
-  }
-  function btnOf(e) { return e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null; }
-  document.addEventListener('click', function (e) { var b = btnOf(e); if (b) cycle(b); });
-  document.addEventListener('mouseover', function (e) { var b = btnOf(e); if (b) { label(b); showTip(b); } });
-  document.addEventListener('mouseout', function (e) { var b = btnOf(e); if (b && !b.contains(e.relatedTarget) && !b.matches(':focus-visible')) hideTip(); });
-  document.addEventListener('focusin', function (e) { var b = btnOf(e); if (b && b.matches(':focus-visible')) { label(b); showTip(b); } });
-  document.addEventListener('focusout', function (e) { if (btnOf(e)) hideTip(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
-  window.addEventListener('scroll', hideTip, { passive: true });
+  function next() { return document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; }
+  function label(btn) { btn.setAttribute('aria-label', 'Switch to ' + next() + ' theme'); }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+    if (!b) return;
+    var t = next();
+    fade(function () { set(t); });
+    label(b);
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('[data-theme-toggle]'), label);
+  });
 
-  window.siteTheme = { pref: pref, apply: apply, set: set, name: function () { return NAMES[pref()]; }, fade: fade };
+  window.siteTheme = { pref: pref, apply: apply, set: set, next: next, fade: fade };
   apply();
   // Auto: re-check every minute so an open page turns dark at sunset.
   setInterval(function () {
