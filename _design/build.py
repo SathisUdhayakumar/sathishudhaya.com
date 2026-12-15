@@ -60,8 +60,7 @@ PAGES = [
      'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
     ('Locked-SideNav.dc.html', 'locked/side-navigation', 'App shell case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
     ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
-    ('Resume.dc.html', 'resume', 'Resume · Sathish Udhayakumar',
-     'Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.'),
+    # Resume is hand-written now (make_home.py page('resume')), not built from Resume.dc.html.
 ]
 
 # "Screen needed" placeholders → screenshots already on the live site.
