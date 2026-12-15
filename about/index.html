@@ -75,6 +75,7 @@ img{display:block;max-width:100%;height:auto}
 .wide .cap{justify-content:flex-start;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:12px}
 .wide .cap .r{text-align:left}
 .wide .quote{max-width:600px}
+.wide .about .lead,.wide .about .ap,.wide .about .before,.wide .about .tms,.wide .about .tmall{max-width:640px}  /* About text stays at reading width; tables use the full 920 */
 }
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
@@ -371,7 +372,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
+<div class="wrap wide">
 <aside class="side" aria-label="About Sathish">
   <div class="top">
     <nav class="nav" aria-label="Site">
