@@ -59,7 +59,8 @@ img{display:block;max-width:100%;height:auto}
 .side{position:sticky;top:64px;align-self:start;height:calc(var(--vh,1vh)*100 - 128px);
   display:flex;flex-direction:column;justify-content:space-between;width:280px}
 /* bottom space lives inside the grid so the pinned sidebar never gets pushed up at the end of the page */
-@media (min-width:1121px){.wrap>main{padding-bottom:56px}}
+/* At the end of the page the last line of content ends level with the sidebar icons (glyphs sit 11px inside their 40px box) */
+@media (min-width:861px){.wrap>main{padding-bottom:8px}}
 @media (min-width:861px){.wrap:not(.wide) .hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
 /* Home · Grid (Figma 973:26029): page padding 80, content up to 920, 2 columns of 4:3 cards, no group labels */
 @media (min-width:861px){
