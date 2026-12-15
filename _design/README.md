@@ -14,7 +14,7 @@ To update a page: copy the new frame into `frames/`, then run
 
     python3 _design/build.py && python3 _design/prerender.py
 
-Home (`/`) and Work (`/work/`) are hand-written in `index.html` and `work/index.html` (plain HTML, CSS and a little JS;
+Home (`/`, which also lists all the work; `/work/` redirects there) is hand-written in `index.html` (plain HTML, CSS and a little JS;
 images in `img/home/`, exported at 2x from the Figma "Home · Final" frames).
 
 Pages built this way: `/autolog/`, `/design-system/`, `/side-navigation/`,

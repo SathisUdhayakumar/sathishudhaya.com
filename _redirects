@@ -6,4 +6,7 @@
 /writing           /        302
 /writing/*         /        302
 /posts             /        302
-/submittals        /work/   302
+/submittals        /        302
+# Work moved onto Home (2026-12-15)
+/work              /        301
+/work/             /        301
