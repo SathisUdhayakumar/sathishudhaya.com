@@ -161,6 +161,26 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
 .jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
 .before{margin-top:16px;font-size:14px;line-height:22px;color:var(--text-2)}
+
+/* ---------- Resume (Figma "Resume · Final") ---------- */
+.rtop{display:flex;align-items:center;gap:40px}
+.rlead{flex:1 1 0;min-width:0;font-size:20px;line-height:32px}
+.btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
+.btn2:hover{background:var(--hover)}
+.rrow{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-weight:400}
+.rrow dd{margin:0}
+.rrows{margin:0;padding:0}
+.rjob .rrow{padding-bottom:0}
+.rjob+.rjob{margin-top:32px}
+.rsub,.rbl,.rcs{padding-left:216px}
+.rsub{padding-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}
+.rbl{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.rbl li{position:relative;padding-left:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.rbl li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-2)}
+.rbl strong{font-weight:500;color:var(--text)}
+.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px;padding-top:12px;font-size:14px;line-height:20px}
+.rcs a:hover{text-decoration:underline;text-underline-offset:4px}
+.rcs .nolk{color:var(--text-2)}
 @media (max-width:860px){
   html{scroll-padding-top:64px}
   .wrap{display:block;padding:40px 0 48px}
@@ -204,6 +224,10 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .jn{width:auto;flex:1 1 auto}
   .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
+  .rtop{flex-direction:column;align-items:flex-start;gap:20px}
+  .rlead{font-size:18px;line-height:28px}
+  .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .rsub,.rbl,.rcs{padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
