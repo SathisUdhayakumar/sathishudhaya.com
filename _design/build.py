@@ -45,21 +45,21 @@ PAGES = [
      'Site teams used two pages for the same deliveries, and neither showed what a delivery carried. I put them on one page and linked every delivery to its materials.'),
     ('CaseStudy-DesignSystem.dc.html', 'design-system', 'Krane Design System case study · Sathish Udhayakumar',
      'Krane’s first design tokens, component library and governance. Every new screen is still built on it after handoff.'),
-    ('CaseStudy-SideNav.dc.html', 'side-navigation', 'Side navigation case study · Sathish Udhayakumar',
+    ('CaseStudy-SideNav.dc.html', 'side-navigation', 'App shell case study · Sathish Udhayakumar',
      'A 21-row menu plus a top bar became 6 items in 2 small groups, with the project on top. The top bar is gone.'),
     ('CaseStudy-SPI.dc.html', 'spi', 'SPI Service app case study · Sathish Udhayakumar',
      'A mobile app where the customer, the service engineer and accounts all work on the same ticket, from the shop floor to a paid bill.'),
     ('CaseStudy-Hanomi.dc.html', 'hanomi', 'Hanomi case study · Sathish Udhayakumar',
      'A home page for Hanomi, an AI tool that turns 3D CAD models into 2D engineering drawings: show the drawing, not the pitch.'),
     ('Work.dc.html', 'work', 'All work · Sathish Udhayakumar',
-     'Case studies by Sathish Udhayakumar, Senior Product Designer: AutoLog, Delivery Board, Design System, Side navigation, SPI Service, Hanomi and Powerplay.'),
+     'Case studies by Sathish Udhayakumar, Senior Product Designer: AutoLog, Delivery Board, Design System, App shell, SPI Service, Hanomi and Powerplay.'),
     ('CaseStudy-Powerplay.dc.html', 'powerplay', 'Powerplay case study · Sathish Udhayakumar',
      'Three and a half years designing site and office tools for construction companies across India, including a field app for people new to apps.'),
     ('CaseStudy-BOQ.dc.html', 'boq', 'Bill of Quantities case study · Sathish Udhayakumar',
      'A Powerplay feature that compares what a project spent with what it budgeted. From research to tested design in two sprints.'),
     ('CaseStudy-DPR.dc.html', 'dpr', 'Daily Progress Report case study · Sathish Udhayakumar',
      'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
-    ('Locked-SideNav.dc.html', 'locked/side-navigation', 'Side navigation case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
+    ('Locked-SideNav.dc.html', 'locked/side-navigation', 'App shell case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
     ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
     ('Resume.dc.html', 'resume', 'Resume · Sathish Udhayakumar',
      'Resume of Sathish Udhayakumar, Senior Product Designer. I design simple products for complex work: AI tools, web and mobile apps, and design systems.'),
@@ -190,7 +190,7 @@ def page(frame, out, title, desc):
     # Locked case studies: say so before anyone hovers or clicks.
     LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
     tpl = tpl.replace('<span class="met num">21 rows → 6 items</span>', '<span class="met lkp">' + LOCK + 'Passcode</span><span class="met num">21 rows → 6 items</span>')
-    tpl = tpl.replace('<span class="nxt">Side navigation', '<span class="nxt">Side navigation <span class="lkn">' + LOCK + 'Passcode</span>')
+    tpl = tpl.replace('<span class="nxt">App shell', '<span class="nxt">App shell <span class="lkn">' + LOCK + 'Passcode</span>')
     tpl = tpl.replace('<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz5}}"', '<article class="row dc lk"><div class="stg"><span class="lko" aria-hidden="true">' + LOCK + 'Passcode</span><button class="ctl" onClick="{{pz5}}"')
     helmet = helmet.replace('</style>', '.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}</style>', 1)
     helmet = helmet.replace('</style>', '.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}</style>', 1)
