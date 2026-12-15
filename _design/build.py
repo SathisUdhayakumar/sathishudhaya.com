@@ -169,15 +169,13 @@ def page(frame, out, title, desc):
     # Theme shared with Home through /js/theme.js.
     # The header button switches light/dark (js/theme.js); with no choice saved it follows sunrise/sunset.
     tpl = tpl.replace('<button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button>',
-                      '<button class="htog" type="button" data-theme-toggle aria-label="Switch to {{themeName}} theme">'
-                      '<svg class="ic ic-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-                      '<svg class="ic ic-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>')
+                      '<button class="htog" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="{{themePressed}}">'
+                      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg></button>')
     script = script.replace("flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); }",
-                            "themeName: s.light ? 'dark' : 'light', flip: () => {}")
+                            "themePressed: s.light ? 'false' : 'true', flip: () => {}")
     script = script.replace("if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' });",
                             "if (e.key === 'wb-theme') this.setState({ light: window.siteTheme ? siteTheme.apply() === 'light' : e.newValue === 'light' });")
     script = script.replace("localStorage.getItem('wb-theme') === 'light'", "(window.siteTheme ? siteTheme.apply() === 'light' : localStorage.getItem('wb-theme') === 'light')")
-    helmet = helmet.replace('</style>', '.wb .htog .ic{display:none}[data-theme=light] .wb .htog .ic-l,[data-theme=dark] .wb .htog .ic-d{display:block}</style>', 1)
     # The name in the header always goes Home (Home and Work frames have it as plain text).
     if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
         tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)

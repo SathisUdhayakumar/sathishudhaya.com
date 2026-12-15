@@ -49,8 +49,7 @@
 
   /* The theme button on every page: one click switches between light and dark, and the
      choice is remembered. With no choice saved, the theme follows sunrise and sunset.
-     Any button with data-theme-toggle works; the page draws the sun and moon icons
-     (shown by html[data-theme]). */
+     Any button with data-theme-toggle works (a half-circle icon, aria-pressed = dark). */
   var CSS = 'html.fade,html.fade *{transition:background-color .2s,color .2s,border-color .2s!important}' +
     '@media (prefers-reduced-motion:reduce){html.fade,html.fade *{transition:none!important}}';
   (function () { var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st); })();
@@ -61,7 +60,7 @@
     setTimeout(function () { h.classList.remove('fade'); }, h.dataset.theme === before ? 0 : 220);
   }
   function next() { return document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; }
-  function label(btn) { btn.setAttribute('aria-label', 'Switch to ' + next() + ' theme'); }
+  function label(btn) { btn.setAttribute('aria-label', 'Dark theme'); btn.setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark' ? 'true' : 'false'); }
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
     if (!b) return;
