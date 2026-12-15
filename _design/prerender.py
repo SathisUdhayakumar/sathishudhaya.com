@@ -11,7 +11,7 @@ import threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ['autolog', 'delivery-board', 'design-system', 'side-navigation', 'spi', 'hanomi', 'powerplay', 'boq', 'dpr', 'work', 'resume', '404.html', 'locked/side-navigation']
 MARK = '<div id="dc-root"><!--prerender--></div>'
-END = '<script>try{if(localStorage'
+END = '<script>try{var w='
 
 
 def main():

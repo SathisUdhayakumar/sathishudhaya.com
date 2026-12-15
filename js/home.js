@@ -84,10 +84,8 @@
     });
   });
   sync();
-  // Auto: re-check every minute so the page turns dark at sunset while open
-  setInterval(function () { if (T.pref() === 'auto') change(T.apply); }, 60000);
   // Another tab changed the theme
-  window.addEventListener('storage', function (e) { if (e.key === 'wb-theme') { change(T.apply); sync(); } });
+  window.addEventListener('storage', function (e) { if (e.key === 'wb-theme') { T.apply(); sync(); } });
 })();
 
 /* Sathish's local time (always India), updated on the minute. */

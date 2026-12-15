@@ -166,6 +166,19 @@ def page(frame, out, title, desc):
     tpl = tpl.replace('href="assets/db/', 'href="/delivery-board/img/')
     # The cursor follower is moved by script; keep re-renders from resetting its class and style.
     tpl = tpl.replace('<div class="cfol" aria-hidden="true">', '<div class="cfol" aria-hidden="true" data-keep>')
+    # Theme: Auto (sunrise/sunset) · Light · Dark, shared with Home through /js/theme.js.
+    # The old two-way toggle opens the same menu as Home; the icon shows the current choice.
+    tpl = tpl.replace('<button class="htog" onClick="{{flip}}" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg></button>',
+                      '<button class="htog" type="button" onClick="{{flip}}" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: {{themeName}}">'
+                      '<svg class="ic ic-a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>'
+                      '<svg class="ic ic-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+                      '<svg class="ic ic-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>')
+    script = script.replace("flip: () => { const l = !this.state.light; try { localStorage.setItem('wb-theme', l ? 'light' : 'dark'); } catch (e) {} this.setState({ light: l }); }",
+                            "themeName: window.siteTheme ? siteTheme.name() : 'Auto', flip: (e) => { if (window.siteTheme) siteTheme.menu(e.target.closest('.htog')); }")
+    script = script.replace("if (e.key === 'wb-theme') this.setState({ light: e.newValue === 'light' });",
+                            "if (e.key === 'wb-theme') this.setState({ light: window.siteTheme ? siteTheme.apply() === 'light' : e.newValue === 'light' });")
+    script = script.replace("localStorage.getItem('wb-theme') === 'light'", "(window.siteTheme ? siteTheme.apply() === 'light' : localStorage.getItem('wb-theme') === 'light')")
+    helmet = helmet.replace('</style>', '.wb .htog .ic{display:none}[data-pref=auto] .wb .htog .ic-a,[data-pref=light] .wb .htog .ic-l,[data-pref=dark] .wb .htog .ic-d{display:block}</style>', 1)
     # The name in the header always goes Home (Home and Work frames have it as plain text).
     if '<div class="hl"><b>Sathish Udhayakumar</b>' in tpl:
         tpl = tpl.replace('<div class="hl"><b>Sathish Udhayakumar</b>', '<div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a>', 1)
@@ -229,6 +242,7 @@ def page(frame, out, title, desc):
         '<meta property="og:image" content="%s">' % OG,
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="color-scheme" content="dark light">',
+        '<script src="/js/theme.js"></script>',
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         '<link rel="icon" href="/favicon-32.png" sizes="32x32">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
@@ -236,7 +250,7 @@ def page(frame, out, title, desc):
     body = '\n'.join([
         '<div id="dc-root"><!--prerender--></div>',
         # Apply the saved theme before first paint of the prerendered page.
-        '<script>try{if(localStorage.getItem("wb-theme")==="light"){var w=document.querySelector("#dc-root .wb");if(w)w.classList.add("light")}}catch(e){}</script>',
+        '<script>try{var w=document.querySelector("#dc-root .wb");if(w)w.classList.toggle("light",window.siteTheme?siteTheme.apply()==="light":localStorage.getItem("wb-theme")==="light")}catch(e){}</script>',
         '<template id="dc-tpl">', tpl, '</template>',
         '<script src="/js/morphdom.min.js"></script>',
         '<script src="/js/dc-lite.js"></script>',
