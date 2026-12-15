@@ -60,18 +60,35 @@ img{display:block;max-width:100%;height:auto}
   display:flex;flex-direction:column;justify-content:space-between;width:280px}
 /* bottom space lives inside the grid so the pinned sidebar never gets pushed up at the end of the page */
 @media (min-width:1121px){.wrap>main{padding-bottom:56px}}
-@media (min-width:861px){.hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
+@media (min-width:861px){.wrap:not(.wide) .hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
+/* Home · Grid (Figma 973:26029): page padding 80, content up to 920, 2 columns of 4:3 cards, no group labels */
+@media (min-width:861px){
+.wrap.wide{max-width:1440px;padding-left:80px;padding-right:80px;grid-template-columns:280px minmax(0,920px);column-gap:80px}
+.wide .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:40px}
+.wide .hg{display:contents}
+.wide .glab{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wide .hero,.wide .hg .hero+.hero{margin-top:0}
+.wide .media{aspect-ratio:4/3}
+.wide .hero .media img{width:100%;height:100%;object-fit:cover}
+.wide .cap{justify-content:flex-start;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:12px}
+.wide .cap .r{text-align:left}
+.wide .quote{max-width:600px}
+}
+@media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
+@media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
+@media (min-width:861px){.wide>main{container-type:inline-size}}
+@container (max-width:719px){.wide .grid{grid-template-columns:minmax(0,1fr)}}
 /* window too short for the pinned sidebar: let it scroll with the page */
 .side-flow .side{position:static;height:auto;max-height:none}
 .bottom{width:240px}
 .tabs{display:none}
 
 /* ---------- Sidebar ---------- */
-.name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
+.name{margin-top:40px;font-size:18px;line-height:26px;font-weight:600}
 .tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
 .now{margin-top:12px;font-size:15px;line-height:24px}
-.nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
+.nav{display:flex;align-items:center;gap:24px}  /* Work · About · Resume, one row at the top of the sidebar */
+.nl{position:relative;display:inline-block;padding:0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
 .nl:hover,.nl:focus-visible{color:var(--text)}
 .nl.on{color:var(--text);font-weight:500}
 
@@ -211,7 +228,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
   .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
   .pnav a.on{color:var(--text);font-weight:500}
-  .name{font-weight:500;margin-top:20px;font-size:16px;line-height:24px}
+  .name{font-weight:500;margin-top:0;font-size:16px;line-height:24px}
   .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
   .tabs{display:block;border-bottom:1px solid var(--line)}
   .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -352,25 +369,17 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to work</a>
-<div class="wrap" inert>
+<div class="wrap wide" inert>
 <aside class="side" aria-label="About Sathish">
   <div class="top">
-    <div class="toprow">
-      <div class="tools">
-        <button class="tbtn" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
-        </button>
-        <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
-      </div>
-    </div>
-    <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
-    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
-    <p class="now">Now: designing AI features at Krane</p>
     <nav class="nav" aria-label="Site">
 <a class="nl on" href="/" aria-current="page">Work</a>
       <a class="nl" href="/about/">About</a>
       <a class="nl" href="/resume/">Resume</a>
     </nav>
+    <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
+    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
+    <p class="now">Now: designing AI features at Krane</p>
   </div>
   <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
 <p class="sub">Remote, hybrid or relocation.</p>
@@ -379,61 +388,63 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </aside>
 <main id="main" class="content">
 <div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav></div>
+<div class="grid">
 <section class="hg" id="ai-features" aria-labelledby="h-ai-features">
 <h2 class="glab" id="h-ai-features">AI features</h2>
 <a href="/autolog/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-autolog-l.webp" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-autolog-d.webp" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">AutoLog</h3><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
 </a>
 <a href="/hanomi/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"><img class="id" src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-hanomi-l.webp" width="904" height="678"><img src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-hanomi-d.webp" width="904" height="678"><img src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Hanomi</h3><p class="r">One screen to explain it, more demos booked</p></div>
 </a>
 </section>
 <section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
 <h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
 <a href="/delivery-board/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"><img class="id" src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-delivery-l.webp" width="904" height="678"><img src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-delivery-d.webp" width="904" height="678"><img src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Delivery Board</h3><p class="r">Active users went from 17% to 80%</p></div>
 </a>
 <a href="/custom-columns/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"><img class="id" src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-cc-l.webp" width="904" height="678"><img src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-cc-d.webp" width="904" height="678"><img src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Custom columns</h3><p class="r">Retention of active task users up 25%</p></div>
 </a>
 <a href="/spi/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"><img class="id" src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-spi-l.webp" width="904" height="678"><img src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-spi-d.webp" width="904" height="678"><img src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">SPI Service</h3><p class="r">One ticket to replace four handoffs, in build</p></div>
 </a>
 </section>
 <section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
 <h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
 <a href="/attendance/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"><img class="id" src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-attendance-l.webp" width="904" height="678"><img src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-attendance-d.webp" width="904" height="678"><img src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Attendance</h3><p class="r">Daily active users went from 20% to 55%</p></div>
 </a>
 <a href="/task-updates/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"><img class="id" src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-task-l.webp" width="904" height="678"><img src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-task-d.webp" width="904" height="678"><img src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Task updates</h3><p class="r">Project manager drop-off went from 7% to none</p></div>
 </a>
 </section>
 <section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
 <h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
 <a href="/design-system/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"><img class="id" src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-ds-l.webp" width="904" height="678"><img src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-ds-d.webp" width="904" height="678"><img src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Design system</h3><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
 </a>
 <a href="/side-navigation/" data-sheet class="hero">
-  <div class="media"><img class="il" src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"><img class="id" src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-shell-l.webp" width="904" height="678"><img src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-shell-d.webp" width="904" height="678"><img src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">App shell</h3><p class="r">21 menu rows became 6, questions stopped</p></div>
 </a>
 </section>
 <section class="hg" id="experiments" aria-labelledby="h-experiments">
 <h2 class="glab" id="h-experiments">Experiments</h2>
 <div class="hero nolink">
-  <div class="media"><img class="il" src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"><img class="id" src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp" width="904" height="678"><img src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp" width="904" height="678"><img src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">AI that shows its work</h3><p class="r">Four patterns for checking an AI answer</p></div>
 </div>
-</section><figure class="quote">
+</section>
+</div><figure class="quote">
   <blockquote><p>“Any team building complex B2B or AI products would be lucky to have him.”</p></blockquote>
   <figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption>
   <a class="more" href="/about/#teammates">More from teammates on About<span aria-hidden="true"> →</span></a>
