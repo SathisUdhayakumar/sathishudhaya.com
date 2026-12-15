@@ -23,7 +23,7 @@
 <style>
 /* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
 :root{
-  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --hover:#ededed; --subtle:#fafafa;
+  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --text-3:#a3a3a3; --hover:#ededed; --subtle:#fafafa;
   --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
   --focus:#c17d00;
   --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -32,7 +32,7 @@
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --hover:#262626; --subtle:#1c1c1c;
+  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --text-3:#6b6b6b; --hover:#262626; --subtle:#1c1c1c;
   --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
   --focus:#facc15;
   color-scheme:dark;
@@ -63,13 +63,12 @@ img{display:block;max-width:100%;height:auto}
 
 /* ---------- Sidebar ---------- */
 .name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
-.tag{margin-top:4px;font-size:16px;line-height:26px;color:var(--text-2)}
-.now{margin-top:12px;font-size:16px;line-height:26px}
+.tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
+.now{margin-top:12px;font-size:15px;line-height:24px}
 .nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.nl{position:relative;display:inline-block;padding:4px 0;font-size:16px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
-.nl:hover{color:var(--text)}
+.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
+.nl:hover,.nl:focus-visible{color:var(--text)}
 .nl.on{color:var(--text);font-weight:500}
-.nl.on::before{content:"";position:absolute;left:-14px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--text)}
 
 .status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
@@ -150,15 +149,15 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 /* ---------- Phone and tablet: one column, sticky text tabs ---------- */
 
 /* ---------- About (Figma "About · Final") ---------- */
-.lead{font-size:16px;line-height:26px;color:var(--text)}
-.ap{margin-top:16px;font-size:16px;line-height:26px;color:var(--text-2)}
+.lead{font-size:15px;line-height:24px;color:var(--text)}
+.ap{margin-top:16px;font-size:15px;line-height:24px;color:var(--text-2)}
 .lead+.ap{margin-top:16px}
 .ap+.xh{margin-top:56px}
 .tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .tl:hover{text-decoration-thickness:2px}
 .xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
 .job{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.jn{flex:none;width:200px;font-size:16px;line-height:24px;font-weight:500}
+.jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
 .jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
 .jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
 .jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
@@ -166,7 +165,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .before+.xh{margin-top:56px}
 .tm{margin:0;padding:15px 0 16px;border-top:1px solid var(--line)}
 .tm blockquote{margin:0}
-.tm blockquote p{font-size:16px;line-height:26px;color:var(--text)}
+.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
 .tm figcaption{margin-top:8px;font-size:14px;line-height:22px;color:var(--text-2)}
 .tmall{display:inline-block;margin-top:8px;font-size:14px;line-height:22px;color:var(--text)}
 .tmall:hover{text-decoration:underline;text-underline-offset:4px}
