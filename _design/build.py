@@ -39,8 +39,7 @@ LINKS = {
 PAGES = [
     # frame, output dir, title, description
     # Home ('/') is hand-written in index.html since 2026-12-15; not built from a frame.
-    ('CaseStudy-AutoLog.dc.html', 'autolog', 'AutoLog case study · Sathish Udhayakumar',
-     'An AI tool only the support team could run. I redesigned it so customers run it themselves, and a person checks every AI result.'),
+    # AutoLog ('/autolog/') is hand-written since 2026-12-15: Home with the case study sheet open (make_home.py).
     ('CaseStudy-DeliveryBoard.dc.html', 'delivery-board', 'Delivery Board case study · Sathish Udhayakumar',
      'Site teams used two pages for the same deliveries, and neither showed what a delivery carried. I put them on one page and linked every delivery to its materials.'),
     ('CaseStudy-DesignSystem.dc.html', 'design-system', 'Krane Design System case study · Sathish Udhayakumar',
