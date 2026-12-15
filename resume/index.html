@@ -323,6 +323,11 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .cs-next{margin-top:56px}
 }
 @media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
+/* AutoLog as its own page (Figma 983:25699): Home shell, back link, content 920 */
+.csp .back{display:inline-block;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
+.csp .back:hover,.csp .back:focus-visible{color:var(--text)}
+.csp .cs-title{margin-top:40px}
+@media (max-width:860px){.csp .cs-title{margin-top:24px;font-size:26px;line-height:32px}.csp .cs-facts{grid-template-columns:1fr;row-gap:16px}.csp .cs-sec{margin-top:56px}.csp .cs-next{margin-top:56px}}
 
 /* the 8 sheets built from the Figma dumps: gaps come from Figma (classes gN) */
 .cs-flat>*{margin-top:0}
