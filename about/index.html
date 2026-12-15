@@ -290,6 +290,48 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .cs-next{margin-top:56px}
 }
 @media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
+
+/* the 8 sheets built from the Figma dumps: gaps come from Figma (classes gN) */
+.cs-flat>*{margin-top:0}
+.cs-flat>.g8{margin-top:8px}.cs-flat>.g12{margin-top:12px}.cs-flat>.g24{margin-top:24px}.cs-flat>.g48{margin-top:48px}.cs-flat>.g72{margin-top:72px}.cs-flat>.g144{margin-top:144px}
+.cs-flat .w5{font-weight:500}.cs-flat .w6{font-weight:600}
+.cs-flat .cs-title .w5,.cs-flat .cs-h .w5{font-weight:inherit}
+.cs-p{font-size:15px;line-height:24px}
+.cs-next{border-top:1px solid var(--line)}
+.cs-os{display:flex;align-items:center;gap:16px;height:40px}
+.cs-seg{display:flex;gap:4px;padding:4px;margin:-2px 0;border:1px solid var(--line);background:var(--subtle);border-radius:999px;flex:none}
+.cs-seg button{font:500 14px/20px var(--font);padding:6px 16px;border:1px solid transparent;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;transition:color .15s var(--ease)}
+.cs-seg button:hover{color:var(--text)}
+.cs-seg button[aria-pressed=true]{background:var(--bg);border-color:var(--line-strong);color:var(--text)}
+.cs-seg button:focus-visible{outline:1px solid var(--focus);outline-offset:1px}
+.cs-os p{font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-flat[data-os=android] img.ios,.cs-flat[data-os=ios] img.and{display:none}
+.cs-quote{margin-left:0;margin-right:0;padding-left:24px;border-left:2px solid var(--text)}
+.cs-quote blockquote{margin:0;font-size:22px;line-height:34px}
+.cs-quote figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-more details{border-bottom:1px solid var(--line)}
+.cs-more details:first-child{border-top:1px solid var(--line)}
+.cs-more summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer}
+.cs-more summary::-webkit-details-marker{display:none}
+.cs-more summary:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+.cs-rm{display:block;font-size:12px;line-height:16px;color:var(--text-2)}
+.cs-rt{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
+.cs-rl{flex:1;min-width:0}
+.cs-more .cs-chev{flex:none;transition:transform .2s var(--ease)}
+.cs-more details[open] .cs-chev{transform:rotate(180deg)}
+.cs-rb{padding:0 0 24px;font-size:15px;line-height:24px}
+.cs-rb>*+*{margin-top:12px}
+.cs-rb code{font-family:var(--mono);font-size:13px}
+.cs-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.cs-tbl th{text-align:left;font-weight:400;color:var(--text-2);font-size:13px;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
+.cs-tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cs-ul{padding-left:20px}.cs-ul li+li{margin-top:8px}.cs-ul b{font-weight:500}
+@media (max-width:860px){
+.cs-flat>.g72{margin-top:56px}.cs-flat>.g144{margin-top:72px}.cs-flat>.g48{margin-top:40px}
+.cs-os{height:auto;flex-wrap:wrap;row-gap:12px}.cs-seg{margin:0}
+.cs-quote blockquote{font-size:19px;line-height:28px}
+.cs-tbl{font-size:13px}
+}
 </style>
 </head>
 <body>

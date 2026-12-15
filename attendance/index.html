@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" class="cs-open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attendance case study · Sathish Udhayakumar</title>
+<meta name="description" content="Attendance in Powerplay for Android and iOS: the site marks the day in a few taps and the report builds itself. Daily active users on site went from 20% to 55%.">
+<link rel="canonical" href="https://sathishudhaya.com/attendance/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sathishudhaya.com/attendance/">
+<meta property="og:title" content="Attendance case study · Sathish Udhayakumar">
+<meta property="og:description" content="Attendance in Powerplay for Android and iOS: the site marks the day in a few taps and the report builds itself. Daily active users on site went from 20% to 55%.">
+<meta property="og:image" content="https://sathishudhaya.com/og-2026d.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
+<script src="/js/theme.js"></script>
+<style>
+/* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
+:root{
+  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --text-3:#a3a3a3; --hover:#ededed; --subtle:#fafafa;
+  --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
+  --focus:#c17d00;
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --text-3:#6b6b6b; --hover:#262626; --subtle:#1c1c1c;
+  --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
+  --focus:#facc15;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus{outline:none}
+:focus-visible{outline:1px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-48px;z-index:50;padding:8px 12px;border-radius:6px;background:var(--inverse);color:var(--on-inverse);font-weight:500}
+.skip:focus{top:16px}
+/* light/dark pictures: only the one for the current theme is shown (and loaded) */
+.id{display:none}
+[data-theme=dark] .il{display:none}
+[data-theme=dark] .id{display:block}
+
+/* ---------- Layout: fixed sidebar + one 680 column ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:64px 0 120px;display:grid;grid-template-columns:280px minmax(0,680px);column-gap:80px}
+.side{position:sticky;top:64px;align-self:start;height:calc(100vh - 128px);min-height:560px;max-height:820px;
+  display:flex;flex-direction:column;justify-content:space-between;width:280px}
+.bottom{width:240px}
+.tabs{display:none}
+
+/* ---------- Sidebar ---------- */
+.name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
+.tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
+.now{margin-top:12px;font-size:15px;line-height:24px}
+.nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
+.nl:hover,.nl:focus-visible{color:var(--text)}
+.nl.on{color:var(--text);font-weight:500}
+
+.status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+.sub{margin-top:12px;font-size:14px;line-height:22px;color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;height:36px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:500;transition:opacity .15s var(--ease)}
+.btn:hover{opacity:.86}
+.social{display:flex;margin-top:12px;margin-left:-11px}
+.ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;color:var(--text-2);transition:background .15s var(--ease),color .15s var(--ease)}
+.ico svg{width:18px;height:18px;fill:currentColor}
+.ico:hover{background:var(--hover);color:var(--text)}
+.ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border-radius:4px;background:var(--inverse);color:var(--on-inverse);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.ico:hover::after,.ico:focus-visible::after{opacity:1}
+
+/* ---------- Top row: theme button, then the clock ---------- */
+.toprow{display:flex;align-items:center}
+.pbar{display:none}
+/* one big card per case study; small grey group label above each group's first card */
+.hg+.hg{margin-top:72px}
+.hg .hero+.hero{margin-top:48px}
+.glab+.hero{margin-top:0}
+.glab{margin-bottom:12px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-2)}
+
+.tools{display:flex;align-items:center;gap:8px;margin-left:-11px;position:relative}
+.clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
+.tbtn:hover{background:var(--hover)}
+.tbtn:focus-visible{outline-offset:0;border-radius:8px}
+.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tbtn svg .half{fill:currentColor;stroke:none}
+
+/* ---------- Groups ---------- */
+.group+.group{margin-top:64px}
+.group h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
+.gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
+.hero{display:block;margin-top:20px}
+.media{position:relative;aspect-ratio:680/425;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.media picture.il,[data-theme=dark] .media picture.id{display:contents}
+[data-theme=dark] .media picture.il{display:none}
+a.hero:hover .media img{transform:scale(1.012)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start;margin-top:20px}
+.cap .r,.cap .soon{grid-column:1/-1}
+.t{display:block;font-size:16px;line-height:24px;font-weight:500}
+.r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
+.meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
+a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
+.rows{margin-top:24px}
+.rows li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:20px;padding:16px 0}
+.thumb{flex:none;width:128px;height:80px;border-radius:8px;overflow:hidden}
+.thumb img{width:100%;height:100%}
+.txt{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
+.txt .t{font-size:16px;line-height:24px;grid-column:1}
+.txt .r{margin-top:2px;font-size:14px;line-height:21px;grid-column:1}
+.txt .meta{grid-column:2;grid-row:1/span 2}
+.arr{flex:none;width:16px;height:16px;fill:none;stroke:var(--text-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease),stroke .2s var(--ease)}
+a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
+.row .soon{margin-top:0;flex:none}
+
+/* ---------- Quote + footer ---------- */
+.quote{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.quote blockquote p{font-size:20px;line-height:30px;font-weight:500}
+.quote figcaption{margin-top:16px;font-size:13px;line-height:20px;color:var(--text-2)}
+.more{display:inline-block;margin-top:16px;font-size:14px;line-height:20px;font-weight:500}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.foot{display:none}
+.foot-contact{display:none}
+.fine{font-size:13px;line-height:20px;color:var(--text-2)}
+.fine a:hover{color:var(--text)}
+
+/* ---------- Short desktop screens: sidebar scrolls with the page instead of being cut off ---------- */
+@media (min-width:861px) and (max-height:700px){.side{position:static;height:auto;min-height:0;max-height:none}.bottom{margin-top:48px}}
+
+/* ---------- Narrower desktop ---------- */
+@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(100vh - 112px)}}
+
+/* ---------- Phone and tablet: one column, sticky text tabs ---------- */
+
+/* ---------- About (Figma "About · Final") ---------- */
+.lead{font-size:15px;line-height:24px;color:var(--text)}
+.ap{margin-top:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.lead+.ap{margin-top:16px}
+.ap+.xh{margin-top:56px}
+.tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.tl:hover{text-decoration-thickness:2px}
+.xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
+.job{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
+.jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
+.jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
+.jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
+.before{margin-top:16px;font-size:14px;line-height:22px;color:var(--text-2)}
+.before+.xh{margin-top:56px}
+.tm{margin:0;padding:15px 0 16px;border-top:1px solid var(--line)}
+.tm blockquote{margin:0}
+.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
+.tm figcaption{margin-top:8px;font-size:14px;line-height:22px;color:var(--text-2)}
+.tmall{display:inline-block;margin-top:8px;font-size:14px;line-height:22px;color:var(--text)}
+.tmall:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Resume (Figma "Resume · Final") ---------- */
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rupd{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2)}
+.rtop+.xh{margin-top:48px}
+.btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
+.btn2:hover{background:var(--hover)}
+.rrow{display:flex;align-items:flex-start;gap:16px;padding:15px 0 16px;border-top:1px solid var(--line);font-weight:400}
+.rrow dd{margin:0}
+.rrows{margin:0;padding:0}
+.rjob .rrow{padding-bottom:0}
+.rjob+.rjob{margin-top:32px}
+.rsub,.rbl,.rcs{padding-left:216px}
+.rsub{padding-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}
+.rbl{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.rbl li{position:relative;padding-left:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.rbl li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-2)}
+.rbl strong{font-weight:500;color:var(--text)}
+.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px;padding-top:12px;font-size:14px;line-height:20px}
+.rcs a:hover{text-decoration:underline;text-underline-offset:4px}
+.rcs .nolk{color:var(--text-2)}
+@media (max-width:860px){
+  html{scroll-padding-top:64px}
+  .wrap{display:block;padding:40px 0 48px}
+  .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
+  .now,.nav,.bottom{display:none}
+  .pbar{display:block;position:sticky;top:0;z-index:10;margin:26px -24px 24px;background:var(--bg)}
+  .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
+  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
+  .pnav a.on{color:var(--text);font-weight:500}
+  .name{font-weight:500;margin-top:20px;font-size:16px;line-height:24px}
+  .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
+  .tabs{display:block;border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;font-size:13px;line-height:20px;color:var(--text-2);white-space:nowrap}
+  .tabs a[aria-current]{color:var(--text);font-weight:500}
+  .content{padding:0 24px}
+  .group+.group{margin-top:56px}
+  .gd{line-height:21px}
+  .media{border-radius:8px}
+  .hg+.hg{margin-top:56px}
+  .cap{margin-top:12px;column-gap:16px;align-items:center}
+  .t{font-size:16px;line-height:24px}
+  .r{margin-top:2px;font-size:14px;line-height:21px}
+  .hg .hero+.hero{margin-top:40px}
+  .foot{display:block}
+  .rows{margin-top:20px}
+  .row{gap:16px;padding:16px 0}
+  .thumb{width:96px;height:60px;border-radius:6px}
+  .txt{display:block}
+  .txt .t{font-size:16px;line-height:24px}
+  .txt .r{font-size:15px;line-height:21px}
+  .txt .meta{display:block;margin-top:4px}
+  .row .soon{display:none}
+  .quote blockquote p{font-size:20px;line-height:28px}
+  .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+  .foot-contact{display:block;margin-bottom:24px}
+  .foot-contact .status{font-size:14px;line-height:20px}
+  .foot-contact .sub{font-size:13px;line-height:20px}
+  .xh{margin-top:56px}
+  .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .jn{width:auto;flex:1 1 auto}
+  .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
+  .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .rsub,.rbl,.rcs{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
+.cs-open,.cs-open body{overflow:hidden}
+.cs-layer{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cs-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cs-sheet:focus{outline:none}
+.cs-sheet{position:relative;width:min(1160px,calc(100% - 80px));margin:40px auto;background:var(--bg);border-radius:16px;overflow:clip}
+.cs-head{position:sticky;top:0;z-index:2;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.cs-ht{font-size:15px;line-height:24px;color:var(--text-2)}
+.cs-ht b{font-weight:500;color:var(--text)}
+.cs-close{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--text);transition:background .15s var(--ease)}
+.cs-close:hover{background:var(--hover)}
+.cs-close:focus-visible{border-radius:20px;outline-offset:0}
+.cs-in{max-width:1160px;margin:0 auto;padding:56px 100px}
+.cs-title{font-size:32px;line-height:40px;font-weight:500;letter-spacing:0}
+.cs-lead{margin-top:24px;font-size:15px;line-height:24px}
+.cs-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.cs-fact{border-top:1px solid var(--line);padding-top:16px}
+.cs-fact dt{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-fact dd{margin:8px 0 0;font-size:15px;line-height:24px}
+.cs-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-stage{margin-top:24px}
+.cs-pic+.cs-pic{margin-top:40px}
+.cs-pic img{width:100%}
+.cs-pic figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-sec{margin-top:72px}
+.cs-eb{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-h{margin-top:12px;font-size:20px;line-height:28px;font-weight:500}
+.cs-body{margin-top:12px}
+.cs-body p{font-size:15px;line-height:24px}
+.cs-body p+p{margin-top:12px}
+.cs-body b{font-weight:600}
+.cs-beyond{margin-top:24px;font-size:15px;line-height:24px}
+.cs-bh{font-weight:500;margin-bottom:8px}
+.cs-beyond p:not(.cs-bh)+p{margin-top:12px}
+.cs-next{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-next a{font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
+.cs-next a:hover{text-decoration:underline;text-underline-offset:4px}
+.cs-layer{animation:cs-in .2s var(--ease)}
+.cs-layer .cs-sheet{animation:cs-up .28s var(--ease)}
+@keyframes cs-in{from{opacity:0}}
+@keyframes cs-up{from{transform:translateY(24px)}}
+@media (max-width:1120px){.cs-in{padding:48px 56px}}
+@media (max-width:860px){
+  .cs-sheet{width:100%;margin:16px 0 0;border-radius:16px 16px 0 0;min-height:calc(100% - 16px)}
+  .cs-head{height:56px;padding:0 8px 0 20px}
+  .cs-in{padding:32px 20px 40px}
+  .cs-title{font-size:26px;line-height:32px}
+  .cs-facts{grid-template-columns:1fr;row-gap:16px}
+  .cs-sec{margin-top:56px}
+  .cs-next{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
+
+/* the 8 sheets built from the Figma dumps: gaps come from Figma (classes gN) */
+.cs-flat>*{margin-top:0}
+.cs-flat>.g8{margin-top:8px}.cs-flat>.g12{margin-top:12px}.cs-flat>.g24{margin-top:24px}.cs-flat>.g48{margin-top:48px}.cs-flat>.g72{margin-top:72px}.cs-flat>.g144{margin-top:144px}
+.cs-flat .w5{font-weight:500}.cs-flat .w6{font-weight:600}
+.cs-flat .cs-title .w5,.cs-flat .cs-h .w5{font-weight:inherit}
+.cs-p{font-size:15px;line-height:24px}
+.cs-next{border-top:1px solid var(--line)}
+.cs-os{display:flex;align-items:center;gap:16px;height:40px}
+.cs-seg{display:flex;gap:4px;padding:4px;margin:-2px 0;border:1px solid var(--line);background:var(--subtle);border-radius:999px;flex:none}
+.cs-seg button{font:500 14px/20px var(--font);padding:6px 16px;border:1px solid transparent;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;transition:color .15s var(--ease)}
+.cs-seg button:hover{color:var(--text)}
+.cs-seg button[aria-pressed=true]{background:var(--bg);border-color:var(--line-strong);color:var(--text)}
+.cs-seg button:focus-visible{outline:1px solid var(--focus);outline-offset:1px}
+.cs-os p{font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-flat[data-os=android] img.ios,.cs-flat[data-os=ios] img.and{display:none}
+.cs-quote{margin-left:0;margin-right:0;padding-left:24px;border-left:2px solid var(--text)}
+.cs-quote blockquote{margin:0;font-size:22px;line-height:34px}
+.cs-quote figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-more details{border-bottom:1px solid var(--line)}
+.cs-more details:first-child{border-top:1px solid var(--line)}
+.cs-more summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer}
+.cs-more summary::-webkit-details-marker{display:none}
+.cs-more summary:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+.cs-rm{display:block;font-size:12px;line-height:16px;color:var(--text-2)}
+.cs-rt{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
+.cs-rl{flex:1;min-width:0}
+.cs-more .cs-chev{flex:none;transition:transform .2s var(--ease)}
+.cs-more details[open] .cs-chev{transform:rotate(180deg)}
+.cs-rb{padding:0 0 24px;font-size:15px;line-height:24px}
+.cs-rb>*+*{margin-top:12px}
+.cs-rb code{font-family:var(--mono);font-size:13px}
+.cs-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.cs-tbl th{text-align:left;font-weight:400;color:var(--text-2);font-size:13px;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
+.cs-tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cs-ul{padding-left:20px}.cs-ul li+li{margin-top:8px}.cs-ul b{font-weight:500}
+@media (max-width:860px){
+.cs-flat>.g72{margin-top:56px}.cs-flat>.g144{margin-top:72px}.cs-flat>.g48{margin-top:40px}
+.cs-os{height:auto;flex-wrap:wrap;row-gap:12px}.cs-seg{margin:0}
+.cs-quote blockquote{font-size:19px;line-height:28px}
+.cs-tbl{font-size:13px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to work</a>
+<div class="wrap" inert>
+<aside class="side" aria-label="About Sathish">
+  <div class="top">
+    <div class="toprow">
+      <div class="tools">
+        <button class="tbtn" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+        </button>
+        <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
+      </div>
+    </div>
+    <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
+    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
+    <p class="now">Now: designing AI features at Krane</p>
+    <nav class="nav" aria-label="Site">
+<a class="nl on" href="/" aria-current="page">Work</a>
+      <a class="nl" href="/about/">About</a>
+      <a class="nl" href="/resume/">Resume</a>
+    </nav>
+  </div>
+  <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation. I usually reply within 24 hours.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+</aside>
+<main id="main" class="content">
+<div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav></div>
+<section class="hg" id="ai-features" aria-labelledby="h-ai-features">
+<h2 class="glab" id="h-ai-features">AI features</h2>
+<a href="/autolog/" data-sheet class="hero">
+  <div class="media"><picture class="il"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
+  <div class="cap"><h3 class="t">AutoLog</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
+</a>
+<a href="/hanomi/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"><img class="id" src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Hanomi</h3><span class="meta">Hanomi<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">One screen to explain it, more demos booked</p></div>
+</a>
+</section>
+<section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
+<h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
+<a href="/delivery-board/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"><img class="id" src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Delivery Board</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Active users went from 17% to 80%</p></div>
+</a>
+<a href="/custom-columns/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"><img class="id" src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Custom columns</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2024</span><p class="r">Retention of active task users up 25%</p></div>
+</a>
+<a href="/spi/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"><img class="id" src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">SPI Service</h3><span class="meta">SPI Service<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">One ticket to replace four handoffs, in build</p></div>
+</a>
+</section>
+<section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
+<h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
+<a href="/attendance/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"><img class="id" src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Attendance</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Daily active users went from 20% to 55%</p></div>
+</a>
+<a href="/task-updates/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"><img class="id" src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Task updates</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Project manager drop-off went from 7% to none</p></div>
+</a>
+</section>
+<section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
+<h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
+<a href="/design-system/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"><img class="id" src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Design system</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
+</a>
+<a href="/side-navigation/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"><img class="id" src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">App shell</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">21 menu rows became 6, questions stopped</p></div>
+</a>
+</section>
+<section class="hg" id="experiments" aria-labelledby="h-experiments">
+<h2 class="glab" id="h-experiments">Experiments</h2>
+<div class="hero nolink">
+  <div class="media"><img class="il" src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"><img class="id" src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">AI that shows its work</h3><span class="meta">Experiment<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Four patterns for checking an AI answer</p></div>
+</div>
+</section><figure class="quote">
+  <blockquote><p>“Any team building complex B2B or AI products would be lucky to have him.”</p></blockquote>
+  <figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption>
+  <a class="more" href="/about/#teammates">More from teammates on About<span aria-hidden="true"> →</span></a>
+</figure>
+<footer class="foot">
+  <div class="foot-contact"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation. I usually reply within 24 hours.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+  <p class="fine"><a href="/resume/">Resume</a></p>
+</footer>
+</main>
+</div>
+<div class="cs-layer" id="cs-layer" data-cs="attendance" data-title="Attendance case study · Sathish Udhayakumar">
+<div class="cs-scrim" aria-hidden="true"></div>
+<div class="cs-sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+<header class="cs-head"><p class="cs-ht"><b>Attendance</b> · Powerplay</p>
+<a class="cs-close" href="/" data-cs-close aria-label="Close case study"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header>
+<article class="cs-in cs-flat" data-os="android">
+<h1 class="cs-title" id="cs-title">Attendance: daily active users on site went from 20% to 55%</h1>
+<p class="cs-lead g24">Powerplay is a construction app for site teams and project managers. Site engineers kept daily attendance on paper, in WhatsApp and in Google Sheets, and one person in the office rebuilt it into a report by hand. I designed attendance for Android and iOS, so the site marks the day in a few taps and the report builds itself.</p>
+<dl class="cs-facts g24"><div class="cs-fact"><dt>Role</dt><dd>Product designer, end to end, on Android and iOS</dd></div><div class="cs-fact"><dt>Timeline</dt><dd>Mid 2023</dd></div><div class="cs-fact"><dt>Team</dt><dd>A team of 3. I designed attendance.</dd></div></dl>
+<div class="cs-os g24"><div class="cs-seg" role="group" aria-label="Platform"><button type="button" data-os-set="android" aria-pressed="true">Android</button><button type="button" data-os-set="ios" aria-pressed="false">iOS</button></div><p>Same components on both. Only the system parts change.</p></div>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-hero-l.webp" width="960" height="580" alt="Attendance: the main screens at a glance" loading="eager" decoding="async"><img class="id and" src="/attendance/img/s-hero-d.webp" width="960" height="580" alt="Attendance: the main screens at a glance" loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-hero-l.webp" width="960" height="580" alt="Attendance: the main screens at a glance" loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-hero-d.webp" width="960" height="580" alt="Attendance: the main screens at a glance" loading="lazy" decoding="async"></figure>
+<p class="cs-eb g72">The problem</p>
+<h2 class="cs-h g12">Attendance lived in chats and sheets</h2>
+<p class="cs-p g12">A site has dozens of workers a day, some on the company’s payroll and some sent by vendors. Site engineers wrote attendance on paper, posted it in a WhatsApp group, or typed it into Google Sheets.</p>
+<p class="cs-p g12">Messages got lost or deleted, and questions like “half day or full?” went back and forth. One person in the office pieced each day together into a report by hand.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-problem-l.webp" width="960" height="650" alt="Before: attendance as WhatsApp messages. After: one saved day per site, with who marked it." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-problem-d.webp" width="960" height="650" alt="Before: attendance as WhatsApp messages. After: one saved day per site, with who marked it." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-problem-l.webp" width="960" height="650" alt="Before: attendance as WhatsApp messages. After: one saved day per site, with who marked it." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-problem-d.webp" width="960" height="650" alt="Before: attendance as WhatsApp messages. After: one saved day per site, with who marked it." loading="lazy" decoding="async"><figcaption>Before: attendance as WhatsApp messages. After: one saved day per site, with who marked it.</figcaption></figure>
+<p class="cs-eb g72">Research</p>
+<h2 class="cs-h g12">Attendance happens on a walk, twice a day</h2>
+<p class="cs-p g12">I spoke with site engineers about how they take attendance. They walk the site and count heads, or ask the labour head how many people came. They do one round early in the morning and another in the afternoon, between other work.</p>
+<p class="cs-p g12">So marking had to be quick for someone walking the site, and easy to fix later the same day.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-research-l.webp" width="960" height="149" alt="Two rounds a day, both done standing on site." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-research-d.webp" width="960" height="149" alt="Two rounds a day, both done standing on site." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-research-l.webp" width="960" height="149" alt="Two rounds a day, both done standing on site." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-research-d.webp" width="960" height="149" alt="Two rounds a day, both done standing on site." loading="lazy" decoding="async"><figcaption>Two rounds a day, both done standing on site.</figcaption></figure>
+<p class="cs-eb g72">Mark all present</p>
+<h2 class="cs-h g12">Start with everyone present</h2>
+<p class="cs-p g12">On most days, most people come. So one tap marks everyone present, and the engineer changes only the few who are absent or on half day. Each person has three clear choices: Present, Absent and Half day. A summary at the top shows the day before saving.</p>
+<p class="cs-p g12">Trade-off: it is easy to save without looking, so the summary stays on screen while marking.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-find-l.webp" width="960" height="650" alt="An empty day, the labour list, then marking with Mark all present." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-find-d.webp" width="960" height="650" alt="An empty day, the labour list, then marking with Mark all present." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-find-l.webp" width="960" height="650" alt="An empty day, the labour list, then marking with Mark all present." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-find-d.webp" width="960" height="650" alt="An empty day, the labour list, then marking with Mark all present." loading="lazy" decoding="async"><figcaption>An empty day, the labour list, then marking with Mark all present.</figcaption></figure>
+<p class="cs-eb g72">Vendors</p>
+<h2 class="cs-h g12">Count vendor workers the way they are reported</h2>
+<p class="cs-p g12">For vendor workers, engineers get a number from the labour head, not a list of names. So a vendor can be counted by trade, like 4 masons and 8 helpers, or marked by name when the names are known.</p>
+<p class="cs-p g12">Trade-off: counting by trade gives no record per person for that vendor. That matches how vendors are paid.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-form-l.webp" width="960" height="650" alt="Vendor workers counted by trade, or marked by name." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-form-d.webp" width="960" height="650" alt="Vendor workers counted by trade, or marked by name." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-form-l.webp" width="960" height="650" alt="Vendor workers counted by trade, or marked by name." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-form-d.webp" width="960" height="650" alt="Vendor workers counted by trade, or marked by name." loading="lazy" decoding="async"><figcaption>Vendor workers counted by trade, or marked by name.</figcaption></figure>
+<p class="cs-eb g72">The afternoon round</p>
+<h2 class="cs-h g12">A saved day is easy to change</h2>
+<p class="cs-p g12">Engineers check again in the afternoon. A saved day shows who marked it and when, like “Marked by Shivam J. · 9:12 am”, with an Edit button. Leaving with unsaved changes asks first and shows what would be lost.</p>
+<p class="cs-p g12">Trade-off: the day can change after the office has seen it, so who marked it and when always stays visible.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-feed-l.webp" width="960" height="650" alt="The saved day, an afternoon change, and the check before leaving unsaved." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-feed-d.webp" width="960" height="650" alt="The saved day, an afternoon change, and the check before leaving unsaved." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-feed-l.webp" width="960" height="650" alt="The saved day, an afternoon change, and the check before leaving unsaved." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-feed-d.webp" width="960" height="650" alt="The saved day, an afternoon change, and the check before leaving unsaved." loading="lazy" decoding="async"><figcaption>The saved day, an afternoon change, and the check before leaving unsaved.</figcaption></figure>
+<p class="cs-eb g72">Offline</p>
+<h2 class="cs-h g12">Marking works with no network</h2>
+<p class="cs-p g12">Many sites have poor network. Attendance saves on the phone and syncs when the network is back. A banner says “No internet. You can keep marking.” and the day shows Waiting to sync.</p>
+<p class="cs-p g12">Trade-off: the office may see the day late, until the phone reconnects.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-task-detail-l.webp" width="960" height="650" alt="No network: keep marking. Back online, the day syncs." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-task-detail-d.webp" width="960" height="650" alt="No network: keep marking. Back online, the day syncs." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-task-detail-l.webp" width="960" height="650" alt="No network: keep marking. Back online, the day syncs." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-task-detail-d.webp" width="960" height="650" alt="No network: keep marking. Back online, the day syncs." loading="lazy" decoding="async"><figcaption>No network: keep marking. Back online, the day syncs.</figcaption></figure>
+<p class="cs-eb g72">The report</p>
+<h2 class="cs-h g12">The report builds itself</h2>
+<p class="cs-p g12">One person used to build the report by hand. Now the daily progress report takes attendance straight from what was marked on site: each team, skilled and unskilled, present, half day and absent, what to pay, and who marked it. Only the office team sees wages and what to pay. On site, engineers only mark who came.</p>
+<p class="cs-p g12">Trade-off: the report is only as good as the marking, which is why every step above keeps marking fast.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-bulk-l.webp" width="960" height="868" alt="The attendance part of the daily progress report, made from site data." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-bulk-d.webp" width="960" height="868" alt="The attendance part of the daily progress report, made from site data." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-bulk-l.webp" width="960" height="868" alt="The attendance part of the daily progress report, made from site data." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-bulk-d.webp" width="960" height="868" alt="The attendance part of the daily progress report, made from site data." loading="lazy" decoding="async"><figcaption>The attendance part of the daily progress report, made from site data.</figcaption></figure>
+<p class="cs-eb g72">The office</p>
+<h2 class="cs-h g12">The office sees every site, and late sites get a reminder</h2>
+<p class="cs-p g12">Anyone in the office who is part of a project sees its attendance. One screen shows every site they are part of: which sites marked today, how many came, and which have not marked yet.</p>
+<p class="cs-p g12">If a site hasn’t marked attendance by 6 pm, the site engineer gets a reminder on the phone.</p>
+<figure class="cs-pic g24"><img class="il and" src="/attendance/img/s-next-l.webp" width="960" height="650" alt="All sites at a glance, and the 6 pm reminder." loading="lazy" decoding="async"><img class="id and" src="/attendance/img/s-next-d.webp" width="960" height="650" alt="All sites at a glance, and the 6 pm reminder." loading="lazy" decoding="async"><img class="il ios" src="/attendance/img/s-ios-next-l.webp" width="960" height="650" alt="All sites at a glance, and the 6 pm reminder." loading="lazy" decoding="async"><img class="id ios" src="/attendance/img/s-ios-next-d.webp" width="960" height="650" alt="All sites at a glance, and the 6 pm reminder." loading="lazy" decoding="async"><figcaption>All sites at a glance, and the 6 pm reminder.</figcaption></figure>
+<p class="cs-eb g72">Outcome</p>
+<h2 class="cs-h g12">Daily active users went from 20% to 55%</h2>
+<p class="cs-p g12">In the 2 months after release, daily active users on site went from 20% to 55%. Attendance moved out of WhatsApp groups and sheets into one record. Nobody puts the attendance report together by hand any more: the office reads it in the daily progress report.</p>
+<figure class="cs-pic cs-strip g24"><img class="il" src="/attendance/img/s-strip-l.webp" width="960" height="126" alt="20% → 55% / daily active users on site / 2 months / from release to that number / 0 reports / put together by hand after launch" loading="lazy" decoding="async"><img class="id" src="/attendance/img/s-strip-d.webp" width="960" height="126" alt="20% → 55% / daily active users on site / 2 months / from release to that number / 0 reports / put together by hand after launch" loading="lazy" decoding="async"></figure>
+<p class="cs-p cs-bh2 g24"><b class="w5">Beyond the screens</b></p>
+<p class="cs-p g8">In research, we heard that site teams didn’t want to see wages. So I kept wages off the site screens. Only the office team sees amounts.</p>
+<p class="cs-p g12">I also designed the office view and the 6 pm reminder. Now the office can follow every site without calling.</p>
+<p class="cs-p g12">Looking back, I’d also track how long marking takes on site, to show the time saved, not just the usage.</p>
+<nav class="cs-next g144" aria-label="Next case study"><span>Next case study</span><a href="/task-updates/" data-sheet>Task updates<span aria-hidden="true"> →</span></a></nav>
+</article>
+</div>
+</div>
+<script src="/js/home.js" defer></script>
+<script src="/js/sheet.js" defer></script>
+</body>
+</html>
