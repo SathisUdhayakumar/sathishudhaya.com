@@ -119,8 +119,9 @@ img{display:block;max-width:100%;height:auto}
 .media picture.il,[data-theme=dark] .media picture.id{display:contents}
 [data-theme=dark] .media picture.il{display:none}
 a.hero:hover .media img{transform:scale(1.012)}
-.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start;margin-top:20px}
-.cap .r,.cap .soon{grid-column:1/-1}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
+.cap .t{flex:none}
+.cap .r{margin:0;min-width:0;text-align:right}
 .t{display:block;font-size:16px;line-height:24px;font-weight:500}
 .r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
 .meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
@@ -222,7 +223,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .gd{line-height:21px}
   .media{border-radius:8px}
   .hg+.hg{margin-top:56px}
-  .cap{margin-top:12px;column-gap:16px;align-items:center}
+  .cap{display:block;margin-top:12px}
+  .cap .r{margin-top:2px;text-align:left}
   .t{font-size:16px;line-height:24px}
   .r{margin-top:2px;font-size:14px;line-height:21px}
   .hg .hero+.hero{margin-top:40px}
@@ -381,55 +383,55 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <h2 class="glab" id="h-ai-features">AI features</h2>
 <a href="/autolog/" data-sheet class="hero">
   <div class="media"><picture class="il"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">AutoLog</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
+  <div class="cap"><h3 class="t">AutoLog</h3><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
 </a>
 <a href="/hanomi/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"><img class="id" src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">Hanomi</h3><span class="meta">Hanomi<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">One screen to explain it, more demos booked</p></div>
+  <div class="cap"><h3 class="t">Hanomi</h3><p class="r">One screen to explain it, more demos booked</p></div>
 </a>
 </section>
 <section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
 <h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
 <a href="/delivery-board/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"><img class="id" src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">Delivery Board</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Active users went from 17% to 80%</p></div>
+  <div class="cap"><h3 class="t">Delivery Board</h3><p class="r">Active users went from 17% to 80%</p></div>
 </a>
 <a href="/custom-columns/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"><img class="id" src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">Custom columns</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2024</span><p class="r">Retention of active task users up 25%</p></div>
+  <div class="cap"><h3 class="t">Custom columns</h3><p class="r">Retention of active task users up 25%</p></div>
 </a>
 <a href="/spi/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"><img class="id" src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">SPI Service</h3><span class="meta">SPI Service<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">One ticket to replace four handoffs, in build</p></div>
+  <div class="cap"><h3 class="t">SPI Service</h3><p class="r">One ticket to replace four handoffs, in build</p></div>
 </a>
 </section>
 <section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
 <h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
 <a href="/attendance/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"><img class="id" src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">Attendance</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Daily active users went from 20% to 55%</p></div>
+  <div class="cap"><h3 class="t">Attendance</h3><p class="r">Daily active users went from 20% to 55%</p></div>
 </a>
 <a href="/task-updates/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"><img class="id" src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">Task updates</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Project manager drop-off went from 7% to none</p></div>
+  <div class="cap"><h3 class="t">Task updates</h3><p class="r">Project manager drop-off went from 7% to none</p></div>
 </a>
 </section>
 <section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
 <h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
 <a href="/design-system/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"><img class="id" src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">Design system</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
+  <div class="cap"><h3 class="t">Design system</h3><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
 </a>
 <a href="/side-navigation/" data-sheet class="hero">
   <div class="media"><img class="il" src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"><img class="id" src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">App shell</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">21 menu rows became 6, questions stopped</p></div>
+  <div class="cap"><h3 class="t">App shell</h3><p class="r">21 menu rows became 6, questions stopped</p></div>
 </a>
 </section>
 <section class="hg" id="experiments" aria-labelledby="h-experiments">
 <h2 class="glab" id="h-experiments">Experiments</h2>
 <div class="hero nolink">
   <div class="media"><img class="il" src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"><img class="id" src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></div>
-  <div class="cap"><h3 class="t">AI that shows its work</h3><span class="meta">Experiment<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Four patterns for checking an AI answer</p></div>
+  <div class="cap"><h3 class="t">AI that shows its work</h3><p class="r">Four patterns for checking an AI answer</p></div>
 </div>
 </section><figure class="quote">
   <blockquote><p>“Any team building complex B2B or AI products would be lucky to have him.”</p></blockquote>
