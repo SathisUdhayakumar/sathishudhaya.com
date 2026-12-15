@@ -214,8 +214,6 @@ def page(frame, out, title, desc):
     # Body background follows the theme so overscroll never flashes black on light.
     helmet = helmet.replace('body{margin:0;background:#000}', 'body{margin:0;background:#0a0a0a}body:has(.wb.light){background:#fff}')
     helmet = helmet.replace('</style>', SHOT_CSS + '</style>', 1)
-    # big screens: scale the whole page so it keeps the 1440 proportions (2026-12-15)
-    helmet = helmet.replace('</style>', '@media screen and (min-width:1700px){html{zoom:1.1}}@media screen and (min-width:1920px){html{zoom:1.2}}@media screen and (min-width:2200px){html{zoom:1.4}}@media screen and (min-width:2500px){html{zoom:1.6}}@media screen and (min-width:2800px){html{zoom:1.8}}@media screen and (min-width:3200px){html{zoom:2}}@media screen and (min-width:3600px){html{zoom:2.25}}' + '</style>', 1)
     url = SITE + '/' + (out + '/' if out else '')
     head = '\n'.join([
         '<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
