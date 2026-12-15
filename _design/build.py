@@ -51,8 +51,7 @@ PAGES = [
      'A mobile app where the customer, the service engineer and accounts all work on the same ticket, from the shop floor to a paid bill.'),
     ('CaseStudy-Hanomi.dc.html', 'hanomi', 'Hanomi case study · Sathish Udhayakumar',
      'A home page for Hanomi, an AI tool that turns 3D CAD models into 2D engineering drawings: show the drawing, not the pitch.'),
-    ('Work.dc.html', 'work', 'All work · Sathish Udhayakumar',
-     'Case studies by Sathish Udhayakumar, Senior Product Designer: AutoLog, Delivery Board, Design System, App shell, SPI Service, Hanomi and Powerplay.'),
+    # Work ('/work/') is hand-written with Home since 2026-12-15 (see _design/README.md).
     ('CaseStudy-Powerplay.dc.html', 'powerplay', 'Powerplay case study · Sathish Udhayakumar',
      'Three and a half years designing site and office tools for construction companies across India, including a field app for people new to apps.'),
     ('CaseStudy-BOQ.dc.html', 'boq', 'Bill of Quantities case study · Sathish Udhayakumar',
