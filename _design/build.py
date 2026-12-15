@@ -38,8 +38,7 @@ LINKS = {
 
 PAGES = [
     # frame, output dir, title, description
-    ('Home-Workbench-Blue.dc.html', '', 'Sathish Udhayakumar · Senior Product Designer',
-     'Senior Product Designer in India. I turn complex workflows into simple, usable products: AI tools, web and mobile apps and design systems. Open to product design roles, remote, hybrid or relocation.'),
+    # Home ('/') is hand-written in index.html since 2026-12-15; not built from a frame.
     ('CaseStudy-AutoLog.dc.html', 'autolog', 'AutoLog case study · Sathish Udhayakumar',
      'An AI tool only the support team could run. I redesigned it so customers run it themselves, and a person checks every AI result.'),
     ('CaseStudy-DeliveryBoard.dc.html', 'delivery-board', 'Delivery Board case study · Sathish Udhayakumar',
