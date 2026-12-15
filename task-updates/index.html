@@ -65,9 +65,10 @@ img{display:block;max-width:100%;height:auto}
 /* Home · Grid (Figma 973:26029): page padding 80, content up to 920, 2 columns of 4:3 cards, no group labels */
 @media (min-width:861px){
 .wrap.wide{max-width:1440px;padding-left:80px;padding-right:80px;grid-template-columns:280px minmax(0,920px);column-gap:80px}
-.wide .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:40px}
-.wide .hg{display:contents}
-.wide .glab{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* each group: its grey label, then its own 2-column grid (his ask: keep the grouping in the grid) */
+.wide .hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:40px}
+.wide .hg+.hg{margin-top:72px}
+.wide .glab{grid-column:1/-1;margin-bottom:-28px}
 .wide .hero,.wide .hg .hero+.hero{margin-top:0}
 .wide .media{aspect-ratio:4/3}
 .wide .hero .media img{width:100%;height:100%;object-fit:cover}
@@ -78,7 +79,7 @@ img{display:block;max-width:100%;height:auto}
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:861px){.wide>main{container-type:inline-size}}
-@container (max-width:719px){.wide .grid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:719px){.wide .hg{grid-template-columns:minmax(0,1fr)}}
 /* window too short for the pinned sidebar: let it scroll with the page */
 .side-flow .side{position:static;height:auto;max-height:none}
 .bottom{width:240px}
