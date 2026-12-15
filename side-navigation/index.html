@@ -1,696 +1,501 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="cs-open">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App shell case study · Sathish Udhayakumar</title>
-<meta name="description" content="A 21-row menu plus a top bar became 6 items in 2 small groups, with the project on top. The top bar is gone.">
+<meta name="description" content="Krane’s side menu had 21 rows plus a top bar. I redesigned it: pick the project first, then the work. 21 menu rows became 6.">
 <link rel="canonical" href="https://sathishudhaya.com/side-navigation/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sathishudhaya.com/side-navigation/">
 <meta property="og:title" content="App shell case study · Sathish Udhayakumar">
-<meta property="og:description" content="A 21-row menu plus a top bar became 6 items in 2 small groups, with the project on top. The top bar is gone.">
+<meta property="og:description" content="Krane’s side menu had 21 rows plus a top bar. I redesigned it: pick the project first, then the work. 21 menu rows became 6.">
 <meta property="og:image" content="https://sathishudhaya.com/og-2026d.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<script src="/js/theme.js"></script>
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
+<script src="/js/theme.js"></script>
 <style>
-
-body{margin:0;background:#0a0a0a}body:has(.wb.light){background:#fff}
-.wb *{margin:0;padding:0;box-sizing:border-box}
-/* ---------- Tokens · Workbench Blue ----------
-   colour: bg page · sf surface · tint raised/ghost · line/line2 hairlines · ink/mut/faint text
-           act = action blue (fills) · on = text on action · acl = blue for text/icons · acs = blue tint
-           live = status green (available, done) and the 'after' number in a result · warn = in-progress amber (demos only)
-           bad = red, only the 'before' number in a result
-   rule:   blue = clickable only. Status uses live green. Result card: before = bad red, after = live green. Demos may show blue as depicted UI.
-   type:   11 micro · 12 small · 13 ui · 16 body/sub/button · 20 title/hero line · 24 heading   (Geist 400/500)
-   space:  4 8 12 16 24 32 48 64 (2/3/6/10 only inside demos)
-   radius: 4 buttons, icon buttons, tags · 8 sm · 12 md · 20 lg · pill only for dots
-   size:   24 tag · 32 icon button · 40 button · 56 header
-   motion: 150 fast · 300 base · 450 slow   ease-standard / ease-spring */
-.wb{--bg:#0a0a0a;--sf:#141414;--tint:rgba(255,255,255,0.06);--line:rgba(255,255,255,0.1);--line2:rgba(255,255,255,0.15);--ink:#f5f5f5;--mut:#a1a1a1;--faint:#7a7a7a;--act:#3b5bff;--on:#ffffff;--acl:#7b93ff;--acs:rgba(59,91,255,0.18);--live:#34d399;--warn:#f5a524;--bad:#b85c5c;
---r-btn:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;--t1:150ms;--t2:300ms;--t3:450ms;--es:cubic-bezier(0.4,0,0.2,1);--sp:cubic-bezier(0.34,1.56,0.64,1);
-background:var(--bg);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;min-height:100vh;transition:background var(--t2) var(--es),color var(--t2) var(--es);-webkit-font-smoothing:antialiased}
-.wb.light{--bg:#ffffff;--sf:#fafafa;--tint:rgba(0,0,0,0.05);--line:rgba(0,0,0,0.08);--line2:rgba(0,0,0,0.12);--ink:#0a0a0a;--mut:#525252;--faint:#737373;--act:#3b5bff;--on:#ffffff;--acl:#3b5bff;--acs:rgba(59,91,255,0.12);--live:#059669;--warn:#d97706;--bad:#c25555}
-/* ---------- Base ---------- */
-.wb .num{font-variant-numeric:tabular-nums}
-.wb a,.wb button{font-family:inherit;color:inherit}
-.wb button{background:none;border:0;cursor:pointer}
-.wb :focus-visible{outline:2px solid var(--act);outline-offset:3px;border-radius:6px}
-html:not(.kbd) .wb :focus-visible{outline:none}
-.wb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wb .frame{width:100%;max-width:718px;margin:0 auto;border-left:0.5px solid var(--line);border-right:0.5px solid var(--line);min-height:100vh;position:relative}
-.wb .row{border-bottom:0.5px solid var(--line);padding:32px}
-/* type styles */
-.wb .mi{font-size:11px;line-height:16px;color:var(--faint)}
-.wb .ui{font-size:13px;line-height:20px}
-.wb .mu{color:var(--mut)}
-.wb .qlb{text-transform:uppercase;letter-spacing:0.12em}
-/* ---------- Header bar (sticky) ---------- */
-.wb .hbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px 0 32px;background:color-mix(in srgb,var(--sf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:0.5px solid var(--line)}
-.wb .hl{display:flex;align-items:center;gap:24px;min-width:0}
-.wb .hl b{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
-.wb .clk,.wb .hr a{font:400 11px/16px 'Geist',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .clk{display:inline-flex;align-items:center;gap:8px}
-.wb .clk svg{display:none}
-.wb .hr{display:flex;align-items:center;gap:24px}
-.wb .hr a{text-decoration:none;transition:color var(--t1) var(--es)}
-.wb .hr a:hover{color:var(--acl)}
-.wb .htog{width:32px;height:32px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background var(--t1) var(--es)}
-.wb .htog:hover{background:var(--tint)}
-.wb .htog svg{width:16px;height:16px}
-@media (max-width:600px){.wb .hl{gap:12px}.wb .clk{letter-spacing:0.06em}.wb .hr{gap:16px}}
-/* ---------- Hero ---------- */
-.wb .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:64px 32px 48px}
-.wb .hero>.stat{margin-bottom:16px}.wb .hero>.lead{margin-bottom:32px}.wb .hero>.tl{margin-top:48px}
-.wb .lead{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;max-width:560px}
-.wb .lead>.mu{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
-.wb.light .lead>.mu{color:var(--faint)}
-/* ---------- Tag (status · metric · meta) ---------- */
-.wb .stat,.wb .met{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:var(--r-btn);font-size:12px;line-height:16px;white-space:nowrap}
-.wb .stat{background:var(--sf);color:var(--ink)}
-.wb .stat .sx{color:var(--mut)}
-.wb .sdot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);animation:sdot 2.4s var(--es) infinite}
-@keyframes sdot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 0%,transparent)}}
-.wb .met{padding:0 8px;font-weight:500;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background var(--t1) var(--es),color var(--t1) var(--es)}
-.wb .co{color:var(--faint);font-size:12px;margin:0 4px}
-@media (max-width:600px){.wb .stat .sx{display:none}.wb .co{display:none}}
-/* ---------- Career strip ---------- */
-.wb .tl{list-style:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:16px}
-.wb .tl li{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
-.wb .tl li+li::before{content:"";width:24px;height:1px;background:var(--line2);margin:0 12px}
-.wb .tl .tn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--faint);margin-right:8px;vertical-align:1px}
-.wb .tl .ty{color:var(--faint)}
-.wb .tl .now{color:var(--ink)}
-.wb .tl .now .tn::before{background:var(--ink);box-shadow:none}
-.wb .tl .now .ty{color:var(--mut)}
-@media (max-width:600px){.wb .tl li+li::before{width:12px;margin:0 8px}}
-/* ---------- Button ---------- */
-.wb .btns{display:flex;gap:8px}
-.wb .btn{height:40px;padding:0 16px;border-radius:var(--r-btn);font-size:16px;line-height:24px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--tint);color:var(--ink);transition:transform 80ms var(--es),background var(--t1) var(--es),box-shadow 80ms var(--es)}
-.wb .btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.wb .btn{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
-.wb .btn.pri{background:var(--act);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--act) 62%,#000)}
-.wb .btn.pri:hover{background:color-mix(in srgb,var(--act) 88%,#000)}
-.wb .btn:active,.wb .btn.pri:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
-.wb .btn[disabled]{opacity:0.4;pointer-events:none}
-/* ---------- Section header ---------- */
-.wb .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
-/* ---------- Work card (stage + caption) ---------- */
-.wb .dc{padding:16px}
-.wb .stg{position:relative;height:340px;border-radius:var(--r-lg);background:var(--sf);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.wb .ctl{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:var(--r-btn);background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;opacity:0.8;transition:opacity var(--t1) var(--es),color var(--t1) var(--es)}
-.wb .ctl svg{width:12px;height:12px}
-.wb .dc:hover .ctl,.wb .ctl:focus-visible,.wb .ctl[aria-pressed=true]{opacity:1;color:var(--ink)}
-.wb .capt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 12px 4px;font-size:13px;line-height:20px;text-decoration:none}
-.wb .capt b{font-weight:500;transition:color var(--t1) var(--es)}
-.wb .capt svg{color:var(--faint);transition:transform var(--t1) var(--es),color var(--t1) var(--es)}
-.wb .capt:hover svg{transform:translate(2px,-2px)}
-.wb .capt:hover svg,.wb .capt:hover b{color:var(--acl)}
-.wb .capt:hover .met{background:var(--acs);color:var(--acl)}
-.wb .cr{display:inline-flex;align-items:center;gap:8px;flex:none}
-/* ---------- Demo: AutoLog ---------- */
-.wb .al{display:flex;align-items:center;gap:16px}
-.wb .doc{width:120px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.wb .pg{position:relative;width:96px;height:124px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
-.wb .pg i{height:4px;border-radius:var(--r-pill);background:var(--tint)}
-.wb .pg i:nth-child(2n){width:72%}
-.wb .scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--live) 30%,transparent));border-bottom:1px solid var(--live);animation:sc 1.4s var(--es) infinite}
-.wb .al.p0 .scan,.wb .al.p6 .scan,.wb .paused .scan{animation-play-state:paused;opacity:0}
-@keyframes sc{from{top:-18px}to{top:124px}}
-.wb .flow{color:var(--faint);width:18px;height:18px}
-.wb .tbl{width:300px;border-radius:var(--r-md);background:var(--bg);border:0.5px solid var(--line2);overflow:hidden}
-.wb .th,.wb .tr{display:grid;grid-template-columns:1.4fr 1fr 0.6fr;gap:8px;padding:0 12px;align-items:center;font-size:11px;line-height:16px}
-.wb .th{height:30px;color:var(--faint);border-bottom:0.5px solid var(--line)}
-.wb .tb{height:156px}
-.wb .tr{height:26px;opacity:0;transform:translateY(6px);transition:opacity var(--t2) var(--es),transform var(--t3) var(--sp)}
-.wb .tr span:last-child,.wb .th span:last-child{text-align:right}
-.wb .tf{display:flex;justify-content:space-between;padding:8px 12px;border-top:0.5px solid var(--line)}
-.wb .al.p1 .tr:nth-child(-n+1),.wb .al.p2 .tr:nth-child(-n+2),.wb .al.p3 .tr:nth-child(-n+3),.wb .al.p4 .tr:nth-child(-n+4),.wb .al.p5 .tr:nth-child(-n+5),.wb .al.p6 .tr:nth-child(-n+6){opacity:1;transform:none}
-/* ---------- Demo: Delivery Board ---------- */
-.wb .db{position:relative;width:520px}
-.wb .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wb .cl{border-radius:var(--r-md);background:var(--tint);padding:10px;display:flex;flex-direction:column;gap:8px;height:220px}
-.wb .cl .mi i{font-style:normal;color:var(--mut);margin-left:4px}
-.wb .gh{height:44px;border-radius:var(--r-sm);border:0.5px dashed var(--line2)}
-.wb .mv{position:absolute;top:34px;left:10px;width:calc((100% - 16px)/3 - 20px);height:58px;border-radius:var(--r-sm);background:var(--bg);border:0.5px solid var(--line2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform var(--t3) var(--sp)}
-.wb .db.c1 .mv{transform:translateX(calc(100% + 28px))}
-.wb .db.c2 .mv{transform:translateX(calc(200% + 56px))}
-.wb .mt{font-size:12px;font-weight:500}
-.wb .ms{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
-.wb .sd{width:6px;height:6px;border-radius:var(--r-pill);background:var(--faint);transition:background var(--t2) var(--es)}
-.wb .db.c1 .sd{background:var(--warn)}.wb .db.c2 .sd{background:var(--live)}
-/* ---------- Demo: Design System ---------- */
-.wb .ds{display:flex;flex-direction:column;align-items:center;gap:24px}
-.wb .cmp{position:relative;padding:32px 40px;border-radius:var(--r-md);border:0.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;min-width:260px}
-.wb .tok{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--sf)}
-.wb .bt{height:40px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font-size:16px;font-weight:500;transition:all var(--t3) var(--sp)}
-.wb .ds.v0 .bt{background:var(--act);color:var(--on)}
-.wb .ds.v1 .bt{background:var(--tint);color:var(--ink)}
-.wb .ds.v2 .bt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--line2)}
-.wb .ds.v3 .bt{height:32px;padding:0 12px;font-size:13px;background:var(--act);color:var(--on)}
-.wb .vs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--tint)}
-.wb .vs span{height:24px;padding:0 12px;border-radius:var(--r-pill);display:flex;align-items:center;font-size:11px;color:var(--faint);transition:background var(--t2) var(--es),color var(--t2) var(--es)}
-.wb .ds.v0 .vs span:nth-child(1),.wb .ds.v1 .vs span:nth-child(2),.wb .ds.v2 .vs span:nth-child(3),.wb .ds.v3 .vs span:nth-child(4){background:var(--bg);color:var(--acl)}
-/* ---------- Contact ---------- */
-.wb .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 32px}
-.wb .ctl2{display:flex;flex-direction:column;gap:8px}
-.wb .cth{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px}
-.wb .cta .ui{max-width:480px}
-.wb .rec{display:inline-block;margin-top:8px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es)}
-.wb .rec:hover{color:var(--acl)}
-/* ---------- Footer ---------- */
-.wb footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-size:12px;line-height:16px;color:var(--faint)}
-.wb footer a{text-decoration:none;color:var(--mut);transition:color var(--t1) var(--es)}.wb footer a:hover{color:var(--acl)}
-@media (prefers-reduced-motion:reduce){.wb *{animation:none!important;transition:none!important}}
-
-
-/* ---------- Case study layer (same tokens, same scale) ---------- */
-.wb .cs1{padding:64px 32px 48px;text-align:left;align-items:flex-start}
-.wb .part{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;font-size:11px;line-height:16px;color:var(--faint)}
-.wb .part .qlb{color:var(--ink);font-weight:500}
-.wb .h1{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px;margin-top:16px;max-width:560px}
-.wb .meta{display:grid;grid-template-columns:auto auto 1fr;gap:0;margin-top:32px;padding:16px 0;border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line);align-self:stretch}
-.wb .meta dt{font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
-.wb .meta dd{font-size:13px;line-height:20px;margin-top:4px;color:var(--ink);white-space:nowrap}
-.wb .meta>div{padding-right:16px}
-.wb .meta>div:last-child{padding-right:0}
-.wb .meta>div+div{padding-left:16px;border-left:0.5px solid var(--line)}
-.wb .nda{margin-top:12px}
-.wb .p{font-size:16px;line-height:24px;color:var(--mut)}
-.wb .p+.p,.wb .p+.bl,.wb .bl+.p,.wb .bl+.so,.wb .so+.p,.wb .p+.own,.wb .own+.bl{margin-top:16px}
-.wb .ld{color:var(--ink)}
-.wb .cs1 .ld{margin-top:32px}
-.wb strong{font-weight:500;color:var(--ink)}
-.wb em{font-style:normal}
-.wb .il{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color var(--t1) var(--es),text-decoration-color var(--t1) var(--es)}
-.wb .il:hover{color:var(--acl);text-decoration-color:currentColor}
-/* the result: the one number interviewers look for */
-.wb .big{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:24px;padding:24px;border:0.5px solid var(--line2);border-radius:var(--r-md)}
-.wb .big.sm{margin-top:0;margin-bottom:24px}
-.wb .bx{display:flex;flex-direction:column;gap:4px}
-.wb .bx.on{text-align:right}
-.wb .bn{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-0.5px;color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
-.wb .bx.on .bn{color:var(--live);text-decoration:none}
-.wb .ba{width:16px;height:16px;color:var(--faint)}
-.wb .bs{grid-column:1/-1;padding-top:16px;border-top:0.5px solid var(--line);color:var(--mut)}
-/* sections */
-.wb .cs{padding:48px 32px;scroll-margin-top:56px}
-.wb .part2{padding:24px 32px;background:var(--sf);scroll-margin-top:56px}
-.wb .eb{font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
-.wb .h2{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;margin-bottom:16px}
-.wb .h3{font-size:16px;line-height:24px;font-weight:500}
-.wb .h4{font-size:13px;line-height:20px;font-weight:500;margin-bottom:8px}
-.wb .dn{color:var(--faint);margin-right:4px}
-.wb .so{margin-top:24px;padding:12px 16px;border-left:2px solid var(--ink);font-size:16px;line-height:24px}
-/* insight */
-.wb .ins{font-size:20px;line-height:28px;letter-spacing:-0.3px;padding:24px;background:var(--tint);border-radius:var(--r-md);margin-bottom:24px}
-.wb .cs:not(#research) .ins{margin-bottom:0}
-.wb .ins strong{font-weight:500}
-/* lists */
-.wb .bl{list-style:none;display:flex;flex-direction:column;gap:8px}
-.wb .bl li{position:relative;padding-left:24px;font-size:16px;line-height:24px;color:var(--mut)}
-.wb .bl li::before{content:"";position:absolute;left:4px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-.wb .bl.src li{padding:12px 0 12px 0;border-top:0.5px solid var(--line)}
-.wb .bl.src{gap:0}
-.wb .bl.src li::before{display:none}
-.wb .own{padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-md);display:flex;flex-direction:column;gap:8px}
-.wb .own p{font-size:16px;line-height:24px;color:var(--mut)}
-.wb .own+.p{margin-top:16px}
-.wb .kd{list-style:none;counter-reset:k;display:flex;flex-direction:column}
-.wb .kd li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-top:0.5px solid var(--line);font-size:16px;line-height:24px;color:var(--mut)}
-.wb .kd li::before{content:counter(k,decimal-leading-zero);font-size:11px;line-height:24px;color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .oc,.wb .oc2{list-style:none;display:flex;flex-direction:column;gap:12px}
-.wb .oc li,.wb .oc2 li{display:grid;grid-template-columns:20px 1fr;font-size:16px;line-height:24px;color:var(--mut)}
-.wb .oc li::before,.wb .oc2 li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--live)}
-.wb .oc2+.p{margin-top:24px}
-.wb .bl.oc2 li{padding-left:0}
-.wb .bl.oc2 li::before{position:static;top:auto;left:auto;width:6px;height:6px}
-.wb .ld+.tw{margin-top:16px}
-/* table */
-.wb .tw{overflow-x:auto;border:0.5px solid var(--line2);border-radius:var(--r-sm)}
-.wb .ctab{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
-.wb .ctab th{text-align:left;font-weight:400;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);padding:12px 16px;background:var(--sf)}
-.wb .ctab td{padding:12px 16px;border-top:0.5px solid var(--line);vertical-align:top}
-.wb .ctab td:first-child{color:var(--faint);width:88px}
-.wb .ctab td:nth-child(2){color:var(--mut);width:34%}
-.wb .ctab td:nth-child(3){color:var(--ink);font-weight:500}
-.wb .ctab.wide td:nth-child(3){font-weight:400}
-/* decisions */
-.wb .dec{padding:24px 0;border-top:0.5px solid var(--line);scroll-margin-top:56px}
-.wb .dec:first-of-type{margin-top:24px}
-.wb .drs{display:flex;flex-direction:column;margin-top:12px}
-.wb .dr{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:8px 0;font-size:13px;line-height:20px}
-.wb .dk{color:var(--faint)}
-.wb .dv{color:var(--mut)}
-.wb .dr.to{margin-top:8px;padding:8px 12px;grid-template-columns:124px 1fr;background:var(--tint);border-radius:var(--r-btn)}
-.wb .dr.to .dk{color:var(--ink);font-weight:500}
-.wb .dr.to .dv{color:var(--ink)}
-.wb .tgl{list-style:none;display:flex;flex-direction:column;gap:8px}
-.wb .tgl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.wb .tg{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--r-btn);font-size:12px;line-height:16px;background:var(--tint);color:var(--mut);white-space:nowrap}
-.wb .tg::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
-.wb .tg.g::before{background:var(--live)}
-.wb .tg.w::before{background:var(--warn)}
-.wb .sub{margin-top:24px;padding:24px;background:var(--sf);border-radius:var(--r-md)}
-.wb .sub .p,.wb .sub .bl li{font-size:13px;line-height:20px}
-.wb .sub .bl li::before{top:8px}
-.wb .qs{list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:16px;margin-top:16px}
-.wb .qs li{counter-increment:q;font-size:13px;line-height:20px;display:flex;flex-direction:column;gap:8px}
-.wb .qs li>strong::before{content:counter(q) ". ";color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .ch{display:flex;flex-wrap:wrap;gap:8px}
-.wb .ch span{padding:4px 8px;border:0.5px solid var(--line2);border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut)}
-.wb .fn{margin-top:16px}
-/* pictures (depicted UI, made-up data) */
-.wb .pic{margin-top:24px}
-.wb .pic figcaption{margin-top:8px}
-.wb .stage{padding:24px;border:0.5px solid var(--line2);border-radius:var(--r-md);background:var(--bg);display:flex;justify-content:center}
-.wb .qcard{width:100%;max-width:400px;padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf)}
-.wb .qtop{display:flex;align-items:center;gap:8px}
-.wb .ai{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:var(--r-btn);background:var(--act);color:var(--on);font-size:10px;font-weight:600}
-.wb .skip{margin-left:auto}
-.wb .qq{font-size:13px;line-height:20px;font-weight:500;margin-top:12px}
-.wb .qa{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.wb .ans{padding:8px 10px;border:0.5px solid var(--line2);border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut);background:var(--bg)}
-.wb .ans.on{border-color:var(--act);color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--act)}
-.wb .qdots{display:flex;gap:4px;margin-top:12px}
-.wb .qdots i{width:16px;height:3px;border-radius:2px;background:var(--line2)}
-.wb .qdots i.on{background:var(--ink)}
-.wb .rv{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:stretch}
-.wb .rl,.wb .sp{border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf);padding:12px;display:flex;flex-direction:column;gap:6px}
-.wb .rh,.wb .sph{display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:0.5px solid var(--line)}
-.wb .ri{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:6px 8px;border-radius:var(--r-btn);font-size:12px;line-height:16px}
-.wb .ri .tg{height:20px;font-size:11px;padding:0 6px}
-.wb .ri.sel{background:var(--tint);box-shadow:inset 2px 0 0 var(--warn)}
-.wb .why{grid-column:1/-1}
-.wb .rb{display:flex;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:6px}
-.wb .pb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-btn);font-size:12px;line-height:16px;background:var(--tint);color:var(--ink)}
-.wb .pb svg{width:12px;height:12px}
-.wb .pb.pri{background:var(--act);color:var(--on)}
-.wb .spl{display:flex;flex-direction:column;gap:7px;padding:6px 4px}
-.wb .spl i{display:block;height:4px;border-radius:2px;background:var(--line2);width:92%}
-.wb .spl i.s{width:64%}
-.wb .spl i.t{width:40%;height:6px;background:var(--faint);opacity:.5}
-.wb .spl i.hl{background:color-mix(in srgb,var(--warn) 55%,transparent);outline:3px solid color-mix(in srgb,var(--warn) 18%,transparent)}
-.wb .cite{margin-top:auto}
-.wb .lk{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0}
-.wb .lkc{display:flex;flex-direction:column;gap:2px;padding:12px;border:0.5px solid var(--line2);border-radius:var(--r-sm);background:var(--sf);font-size:12px;line-height:16px}
-.wb .lkc b{font-weight:500}
-.wb .lkm{display:flex;align-items:center}
-.wb .lkm .ln{flex:1;height:0;border-top:1px dashed var(--faint)}
-.wb .lkb{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--ink)}
-.wb .lkb svg{width:12px;height:12px}
-.wb .lkf{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.wb .off{opacity:.6}
-
-/* way back */
-.wb .hn{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color var(--t1) var(--es)}
-.wb .hn:hover{color:var(--acl)}
-.wb .back{display:inline-flex;align-items:center;gap:8px;height:32px;margin-left:-8px;padding:0 8px;border-radius:var(--r-btn);font-size:13px;line-height:20px;color:var(--mut);text-decoration:none;transition:color var(--t1) var(--es),background var(--t1) var(--es)}
-.wb .back:hover{color:var(--acl);background:var(--tint)}
-.wb .back svg{transition:transform var(--t1) var(--es)}
-.wb .back:hover svg{transform:translateX(-2px)}
-.wb .hbar .hl:has(.back){gap:16px}
-.wb .hsep{width:0.5px;height:16px;background:var(--line2)}
-@media (max-width:600px){.wb .hbar .clk{display:none}}
-.wb .crumb{display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:13px;line-height:20px;color:var(--ink)}
-.wb .crumb a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color var(--t1) var(--es),text-decoration-color var(--t1) var(--es)}
-.wb .crumb a:hover{color:var(--acl);text-decoration-color:currentColor}
-.wb .crumb .sep{color:var(--faint)}
-.wb .ld+.wf{margin-top:24px}
-/* workflow as a step rail */
-.wb .wf{list-style:none;position:relative;display:flex;flex-direction:column;gap:24px}
-.wb .wf::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--line2)}
-.wb .wf>li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:16px}
-.wb .wfn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);font-size:11px;line-height:16px;color:var(--mut)}
-.wb .wfs{display:block;font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
-.wb .wfr{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:13px;line-height:20px}
-.wb .wfr+.wfr{margin-top:4px}
-.wb .wft{font-size:11px;line-height:20px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
-.wb .wfr.v1>span:last-child{color:var(--faint)}
-.wb .wfr.v2>span:last-child{color:var(--ink)}
-/* folded decisions */
-.wb .dec{padding:0}
-.wb .dec .h3{font:inherit}
-.wb .dhd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:24px 1fr 24px;align-items:start;gap:4px 8px;padding:16px 0;border-radius:var(--r-btn)}
-.wb .dhd .dn{font-size:16px;line-height:24px}
-.wb .dtl{font-size:16px;line-height:24px;font-weight:500;transition:color var(--t1) var(--es)}
-.wb .dhd:hover .dtl,.wb .dhd:hover .chev{color:var(--acl)}
-.wb .chev{width:16px;height:16px;margin:4px 0 0 8px;color:var(--faint)}
-.wb .dec .cu{display:none}.wb .dec.open .cu{display:inline}.wb .dec.open .cd{display:none}
-.wb .dto{grid-column:2/3;display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:20px;color:var(--ink)}
-.wb .dtk{flex:none;height:20px;padding:0 8px;border-radius:var(--r-btn);background:var(--tint);font-size:11px;line-height:20px;letter-spacing:0.06em;text-transform:uppercase;color:var(--mut)}
-.wb .dbody{padding:0 0 24px 32px}
-.wb .dec:not(.open) .dbody{display:none}
-html.kbd .wb .dhd:focus-visible{outline:2px solid var(--act);outline-offset:4px}
-/* next case study */
-.wb .nx{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:32px}
-.wb .nx .eb{margin:0}
-.wb .nxt{display:inline-flex;align-items:center;gap:8px;font-size:20px;line-height:28px;font-weight:500;transition:color var(--t1) var(--es)}
-.wb .nxt svg{width:16px;height:16px;transition:transform var(--t1) var(--es)}
-.wb .nx:hover .nxt{color:var(--acl)}.wb .nx:hover .nxt svg{transform:translateX(4px)}
-.wb .gl{margin-top:24px;display:flex;flex-direction:column}
-.wb .gl>div{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:12px 0;border-top:0.5px solid var(--line)}
-.wb .gl>div:last-child{border-bottom:0.5px solid var(--line)}
-.wb .gl dt{font-size:11px;line-height:24px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
-.wb .gl dd{font-size:16px;line-height:24px;color:var(--ink)}
-@media (max-width:600px){.wb .gl>div{grid-template-columns:1fr;gap:4px}}
-.wb .wia{margin-top:24px}
-.wb .wia .eb{margin-bottom:8px}
-/* sections share the Home's shell: header row 16/32 + body 48/32 */
-.wb .cs2{scroll-margin-top:56px}
-.wb .cs2 .hd{border-bottom:0.5px solid var(--line)}
-.wb .csb{padding:32px 32px 48px}
-.wb .sub.v1{scroll-margin-top:72px}
-.wb .big,.wb .gl,.wb .wia{align-self:stretch}
-.wb .sflow{margin-top:24px}
-.wb .sflow .wfs{font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
-.wb .wfd{margin-top:12px}
-.wb .wfd .dec{border-top:0.5px solid var(--line)}
-.wb .wfd .dec:last-child{border-bottom:0.5px solid var(--line)}
-.wb .wfd .dec:first-of-type{margin-top:0}
-.wb .wfd .dhd{grid-template-columns:1fr 24px}
-.wb .wfd .dto{grid-column:1/2}
-.wb .wfd .dbody{padding:0 0 24px}
-.wb .dlb{display:block;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
-.wb .oc2{margin-top:0}
-.wb .nxs{margin-top:48px;padding-top:32px;border-top:0.5px solid var(--line);scroll-margin-top:72px}
-.wb .h3n{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-0.3px;margin-bottom:16px}
-.wb .cover{margin-top:24px;align-self:stretch}
-.wb .win{border:0.5px solid var(--line2);border-radius:var(--r-md);background:var(--sf);overflow:hidden}
-.wb .wbar{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-bottom:0.5px solid var(--line)}
-.wb .dots{display:flex;gap:6px}.wb .dots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
-.wb .wprog{margin-left:auto}
-.wb .wgrid{display:grid;grid-template-columns:184px 1fr}
-.wb .wsec{padding:12px;border-right:0.5px solid var(--line);display:flex;flex-direction:column;gap:2px}
-.wb .wlab{margin-bottom:6px}
-.wb .ws{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;white-space:nowrap;border-radius:var(--r-btn);font-size:12px;line-height:16px;color:var(--mut)}
-.wb .ws .num{color:var(--faint)}
-.wb .ws span:first-child{overflow:hidden;text-overflow:ellipsis}
-.wb .wmain .ri .rn{white-space:nowrap}
-.wb .ws.on{background:var(--tint);color:var(--ink)}
-.wb .wmain{padding:12px;background:var(--bg)}
-.wb .wmain .rv{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
-.wb .v1s{justify-content:stretch}
-.wb .v1w{width:100%;display:flex;flex-direction:column;gap:12px;filter:grayscale(1);opacity:.85}
-.wb .v1steps{display:flex;gap:4px}
-.wb .v1steps span{flex:1;padding:6px 8px;border-radius:var(--r-btn);background:var(--tint);font-size:11px;line-height:16px;color:var(--faint);text-align:center}
-.wb .v1steps span.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--faint)}
-.wb .v1up{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wb .v1f{display:flex;flex-direction:column;gap:2px;padding:12px;border:0.5px dashed var(--line2);border-radius:var(--r-sm);font-size:12px;line-height:16px}
-.wb .v1f b{font-weight:500}
-.wb .v1f.ok{border-style:solid;background:var(--sf)}
-.wb .v1wait{display:flex;align-items:center;gap:8px;padding:12px;border-radius:var(--r-sm);background:var(--sf)}
-.wb .v1sp{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--faint)}
-.wb .bl+.pic{margin-top:24px}
-.wb .cgrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wb .cgrid.nx2{grid-template-columns:repeat(2,1fr)}
-.wb .cgrid li{display:flex;flex-direction:column;gap:4px;padding:16px;border:0.5px solid var(--line2);border-radius:var(--r-md);font-size:13px;line-height:20px;color:var(--mut)}
-.wb .cgrid li b{font-size:13px;line-height:20px;font-weight:500;color:var(--ink)}
-.wb .ins+.cgrid{margin-top:0}
-.wb .own+.cgrid,.wb .ld+.cgrid{margin-top:16px}
-.wb .cgrid+.so{margin-top:24px}
-.wb .wfb>.pic{margin:12px 0 0}
-@media (max-width:760px){.wb .cgrid{grid-template-columns:1fr 1fr}.wb .wgrid{grid-template-columns:1fr}.wb .wsec{display:none}}
-@media (max-width:600px){.wb .cgrid,.wb .cgrid.nx2{grid-template-columns:1fr}.wb .wmain .rv{grid-template-columns:1fr}.wb .v1up{grid-template-columns:1fr}}
-.wb .ph .phb{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r-md);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--tint) 12px 13px)}
-.wb .phl{text-transform:uppercase;letter-spacing:0.12em}
-.wb .pht{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
-.wb .phd{font-size:13px;line-height:20px;color:var(--mut);max-width:440px}
-.wb .pic+.pic{margin-top:16px}
-/* hero rhythm: 48 between groups, 32 inside the intro group, 16/8 for pairs */
-.wb .cs1 .h1{margin-top:0}
-.wb .cs1 .wia{margin-top:32px}
-.wb .cs1 .meta{margin-top:32px}
-.wb .cs1 .nda{margin-top:8px}
-.wb .cs1 .ld{margin-top:48px}
-.wb .cs1 .big{margin-top:16px}
-.wb .cs1 .cover{margin-top:32px}
-.wb .cs1 .cover+.wia{margin-top:48px}
-.wb .cs1 .gl{margin-top:48px}
-.wb .cs1 .pic figcaption{margin-top:8px}
-/* consistency with Home: filled surfaces, no outlines; 20 corners for screens and big cards, 12 for small boxes */
-.wb .h1{font-size:20px;line-height:28px;letter-spacing:-0.3px}
-.wb .big{border:0;background:var(--sf);border-radius:var(--r-lg)}
-.wb .bs{border-top-color:var(--line2)}
-.wb .ph .phb{border:0;background:var(--sf) repeating-linear-gradient(135deg,transparent 0 12px,var(--tint) 12px 13px);border-radius:var(--r-lg)}
-.wb .stage,.wb .win{border:0;background:var(--sf);border-radius:var(--r-lg)}
-.wb .own{border:0;background:var(--sf)}
-.wb .cgrid li{border:0;background:var(--sf)}
-.wb .sub{background:var(--sf);border-radius:var(--r-md)}
-.wb .ins{background:var(--sf)}
-.wb .gl dd{color:var(--mut)}
-/* meta as label/value rows (roomier than 3 tight columns) */
-.wb .cs1 .meta{display:flex;flex-direction:column;gap:0;padding:0;border-bottom:0}
-.wb .cs1 .meta>div{display:grid;grid-template-columns:136px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-left:0;border-bottom:0.5px solid var(--line)}
-.wb .cs1 .meta>div+div{padding-left:0;border-left:0}
-.wb .cs1 .meta dd{margin-top:0;font-size:13px;line-height:20px;white-space:normal}
-.wb .cs1 .nda{margin-top:12px}
-@media (max-width:600px){.wb .cs1 .meta>div{grid-template-columns:1fr;gap:4px}}
-/* meta v5: quiet list (label left, value right, 8px rows, no lines) */
-.wb .cs1 .meta{display:flex;flex-direction:column;gap:8px;padding:0;border:0;margin-bottom:8px}
-.wb .cs1 .meta>div{display:grid;grid-template-columns:96px 1fr;align-items:baseline;gap:16px;padding:0;border:0}
-.wb .cs1 .meta>div+div{padding-left:0;border-left:0}
-.wb .cs1 .meta dd{margin-top:0;font-size:13px;line-height:20px;white-space:normal}
-/* full story opens on demand */
-.wb .full:not(.open){display:none}
-.wb .rfs.open{display:none}
-/* on-this-page nav, outside the 718 frame on wide screens */
-.wb .toc{position:fixed;top:96px;left:calc(50% - 359px - 200px);width:168px;display:flex;flex-direction:column;gap:2px;z-index:5}
-.wb .toc a{font-size:13px;line-height:20px;padding:4px 8px;border-radius:var(--r-btn);color:var(--faint);text-decoration:none;transition:color var(--t1) var(--es),background var(--t1) var(--es)}
-.wb .toc a:hover{color:var(--acl)}
-.wb .toc a:not(.tt){display:flex;align-items:center}
-.wb .toc a:not(.tt)::before{content:"";flex:none;width:0;height:6px;margin-right:0;border-radius:var(--r-pill);background:var(--live);transition:width var(--t2) var(--es),margin var(--t2) var(--es)}
-.wb .toc a.on{color:var(--ink);background:none}
-.wb .toc a.on::before{width:6px;margin-right:8px}
-.wb .toc .tt{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:var(--mut);margin-bottom:48px}
-.wb .toc .tt:hover{color:var(--acl)}
-/* DS audit 2026-12-10: page-level spacing snapped to 4/8 */
-.wb .toc{gap:4px}.wb .dlb{margin-bottom:4px}.wb .tg{gap:8px}
-@media (max-width:600px){.wb .dr{gap:4px}}
-.wb .oc li::before,.wb .oc2 li::before{background:var(--faint)}
-.wb .big.one .bn{color:var(--ink)}
-.wb :focus-visible{border-radius:var(--r-sm)}
-@media (max-width:1120px){.wb .toc{display:none}}
-@media (min-width:1121px){.wb .crumb{display:none}}
-@media (max-width:760px){.wb .meta{grid-template-columns:1fr 1fr}.wb .meta{gap:16px 0}.wb .meta>div+div{padding-left:0;border-left:0}}
-@media (max-width:600px){.wb .meta{grid-template-columns:1fr}.wb .dr{grid-template-columns:1fr;gap:2px}.wb .rv{grid-template-columns:1fr}.wb .big{grid-template-columns:1fr;text-align:left}.wb .bx.on{text-align:left}.wb .ba{transform:rotate(90deg)}.wb .lk{grid-template-columns:1fr}.wb .lkm{height:24px;justify-content:center}.wb .lkm .ln{display:none}}
-
-/* Box rule v2 (no grey boxes): text asides sit on the page with a 2px line on the left */
-.wb .own,.wb .ins,.wb .sub,.wb .quote,.wb .cgrid li{background:none!important;border:0!important;border-radius:0!important;box-shadow:inset 2px 0 0 var(--line2)!important;padding:0 0 0 16px!important}
-.wb .cgrid{gap:24px}
-.wb .ins{margin-bottom:32px}
-.wb .so+.own,.wb .so+.sub,.wb .so+.ins,.wb .so+.quote{margin-top:24px!important}
-
-
-/* shared additions for the other case studies */
-.wb code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.875em;padding:0 4px;border-radius:var(--r-btn);background:var(--tint);color:var(--ink)}
-.wb .nl{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.wb .nl li{counter-increment:n;display:grid;grid-template-columns:24px 1fr;font-size:16px;line-height:24px;color:var(--mut)}
-.wb .nl li::before{content:counter(n);font-size:13px;line-height:24px;color:var(--faint);font-variant-numeric:tabular-nums}
-.wb .dv .nl{margin-top:8px;gap:4px}.wb .dv .nl li{font-size:inherit;line-height:inherit}
-.wb .p+.nl,.wb .nl+.so,.wb .nl+.p,.wb .tw+.p,.wb .p+.tw,.wb .tw+.so,.wb .bl+.tw,.wb .tw+.bl,.wb .tw+.ins,.wb .p+.ins,.wb .bl+.ins,.wb .ins+.tw,.wb .ins+.p,.wb .tw+.h4x,.wb .p+.h4x,.wb .bl+.h4x,.wb .h4x+.tw{margin-top:16px}
-.wb .h4x{font-size:16px;line-height:24px;font-weight:500;color:var(--ink);margin-top:24px}
-.wb .dv .tw{margin-top:8px}.wb .dv .p{font-size:inherit;line-height:inherit}
-.wb .big.one{grid-template-columns:1fr}.wb .big.one .bx.on{text-align:left}
-.wb .big.one .bn{font-size:20px;line-height:28px}
-.wb .quote{margin-top:16px;padding:24px;border-radius:var(--r-md);background:var(--sf)}
-.wb .quote p{font-size:20px;line-height:28px;letter-spacing:-0.3px;color:var(--ink)}
-.wb .quote footer{display:block;padding:0;margin-top:12px;font-size:13px;line-height:20px;color:var(--faint);text-align:left}
-.wb .sflow+.so,.wb .sflow+.sub,.wb .sflow+.p{margin-top:24px}
-.wb .ctab.w1 td:first-child{width:36%}.wb .ctab.w1 td:nth-child(2){width:16%}
-.wb .p+.h4x+.wfd,.wb .h4x+.wfd{margin-top:8px}
-.wb .quote+.tw,.wb .p+.dec{margin-top:16px}
-/* phone: tables become stacked rows, each value under its own label */
-@media (max-width:600px){
-.wb .ctab thead{display:none}
-.wb .ctab,.wb .ctab tbody,.wb .ctab tr,.wb .ctab td{display:block;width:auto!important}
-.wb .ctab tr{padding:12px 16px;border-top:0.5px solid var(--line)}
-.wb .ctab tbody tr:first-child{border-top:0}
-.wb .ctab td{padding:0;border:0}
-.wb .ctab td+td{margin-top:8px}
-.wb .ctab td:first-child{color:var(--ink);font-weight:500}
-.wb .ctab td+td::before{content:attr(data-label);display:block;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:4px}
+/* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
+:root{
+  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --text-3:#a3a3a3; --hover:#ededed; --subtle:#fafafa;
+  --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
+  --focus:#c17d00;
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+  color-scheme:light;
 }
-.wb .tw+.h4x{margin-top:32px}
+:root[data-theme=dark]{
+  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --text-3:#6b6b6b; --hover:#262626; --subtle:#1c1c1c;
+  --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
+  --focus:#facc15;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus{outline:none}
+:focus-visible{outline:1px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-48px;z-index:50;padding:8px 12px;border-radius:6px;background:var(--inverse);color:var(--on-inverse);font-weight:500}
+.skip:focus{top:16px}
+/* light/dark pictures: only the one for the current theme is shown (and loaded) */
+.id{display:none}
+[data-theme=dark] .il{display:none}
+[data-theme=dark] .id{display:block}
 
-.wb svg{stroke-width:2}.wb svg.ext{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px}
+/* ---------- Layout: fixed sidebar + one 680 column ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:64px 0 120px;display:grid;grid-template-columns:280px minmax(0,680px);column-gap:80px}
+.side{position:sticky;top:64px;align-self:start;height:calc(100vh - 128px);min-height:560px;max-height:820px;
+  display:flex;flex-direction:column;justify-content:space-between;width:280px}
+.bottom{width:240px}
+.tabs{display:none}
 
-.wb figure.clip{width:100%;box-sizing:border-box;margin:24px 0 0;padding:24px;border-radius:var(--r-lg,20px);background:var(--sf)}
-.wb figure.clip figcaption{margin-top:12px;font-size:12px;line-height:16px;color:var(--faint)}
-.wb:not(.light) .snv .n-scr{filter:brightness(.92)}
-.snv{width:100%;container-type:inline-size;text-align:left;color:#111;font-family:Inter,'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;--nv:#16203f;--na:#2c3a6b;--nt:#e3e7f1;--nm:#9aa3bd;--ln:#e7e7e7;--mu:#6b6b6b;--y:#ffc21a;--io:cubic-bezier(.65,0,.35,1)}
-.snv *{box-sizing:border-box}
-.snv .n-st{font-size:calc(100cqw / 60);line-height:1.35;display:flex;gap:1.6em;align-items:flex-start;justify-content:center}
-.snv svg{width:1.45em;height:1.45em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.snv .n-cap{font-size:1.05em;font-weight:600;color:var(--ink,#111);margin-bottom:.8em;display:flex;gap:.6em;align-items:baseline}
-.snv .n-cap small{font-weight:400;color:var(--faint,#737373);font-size:.9em}
-.snv .n-col{display:flex;flex-direction:column}
-/* old light menu */
-.snv .n-old{width:15em;background:#f8f8f8;border:.1em solid var(--ln);border-radius:1em;padding:.8em .6em;display:flex;flex-direction:column;gap:.05em;font-size:1em}
-.snv .n-old .r{display:flex;align-items:center;gap:.7em;height:2.15em;padding:0 .6em 0 1.6em;color:#333;border-radius:.5em;white-space:nowrap}
-.snv .n-old .r.top{padding-left:.6em}
-.snv .n-old .r.on{background:#fbf6dc;color:#7a5a00;font-weight:600}
-.snv .n-old .g{display:flex;align-items:center;gap:.4em;height:2.1em;padding:0 .4em;color:#6b6b6b;margin-top:.3em}
-.snv .n-old .hr{height:.1em;background:#e2e2e2;margin:.4em .4em}
-.snv .n-old .bd{margin-left:auto;min-width:1.5em;height:1.5em;border-radius:1em;background:#d32f2f;color:#fff;font-size:.8em;display:grid;place-items:center;padding:0 .4em}
-.snv .n-old .nw{margin-left:auto;background:#a7dbb7;color:#14532d;font-size:.75em;font-weight:700;border-radius:.4em;padding:.1em .4em}
-.snv .n-cnt{margin-top:.7em;font-size:.95em;color:var(--faint,#737373)}
-.snv .n-cnt b{color:var(--ink,#111);font-weight:600}
-/* navy menu */
-.snv .n-nav{background:var(--nv);border-radius:1em;padding:.9em .6em;display:flex;flex-direction:column;gap:.15em;color:var(--nt);font-size:1em;height:30em}
-.snv .n-nav.w{width:15em}.snv .n-nav.c{width:4.2em;align-items:stretch}
-.snv .n-logo{display:flex;align-items:center;gap:.6em;padding:.1em .4em .9em;color:#fff;font-weight:800;letter-spacing:.06em;font-size:.95em}
-.snv .n-logo i{width:1.8em;height:1.8em;border-radius:.45em;background:var(--y);color:var(--nv);display:grid;place-items:center;font-style:normal;font-size:.9em}
-.snv .n-logo .t{margin-left:auto;color:var(--nm)}
-.snv .n-nav.c .n-logo{justify-content:center;padding:.1em 0 .9em}
-.snv .n-pj{display:flex;align-items:center;gap:.6em;padding:.55em .6em;margin-bottom:.8em;border-radius:.6em;background:rgba(255,255,255,.07);color:#fff;font-size:.95em;white-space:nowrap}
-.snv .n-pj i{width:1.8em;height:1.8em;border-radius:.4em;background:#3d4c80;display:grid;place-items:center;font-style:normal;font-size:.75em;font-weight:600;flex:none}
-.snv .n-pj span:last-child{margin-left:auto;color:var(--nm)}
-.snv .n-nav.c .n-pj{justify-content:center;background:none;padding:0;margin-bottom:.9em}
-.snv .n-it{position:relative;display:flex;align-items:center;gap:.75em;height:2.5em;padding:0 .7em;border-radius:.6em;white-space:nowrap}
-.snv .n-it.on{background:var(--na);color:#fff;font-weight:600}
-.snv .n-nav.c .n-it{justify-content:center;padding:0}
-.snv .n-sp{flex:1}
-.snv .n-bt{border-top:.1em solid rgba(255,255,255,.12);padding-top:.5em}
-.snv .n-ct{position:absolute;top:.25em;right:.35em;min-width:1.35em;height:1.35em;border-radius:1em;background:#d32f2f;color:#fff;font-size:.7em;font-weight:700;display:grid;place-items:center;padding:0 .3em}
-.snv .n-tip{position:absolute;left:3.9em;top:50%;transform:translateY(-50%);background:#0a0a0a;color:#fff;font-size:.9em;padding:.3em .6em;border-radius:.4em;white-space:nowrap;opacity:0;box-shadow:0 .5em 1.2em -.4em rgba(0,0,0,.5);z-index:2}
-.snv .n-arr{align-self:center;color:var(--faint,#737373);font-size:2em}
-/* app window */
-.snv .n-app{display:flex;width:100%;height:30em;border-radius:1em;overflow:hidden;border:.1em solid var(--ln);background:#fff}
-.snv .n-app .n-nav{border-radius:0;height:auto}
-.snv .n-pg{flex:1;min-width:0;padding:1.6em 1.8em;display:flex;flex-direction:column;gap:1em}
-.snv .n-pg h5{margin:0;font-size:1.6em;font-weight:600;letter-spacing:-.02em;color:#111}
-.snv .n-tabs{position:relative;display:flex;gap:2em;border-bottom:.1em solid var(--ln);font-size:1.05em}
-.snv .n-tabs span{padding-bottom:.7em;color:var(--mu)}
-.snv .n-tabs u{position:absolute;bottom:-.1em;left:0;height:.2em;background:#111;width:5.4em;text-decoration:none;animation:ntab 8s var(--io) infinite}
-.snv .n-tabs span.a{animation:nta 8s var(--io) infinite;color:#111}
-.snv .n-tabs span.b{animation:ntb 8s var(--io) infinite}
-.snv .n-pn{position:relative;flex:1}
-.snv .n-pn>div{position:absolute;inset:0;display:flex;flex-direction:column}
-.snv .n-pn>div:nth-child(1){animation:np1 8s var(--io) infinite}
-.snv .n-pn>div:nth-child(2){opacity:0;animation:np2 8s var(--io) infinite}
-.snv .n-tr{display:grid;grid-template-columns:5em 1fr 6em 6em;gap:.8em;align-items:center;height:2.6em;border-bottom:.1em solid #f0f0f0;font-size:1em;color:#222}
-.snv .n-tr.h{color:var(--mu);font-size:.9em;height:2.2em}
-.snv .n-tr .m{font-family:'Geist Mono',ui-monospace,monospace;color:var(--mu);font-size:.9em}
-.snv .n-pl{display:inline-flex;align-items:center;height:1.8em;padding:0 .7em;border-radius:1em;font-size:.85em;font-weight:500;border:.1em solid;justify-self:start;white-space:nowrap}
-.snv .n-ok{color:#15803d;background:#ecfdf3;border-color:#bbf7d0}.snv .n-nc{color:#c2410c;background:#fff7ed;border-color:#fed7aa}.snv .n-dr{color:#6b6b6b;background:#fff;border-color:var(--ln)}
-.snv .n-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.8em}
-.snv .n-cards div{height:6.5em;min-width:0;border:.1em solid var(--ln);border-radius:.8em;padding:.7em;display:flex;flex-direction:column;justify-content:flex-end;font-size:.95em;color:#222;background:linear-gradient(#f6f6f6 0 55%,#fff 55%)}
-.snv .n-cards div small{color:var(--mu);font-size:.85em}
-/* collapsed hover cycle */
-.snv .n-cy .n-it .n-tip{animation:ntip 12s var(--io) infinite}
-.snv .n-cy .n-it.nh1 .n-tip{animation-delay:0s}.snv .n-cy .n-it.nh2 .n-tip{animation-delay:-9s}.snv .n-cy .n-it.nh3 .n-tip{animation-delay:-6s}.snv .n-cy .n-it.nh4 .n-tip{animation-delay:-3s}
-.snv .n-cy .n-it.nh1,.snv .n-cy .n-it.nh2,.snv .n-cy .n-it.nh3,.snv .n-cy .n-it.nh4{animation:nhov 12s var(--io) infinite}
-.snv .n-cy .n-it.nh2{animation-delay:-9s}.snv .n-cy .n-it.nh3{animation-delay:-6s}.snv .n-cy .n-it.nh4{animation-delay:-3s}
-.snv .n-cy .n-it.nh1{animation-delay:0s}
-/* project menu highlight walk */
-.snv .n-walk .n-it.wk{animation:nwalk 10s var(--io) infinite}
-.snv .n-walk .n-it.wk:nth-of-type(1){animation-delay:0s}
-@keyframes ntab{0%,42%{transform:translateX(0);width:5.4em}50%,92%{transform:translateX(7.6em);width:4em}100%{transform:translateX(0);width:5.4em}}
-@keyframes nta{0%,42%{color:#111}50%,92%{color:#6b6b6b}100%{color:#111}}
-@keyframes ntb{0%,42%{color:#6b6b6b}50%,92%{color:#111}100%{color:#6b6b6b}}
-@keyframes np1{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
-@keyframes np2{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-@keyframes ntip{0%,3%{opacity:0;transform:translate(-.4em,-50%)}6%,22%{opacity:1;transform:translate(0,-50%)}25%,100%{opacity:0;transform:translate(-.4em,-50%)}}
-@keyframes nhov{0%,3%{background:transparent}6%,22%{background:rgba(255,255,255,.1)}25%,100%{background:transparent}}
-@media (prefers-reduced-motion:reduce){.snv *{animation:none!important}.snv .n-cy .n-it.nh2 .n-tip{opacity:1}}
+/* ---------- Sidebar ---------- */
+.name{margin-top:24px;font-size:18px;line-height:26px;font-weight:600}
+.tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
+.now{margin-top:12px;font-size:15px;line-height:24px}
+.nav{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.nl{position:relative;display:inline-block;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
+.nl:hover,.nl:focus-visible{color:var(--text)}
+.nl.on{color:var(--text);font-weight:500}
 
-.wb figure.sxs{padding:0;background:none}
-.wb figure.sxs img{display:block;width:100%;height:auto;max-width:none;border:0;border-radius:var(--r-lg,20px)}
-.wb.light figure.sxs .sx-d,.wb:not(.light) figure.sxs .sx-l{display:none}
-.wb:not(.light) figure.sxs img{filter:brightness(.96)}
-@media (min-width:1240px){.wb figure.sxs{width:860px;max-width:none;margin-left:calc(50% - 430px)}}
-.wb figure.sxs{position:relative;z-index:1;margin-top:0;padding-top:24px;background:var(--bg)}
-.wb figure.sxs figcaption{margin-top:0;padding-top:12px}
-@media (hover:none),(max-width:600px){.wb .hvo{display:none}}.wb footer a{white-space:nowrap}@media (max-width:480px){.wb .hbar{padding:0 16px;gap:8px}.wb .hr{gap:10px}.wb .hr a{letter-spacing:0.02em}.wb .hn{overflow:hidden;text-overflow:ellipsis}}@media (max-width:400px){.wb .hr{gap:8px}.wb .hr a{letter-spacing:0}}.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}.wb .capx{margin-top:8px}@media (max-width:480px){.wb .clk{display:none}.wb .hl b,.wb .hn{white-space:nowrap}}.wb .shot img{display:block;width:100%;height:auto;border-radius:var(--r-md);border:0.5px solid var(--line);background:var(--sf)}.wb .shot.phones{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}.wb .shot.phones img{border-radius:var(--r-lg)}@media (max-width:600px){.wb .shot.phones{gap:8px}.wb .shot.phones img{border-radius:var(--r-md)}}</style>
+.status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+.sub{margin-top:12px;font-size:14px;line-height:22px;color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;height:36px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:500;transition:opacity .15s var(--ease)}
+.btn:hover{opacity:.86}
+.social{display:flex;margin-top:12px;margin-left:-11px}
+.ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;color:var(--text-2);transition:background .15s var(--ease),color .15s var(--ease)}
+.ico svg{width:18px;height:18px;fill:currentColor}
+.ico:hover{background:var(--hover);color:var(--text)}
+.ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border-radius:4px;background:var(--inverse);color:var(--on-inverse);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.ico:hover::after,.ico:focus-visible::after{opacity:1}
+
+/* ---------- Top row: theme button, then the clock ---------- */
+.toprow{display:flex;align-items:center}
+.pbar{display:none}
+/* one big card per case study; small grey group label above each group's first card */
+.hg+.hg{margin-top:72px}
+.hg .hero+.hero{margin-top:48px}
+.glab+.hero{margin-top:0}
+.glab{margin-bottom:12px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-2)}
+
+.tools{display:flex;align-items:center;gap:8px;margin-left:-11px;position:relative}
+.clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
+.tbtn:hover{background:var(--hover)}
+.tbtn:focus-visible{outline-offset:0;border-radius:8px}
+.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tbtn svg .half{fill:currentColor;stroke:none}
+
+/* ---------- Groups ---------- */
+.group+.group{margin-top:64px}
+.group h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
+.gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
+.hero{display:block;margin-top:20px}
+.media{position:relative;aspect-ratio:680/425;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.media picture.il,[data-theme=dark] .media picture.id{display:contents}
+[data-theme=dark] .media picture.il{display:none}
+a.hero:hover .media img{transform:scale(1.012)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start;margin-top:20px}
+.cap .r,.cap .soon{grid-column:1/-1}
+.t{display:block;font-size:16px;line-height:24px;font-weight:500}
+.r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
+.meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
+a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
+.rows{margin-top:24px}
+.rows li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:20px;padding:16px 0}
+.thumb{flex:none;width:128px;height:80px;border-radius:8px;overflow:hidden}
+.thumb img{width:100%;height:100%}
+.txt{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
+.txt .t{font-size:16px;line-height:24px;grid-column:1}
+.txt .r{margin-top:2px;font-size:14px;line-height:21px;grid-column:1}
+.txt .meta{grid-column:2;grid-row:1/span 2}
+.arr{flex:none;width:16px;height:16px;fill:none;stroke:var(--text-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease),stroke .2s var(--ease)}
+a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
+.row .soon{margin-top:0;flex:none}
+
+/* ---------- Quote + footer ---------- */
+.quote{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.quote blockquote p{font-size:20px;line-height:30px;font-weight:500}
+.quote figcaption{margin-top:16px;font-size:13px;line-height:20px;color:var(--text-2)}
+.more{display:inline-block;margin-top:16px;font-size:14px;line-height:20px;font-weight:500}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.foot{display:none}
+.foot-contact{display:none}
+.fine{font-size:13px;line-height:20px;color:var(--text-2)}
+.fine a:hover{color:var(--text)}
+
+/* ---------- Short desktop screens: sidebar scrolls with the page instead of being cut off ---------- */
+@media (min-width:861px) and (max-height:700px){.side{position:static;height:auto;min-height:0;max-height:none}.bottom{margin-top:48px}}
+
+/* ---------- Narrower desktop ---------- */
+@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(100vh - 112px)}}
+
+/* ---------- Phone and tablet: one column, sticky text tabs ---------- */
+
+/* ---------- About (Figma "About · Final") ---------- */
+.lead{font-size:15px;line-height:24px;color:var(--text)}
+.ap{margin-top:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.lead+.ap{margin-top:16px}
+.ap+.xh{margin-top:56px}
+.tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.tl:hover{text-decoration-thickness:2px}
+.xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
+.job{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
+.jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
+.jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
+.jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
+.before{margin-top:16px;font-size:14px;line-height:22px;color:var(--text-2)}
+.before+.xh{margin-top:56px}
+.tm{margin:0;padding:15px 0 16px;border-top:1px solid var(--line)}
+.tm blockquote{margin:0}
+.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
+.tm figcaption{margin-top:8px;font-size:14px;line-height:22px;color:var(--text-2)}
+.tmall{display:inline-block;margin-top:8px;font-size:14px;line-height:22px;color:var(--text)}
+.tmall:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Resume (Figma "Resume · Final") ---------- */
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rupd{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2)}
+.rtop+.xh{margin-top:48px}
+.btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
+.btn2:hover{background:var(--hover)}
+.rrow{display:flex;align-items:flex-start;gap:16px;padding:15px 0 16px;border-top:1px solid var(--line);font-weight:400}
+.rrow dd{margin:0}
+.rrows{margin:0;padding:0}
+.rjob .rrow{padding-bottom:0}
+.rjob+.rjob{margin-top:32px}
+.rsub,.rbl,.rcs{padding-left:216px}
+.rsub{padding-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}
+.rbl{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.rbl li{position:relative;padding-left:16px;font-size:15px;line-height:24px;color:var(--text-2)}
+.rbl li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-2)}
+.rbl strong{font-weight:500;color:var(--text)}
+.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px;padding-top:12px;font-size:14px;line-height:20px}
+.rcs a:hover{text-decoration:underline;text-underline-offset:4px}
+.rcs .nolk{color:var(--text-2)}
+@media (max-width:860px){
+  html{scroll-padding-top:64px}
+  .wrap{display:block;padding:40px 0 48px}
+  .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
+  .now,.nav,.bottom{display:none}
+  .pbar{display:block;position:sticky;top:0;z-index:10;margin:26px -24px 24px;background:var(--bg)}
+  .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
+  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
+  .pnav a.on{color:var(--text);font-weight:500}
+  .name{font-weight:500;margin-top:20px;font-size:16px;line-height:24px}
+  .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
+  .tabs{display:block;border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;font-size:13px;line-height:20px;color:var(--text-2);white-space:nowrap}
+  .tabs a[aria-current]{color:var(--text);font-weight:500}
+  .content{padding:0 24px}
+  .group+.group{margin-top:56px}
+  .gd{line-height:21px}
+  .media{border-radius:8px}
+  .hg+.hg{margin-top:56px}
+  .cap{margin-top:12px;column-gap:16px;align-items:center}
+  .t{font-size:16px;line-height:24px}
+  .r{margin-top:2px;font-size:14px;line-height:21px}
+  .hg .hero+.hero{margin-top:40px}
+  .foot{display:block}
+  .rows{margin-top:20px}
+  .row{gap:16px;padding:16px 0}
+  .thumb{width:96px;height:60px;border-radius:6px}
+  .txt{display:block}
+  .txt .t{font-size:16px;line-height:24px}
+  .txt .r{font-size:15px;line-height:21px}
+  .txt .meta{display:block;margin-top:4px}
+  .row .soon{display:none}
+  .quote blockquote p{font-size:20px;line-height:28px}
+  .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+  .foot-contact{display:block;margin-bottom:24px}
+  .foot-contact .status{font-size:14px;line-height:20px}
+  .foot-contact .sub{font-size:13px;line-height:20px}
+  .xh{margin-top:56px}
+  .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .jn{width:auto;flex:1 1 auto}
+  .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
+  .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
+  .rsub,.rbl,.rcs{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
+.cs-open,.cs-open body{overflow:hidden}
+.cs-layer{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cs-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cs-sheet:focus{outline:none}
+.cs-sheet{position:relative;width:min(1160px,calc(100% - 80px));margin:40px auto;background:var(--bg);border-radius:16px;overflow:clip}
+.cs-head{position:sticky;top:0;z-index:2;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.cs-ht{font-size:15px;line-height:24px;color:var(--text-2)}
+.cs-ht b{font-weight:500;color:var(--text)}
+.cs-close{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--text);transition:background .15s var(--ease)}
+.cs-close:hover{background:var(--hover)}
+.cs-close:focus-visible{border-radius:20px;outline-offset:0}
+.cs-in{max-width:1160px;margin:0 auto;padding:56px 100px}
+.cs-title{font-size:32px;line-height:40px;font-weight:500;letter-spacing:0}
+.cs-lead{margin-top:24px;font-size:15px;line-height:24px}
+.cs-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.cs-fact{border-top:1px solid var(--line);padding-top:16px}
+.cs-fact dt{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-fact dd{margin:8px 0 0;font-size:15px;line-height:24px}
+.cs-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-stage{margin-top:24px}
+.cs-pic+.cs-pic{margin-top:40px}
+.cs-pic img{width:100%}
+.cs-pic figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-sec{margin-top:72px}
+.cs-eb{font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-h{margin-top:12px;font-size:20px;line-height:28px;font-weight:500}
+.cs-body{margin-top:12px}
+.cs-body p{font-size:15px;line-height:24px}
+.cs-body p+p{margin-top:12px}
+.cs-body b{font-weight:600}
+.cs-beyond{margin-top:24px;font-size:15px;line-height:24px}
+.cs-bh{font-weight:500;margin-bottom:8px}
+.cs-beyond p:not(.cs-bh)+p{margin-top:12px}
+.cs-next{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;color:var(--text-2)}
+.cs-next a{font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
+.cs-next a:hover{text-decoration:underline;text-underline-offset:4px}
+.cs-layer{animation:cs-in .2s var(--ease)}
+.cs-layer .cs-sheet{animation:cs-up .28s var(--ease)}
+@keyframes cs-in{from{opacity:0}}
+@keyframes cs-up{from{transform:translateY(24px)}}
+@media (max-width:1120px){.cs-in{padding:48px 56px}}
+@media (max-width:860px){
+  .cs-sheet{width:100%;margin:16px 0 0;border-radius:16px 16px 0 0;min-height:calc(100% - 16px)}
+  .cs-head{height:56px;padding:0 8px 0 20px}
+  .cs-in{padding:32px 20px 40px}
+  .cs-title{font-size:26px;line-height:32px}
+  .cs-facts{grid-template-columns:1fr;row-gap:16px}
+  .cs-sec{margin-top:56px}
+  .cs-next{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
+
+/* the 8 sheets built from the Figma dumps: gaps come from Figma (classes gN) */
+.cs-flat>*{margin-top:0}
+.cs-flat>.g8{margin-top:8px}.cs-flat>.g12{margin-top:12px}.cs-flat>.g24{margin-top:24px}.cs-flat>.g48{margin-top:48px}.cs-flat>.g72{margin-top:72px}.cs-flat>.g144{margin-top:144px}
+.cs-flat .w5{font-weight:500}.cs-flat .w6{font-weight:600}
+.cs-flat .cs-title .w5,.cs-flat .cs-h .w5{font-weight:inherit}
+.cs-p{font-size:15px;line-height:24px}
+.cs-next{border-top:1px solid var(--line)}
+.cs-os{display:flex;align-items:center;gap:16px;height:40px}
+.cs-seg{display:flex;gap:4px;padding:4px;margin:-2px 0;border:1px solid var(--line);background:var(--subtle);border-radius:999px;flex:none}
+.cs-seg button{font:500 14px/20px var(--font);padding:6px 16px;border:1px solid transparent;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;transition:color .15s var(--ease)}
+.cs-seg button:hover{color:var(--text)}
+.cs-seg button[aria-pressed=true]{background:var(--bg);border-color:var(--line-strong);color:var(--text)}
+.cs-seg button:focus-visible{outline:1px solid var(--focus);outline-offset:1px}
+.cs-os p{font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-flat[data-os=android] img.ios,.cs-flat[data-os=ios] img.and{display:none}
+.cs-quote{margin-left:0;margin-right:0;padding-left:24px;border-left:2px solid var(--text)}
+.cs-quote blockquote{margin:0;font-size:22px;line-height:34px}
+.cs-quote figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
+.cs-more details{border-bottom:1px solid var(--line)}
+.cs-more details:first-child{border-top:1px solid var(--line)}
+.cs-more summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer}
+.cs-more summary::-webkit-details-marker{display:none}
+.cs-more summary:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+.cs-rm{display:block;font-size:12px;line-height:16px;color:var(--text-2)}
+.cs-rt{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
+.cs-rl{flex:1;min-width:0}
+.cs-more .cs-chev{flex:none;transition:transform .2s var(--ease)}
+.cs-more details[open] .cs-chev{transform:rotate(180deg)}
+.cs-rb{padding:0 0 24px;font-size:15px;line-height:24px}
+.cs-rb>*+*{margin-top:12px}
+.cs-rb code{font-family:var(--mono);font-size:13px}
+.cs-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.cs-tbl th{text-align:left;font-weight:400;color:var(--text-2);font-size:13px;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
+.cs-tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cs-ul{padding-left:20px}.cs-ul li+li{margin-top:8px}.cs-ul b{font-weight:500}
+@media (max-width:860px){
+.cs-flat>.g72{margin-top:56px}.cs-flat>.g144{margin-top:72px}.cs-flat>.g48{margin-top:40px}
+.cs-os{height:auto;flex-wrap:wrap;row-gap:12px}.cs-seg{margin:0}
+.cs-quote blockquote{font-size:19px;line-height:28px}
+.cs-tbl{font-size:13px}
+}
+</style>
 </head>
 <body>
-<div id="dc-root">
-<div class="wb light">
-<nav class="toc" aria-label="On this page"><a class="tt" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Work</a><a href="#top" class="on" data-dc-click="h1">Overview</a><a href="#problem" class="" data-dc-click="h2">The problem</a><a href="#research" class="" data-dc-click="h3">Research</a><a href="#flow" class="" data-dc-click="h4">The workflow</a><a href="#outcome" class="" data-dc-click="h5">Outcome</a><a href="#next" class="" data-dc-click="h6">What I'd do next</a></nav>
-<div class="frame" id="top">
-<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="num">12:13:34 IST</span></span></div><nav class="hr" aria-label="Main"><a href="/">/Work</a><a href="/resume/">/Resume</a><button class="htog" type="button" data-theme-toggle="" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"></path></svg></button></nav></header>
-<div class="row hero cs1">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">App shell</span></nav>
-<h1 class="h1">App shell: 21 menu rows became 6, and navigation questions stopped</h1>
-<figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-hero-l.webp" alt="The new side menu and what opens from it: the full menu with the company, one project card and six items, the project switcher, the profile menu with the theme switch, the collapsed icon menu with a hover label, notifications, and one menu row in its four states." width="1440" height="900" loading="eager" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-hero-d.webp" alt="" width="1440" height="900" loading="eager" decoding="async"><figcaption>The new menu, built from the Krane Design System. Made-up data.</figcaption></figure>
-<div class="wia" id="what"><p class="eb">What is the side navigation?</p><p class="p ">Krane makes software for construction teams. The side navigation is the menu on the left of every page. It is how people move between Krane's tools: <a class="il" href="/autolog/">AutoLog</a>, materials, submittals (items the architect must approve), the schedule, deliveries and outreach.</p></div>
-<dl class="meta"><div><dt>Role</dt><dd>The only designer, end to end</dd></div><div><dt>Timeline</dt><dd>September 2025</dd></div></dl>
-<p class="nda mi"><em>Krane work is under NDA, so all screens use made-up data. The after screen shows the menu today.</em></p>
-<p class="p ld">I redesigned the side menu that every Krane page starts from.</p>
-<div class="big" role="img" aria-label="One long menu of 21 rows became 6 items: pick the project, then the work."><div class="bx"><span class="bn num">21 rows</span><span class="mi">in one menu</span></div><svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg><div class="bx on"><span class="bn num">6 items</span><span class="mi">pick the project, then the work</span></div><p class="bs ui">No top bar: 64 px more height on every page. In a re-test, the same 3 users found their way.</p></div>
-<dl class="gl"><div><dt>The problem</dt><dd>Krane's side menu had 21 rows: 16 links and 5 group names, plus a top bar. Many options could also be reached from inside the page, so <strong>people had two ways to the same place</strong>.</dd></div><div><dt>What I learned</dt><dd>In user testing with 3 users, people struggled to navigate because <strong>the menu had too many options</strong>.</dd></div><div><dt>What I changed</dt><dd><strong>Two levels:</strong> pick the project first, then the work.</dd></div></dl>
+<a class="skip" href="#main">Skip to work</a>
+<div class="wrap" inert>
+<aside class="side" aria-label="About Sathish">
+  <div class="top">
+    <div class="toprow">
+      <div class="tools">
+        <button class="tbtn" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="half" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+        </button>
+        <p class="clock"><span class="sr">Sathish’s local time, </span><span class="clock-t">--:--</span> IST</p>
+      </div>
+    </div>
+    <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
+    <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
+    <p class="now">Now: designing AI features at Krane</p>
+    <nav class="nav" aria-label="Site">
+<a class="nl on" href="/" aria-current="page">Work</a>
+      <a class="nl" href="/about/">About</a>
+      <a class="nl" href="/resume/">Resume</a>
+    </nav>
+  </div>
+  <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation. I usually reply within 24 hours.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+</aside>
+<main id="main" class="content">
+<div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav></div>
+<section class="hg" id="ai-features" aria-labelledby="h-ai-features">
+<h2 class="glab" id="h-ai-features">AI features</h2>
+<a href="/autolog/" data-sheet class="hero">
+  <div class="media"><picture class="il"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
+  <div class="cap"><h3 class="t">AutoLog</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
+</a>
+<a href="/hanomi/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"><img class="id" src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Hanomi</h3><span class="meta">Hanomi<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">One screen to explain it, more demos booked</p></div>
+</a>
+</section>
+<section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
+<h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
+<a href="/delivery-board/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"><img class="id" src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Delivery Board</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Active users went from 17% to 80%</p></div>
+</a>
+<a href="/custom-columns/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"><img class="id" src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Custom columns</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2024</span><p class="r">Retention of active task users up 25%</p></div>
+</a>
+<a href="/spi/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"><img class="id" src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">SPI Service</h3><span class="meta">SPI Service<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">One ticket to replace four handoffs, in build</p></div>
+</a>
+</section>
+<section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
+<h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
+<a href="/attendance/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"><img class="id" src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Attendance</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Daily active users went from 20% to 55%</p></div>
+</a>
+<a href="/task-updates/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"><img class="id" src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Task updates</h3><span class="meta">Powerplay<span aria-hidden="true"> · </span><span class="sr"> , </span>2023</span><p class="r">Project manager drop-off went from 7% to none</p></div>
+</a>
+</section>
+<section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
+<h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
+<a href="/design-system/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"><img class="id" src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">Design system</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
+</a>
+<a href="/side-navigation/" data-sheet class="hero">
+  <div class="media"><img class="il" src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"><img class="id" src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">App shell</h3><span class="meta">Krane<span aria-hidden="true"> · </span><span class="sr"> , </span>2025</span><p class="r">21 menu rows became 6, questions stopped</p></div>
+</a>
+</section>
+<section class="hg" id="experiments" aria-labelledby="h-experiments">
+<h2 class="glab" id="h-experiments">Experiments</h2>
+<div class="hero nolink">
+  <div class="media"><img class="il" src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"><img class="id" src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></div>
+  <div class="cap"><h3 class="t">AI that shows its work</h3><span class="meta">Experiment<span aria-hidden="true"> · </span><span class="sr"> , </span>2026</span><p class="r">Four patterns for checking an AI answer</p></div>
 </div>
-<div class="story"><section class="cs2" id="problem"><div class="row hd"><span class="ui">The problem</span></div><div class="row csb"><h2 class="h2">Too many options, and the same option in many places</h2><p class="p ">The menu grew one feature at a time. When I took it on, it had:</p><ul class="bl "><li><span><strong>21 rows in one menu:</strong> 16 links and 5 group names, for the company and for each project, all mixed together.</span></li><li><span><strong>Navigation in two places:</strong> the menu on the left, and a top bar with the company and project pickers, language, help, notifications and profile. So "where am I" was split in two, and the bar took 64 px from every page.</span></li><li><span><strong>Two ways to the same place:</strong> many options were in the menu and also inside the page.</span></li><li><span><strong>Deliveries in two places:</strong> "Deliveries" under Material manager, and "Delivery board" on its own.</span></li><li><span><strong>Group names after tools, not work:</strong> "Material manager", "Schedule viewer", "Submittal viewer".</span></li><li><span><strong>Links that don't make sense alone:</strong> "All", "For Submission" and "For Review" only mean something under their group.</span></li><li><span><strong>A collapsed menu that wasn't small:</strong> it still showed every group name as text.</span></li></ul><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-1-l.webp" alt="Before: the old navy menu with 21 rows, and a top bar with the company, project, language, help, notifications and profile. After: one menu holds it all, with the company on top, one project card, six items in two small groups, and notifications, settings and profile at the bottom." width="1240" height="1402" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-1-d.webp" alt="" width="1240" height="1402" loading="lazy" decoding="async"><figcaption>Two places to look became one menu. Made-up data.</figcaption></figure><p class="so"><strong>So people didn't know which way to go.</strong></p><div class="own"><p><strong>My role:</strong> I owned the redesign end to end: the new structure, the names and every state.</p></div></div></section><section class="cs2" id="research"><div class="row hd"><span class="ui">Research</span></div><div class="row csb"><h2 class="h2">What I learned</h2><blockquote class="ins"><strong>In user testing with 3 users, people struggled to navigate because the menu had too many options. They needed guidance on where to go.</strong></blockquote><p class="p ">This is what started the work. In user testing, I saw:</p><ol class="nl"><li><span><strong>Too many options.</strong> People struggled to choose from so many links at once. They said the menu was confusing.</span></li><li><span><strong>Two ways in.</strong> They could reach a page from the menu or from inside the page, and didn't know which to pick.</span></li></ol><p class="so"><strong>So people needed fewer choices at each step, and one place for each option.</strong></p></div></section><section class="cs2" id="flow"><div class="row hd"><span class="ui">The workflow</span></div><div class="row csb"><h2 class="h2">How people move around Krane</h2><ol class="wf sflow"><li><span class="wfn num" aria-hidden="true">1</span><div class="wfb"><h3 class="wfs">Scan the menu</h3><div class="wfr v1"><span class="wft">Before</span><span>One menu, 21 rows: 16 links and 5 group names</span></div><div class="wfr v2"><span class="wft">After</span><span>6 items in 2 small groups. The project card sits on top, then that project's work</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-5-l.webp" alt="A map from every row of the old menu to where it went in the new one. 21 rows became 6 items in 2 small groups; views moved into their pages and related items were merged." width="1240" height="1007" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-5-d.webp" alt="" width="1240" height="1007" loading="lazy" decoding="async"><figcaption>Where every old menu item went. Made-up data.</figcaption></figure><div class="wfd"><article class="dec " id="d1"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db1" data-dc-click="h7"><span class="dtl"><span class="dlb">Decision</span>Two levels: the project, then the work</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>switching projects is one click on the project card, but seeing all projects still needs the company page.</span></button></h3><div class="dbody" id="db1"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">too many options at once made the menu confusing.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the menu has two levels. First the project: one card at the top opens a switcher, and the company switch lives inside it. Then the work for that project: Autolog, then Materials, Submittals and Outreach under Logs, and Deliveries and Schedule under Site. AI Agent, Notifications and Settings sit at the bottom, with your profile under a line.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">2</span><div class="wfb"><h3 class="wfs">Switch project</h3><div class="wfr v1"><span class="wft">Before</span><span>Company and project pickers in a top bar</span></div><div class="wfr v2"><span class="wft">After</span><span>One project card at the top of the menu, with the company above it</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-4-l.webp" alt="Clicking the project card opens a project switcher beside the menu. Clicking your name opens a sheet with account, language, theme and log out. Both open the same way when the menu is collapsed." width="1240" height="1450" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-4-d.webp" alt="" width="1240" height="1450" loading="lazy" decoding="async"><figcaption>The project card and your name both open beside the menu. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-8-l.webp" alt="Switch company happens inside the same sheet in two steps: pick a company, then pick one of its projects." width="1240" height="860" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-8-d.webp" alt="" width="1240" height="860" loading="lazy" decoding="async"><figcaption>Switch company without leaving the page. Made-up data.</figcaption></figure></div></li><li><span class="wfn num" aria-hidden="true">3</span><div class="wfb"><h3 class="wfs">Check notifications and profile</h3><div class="wfr v1"><span class="wft">Before</span><span>Top bar, far right</span></div><div class="wfr v2"><span class="wft">After</span><span>Bottom of the menu, next to Settings</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-7-l.webp" alt="AI Agent and Notifications open as sheets beside the menu. Unread notifications are bold, with grey times and no red badges." width="1240" height="842" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-7-d.webp" alt="" width="1240" height="842" loading="lazy" decoding="async"><figcaption>Updates and AI open the same way. Made-up data.</figcaption></figure></div></li><li><span class="wfn num" aria-hidden="true">4</span><div class="wfb"><h3 class="wfs">Know where you are</h3><div class="wfr v1"><span class="wft">Before</span><span>Look at the top bar and at the menu</span></div><div class="wfr v2"><span class="wft">After</span><span>Look at the menu only</span></div><div class="wfd"><article class="dec " id="d6"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db6" data-dc-click="h8"><span class="dtl"><span class="dlb">Decision</span>No top bar: "where am I" lives in the menu</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>the menu holds more, so it has to stay quiet: one grey for icons and counts, no red badges, no shadows.</span></button></h3><div class="dbody" id="db6"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">people had to look in two places, the menu and the top bar, to know where they were.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the company sits at the top of the menu, the project is one card under it, then the work. AI Agent, Notifications and Settings sit at the bottom, then your profile. Help is a small button at the bottom right of the page.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">5</span><div class="wfb"><h3 class="wfs">Pick a way in</h3><div class="wfr v1"><span class="wft">Before</span><span>The same option in the menu and in the page, and two links for deliveries</span></div><div class="wfr v2"><span class="wft">After</span><span>One place for each option, and one "Deliveries" link</span></div><div class="wfd"><article class="dec " id="d2"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db2" data-dc-click="h9"><span class="dtl"><span class="dlb">Decision</span>One place for each option</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>some options moved, so people used to the old menu had to learn where they are.</span></button></h3><div class="dbody" id="db2"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">people had two ways to the same page, and didn't know which to pick.</div></div><div class="dr"><span class="dk">So</span><div class="dv">each option lives in one place. "Deliveries" and "Delivery board" were two links; now there is one "Deliveries" link, and the board is a view inside it. Later, the <a class="il" href="/delivery-board/" target="_blank">Delivery Board</a> work turned the two pages behind it into one page.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">6</span><div class="wfb"><h3 class="wfs">Read a name</h3><div class="wfr v1"><span class="wft">Before</span><span>Tool names, like "Submittal viewer" &gt; "For Review"</span></div><div class="wfr v2"><span class="wft">After</span><span>One word for the work</span></div><div class="wfd"><article class="dec " id="d4"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db4" data-dc-click="h10"><span class="dtl"><span class="dlb">Decision</span>Name it by the work</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>the old names were gone, so long-time users had to learn new ones.</span></button></h3><div class="dbody" id="db4"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">too many options, and tool names ("manager", "viewer") added more to read.</div></div><div class="dr"><span class="dk">So</span><div class="dv">one plain word per link: Materials, Submittals, Schedule, Deliveries. Outreach emails people to collect details about materials and submittals.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">7</span><div class="wfb"><h3 class="wfs">Collapse the menu</h3><div class="wfr v1"><span class="wft">Before</span><span>Icons, plus group names still shown as text</span></div><div class="wfr v2"><span class="wft">After</span><span>Icons only. The name shows on hover. A toggle at the top of the menu opens and closes it</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-3-l.webp" alt="The expanded menu next to the collapsed one. Collapsed shows icons only, the name shows on hover, and the table gains 180 pixels." width="1240" height="1129" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-3-d.webp" alt="" width="1240" height="1129" loading="lazy" decoding="async"><figcaption>Collapse for more room. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-9-l.webp" alt="On a tablet the menu starts closed and the page uses the full width. Tapping the menu button opens the same menu as a drawer over the page." width="1240" height="790" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-9-d.webp" alt="" width="1240" height="790" loading="lazy" decoding="async"><figcaption>Same menu on tablet. Made-up data.</figcaption></figure><div class="wfd"><article class="dec " id="d5"><h3 class="h3"><button class="dhd" aria-expanded="false" aria-controls="db5" data-dc-click="h11"><span class="dtl"><span class="dlb">Decision</span>A real collapsed state</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"></path><path class="cu" d="m18 15-6-6-6 6"></path></svg><span class="dto"><span class="dtk">Trade-off</span>icons alone are harder to read, so people hover to see the name.</span></button></h3><div class="dbody" id="db5"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the old collapsed menu still showed group names as text, so it saved little space.</div></div><div class="dr"><span class="dk">So</span><div class="dv">collapsed shows icons only, and the name shows on hover. Counts are plain grey text. The collapse toggle sits at the top of the menu. The selected page gets a lighter fill and a thin line, in light and dark. Built with the <a class="il" href="/design-system/">Krane Design System</a> while it was being made, so it uses the same tokens and states as every other screen.</div></div></div></div></article></div></div></li></ol><p class="so"><strong>Each step asks for one choice, and each option has one home.</strong></p><h3 class="h3n">The details</h3><p class="p">States, themes and edge cases, designed with the menu, not after it.</p><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-6-l.webp" alt="One menu row in four states, default, hover, selected and focus, in light and dark, with its sizes: 32 high, 12 px padding, 16 px icon, 8 px gap." width="1240" height="660" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-6-d.webp" alt="" width="1240" height="660" loading="lazy" decoding="async"><figcaption>One row, four states.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-2-l.webp" alt="The same menu in the light theme and the dark theme, side by side." width="1240" height="1146" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-2-d.webp" alt="" width="1240" height="1146" loading="lazy" decoding="async"><figcaption>Same menu, two themes. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-10-l.webp" alt="Edge cases: a long project name cut with an ellipsis, a search across 40 projects, and a page you cannot open that explains why and lets you ask for access." width="1240" height="1462" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-10-d.webp" alt="" width="1240" height="1462" loading="lazy" decoding="async"><figcaption>Edge cases, designed up front. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-full-l.webp" alt="The full Materials page with the new menu: no top bar, the company and project at the top of the menu, and the table starting right under the page title." width="1440" height="900" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-full-d.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><figcaption>The full page with the new menu. Made-up data.</figcaption></figure></div></section><section class="cs2" id="outcome"><div class="row hd"><span class="ui">Outcome</span></div><div class="row csb"><h2 class="h2">Users can take one decision at a time</h2><ul class="bl oc2"><li><span><strong>21 rows became 6 items,</strong> with two small group labels instead of five.</span></li><li><span><strong>I showed the new design to the same 3 users from the testing.</strong> All 3 found their way with no issues. They said they can now take one decision at a time.</span></li><li><span><strong>Fewer wrong turns:</strong> after the new menu launched, PostHog showed far fewer people opening a page, going back, and trying another one. That suggested people were finding the right destination more easily. One user summed up the change: “Wow, I feel relaxed and relieved now.”</span></li><li><span><strong>Support stopped getting navigation questions.</strong> With fewer options, people picked the right one on their own.</span></li><li><span><strong>One place to look:</strong> company, project, notifications and profile all live in the menu.</span></li><li><span><strong>More room for the work:</strong> with no top bar, every page gets 64 px more height.</span></li><li><span><strong>Deliveries has one link, not two.</strong></span></li><li><span><strong>The menu is built on the design system,</strong> like every new screen.</span></li></ul><div class="nxs" id="next"><p class="eb">What I'd do next</p><h3 class="h3n">Put numbers on it</h3><ul class="bl "><li><span><strong>Measure how people find pages,</strong> for example clicks before they reach the right page, to back up what users showed in testing.</span></li></ul></div></div></section></div>
-<a class="row nx" href="/spi/"><span class="eb">Next case study</span><span class="nxt">SPI Service<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
-<div class="row cta" id="contact"><div class="ctl2"><span class="mi qlb">Get in touch</span><h2 class="cth">Hiring a product designer?</h2><p class="ui mu">Tell me about the product and the problem. I usually reply within 24 hours.</p><a class="ui rec" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank">9 recommendations on LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg></a></div><div class="btns"><button class="btn" data-dc-click="h12"><svg viewBox="0 0 24 24"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy email</button></div></div>
-<footer><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank">LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg></a><a href="/resume/">Resume</a></span></footer>
+</section><figure class="quote">
+  <blockquote><p>“Any team building complex B2B or AI products would be lucky to have him.”</p></blockquote>
+  <figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption>
+  <a class="more" href="/about/#teammates">More from teammates on About<span aria-hidden="true"> →</span></a>
+</figure>
+<footer class="foot">
+  <div class="foot-contact"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation. I usually reply within 24 hours.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+  <p class="fine"><a href="/resume/">Resume</a></p>
+</footer>
+</main>
+</div>
+<div class="cs-layer" id="cs-layer" data-cs="side-navigation" data-title="App shell case study · Sathish Udhayakumar">
+<div class="cs-scrim" aria-hidden="true"></div>
+<div class="cs-sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+<header class="cs-head"><p class="cs-ht"><b>App shell</b> · Krane</p>
+<a class="cs-close" href="/" data-cs-close aria-label="Close case study"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header>
+<article class="cs-in cs-flat">
+<h1 class="cs-title" id="cs-title">App shell: 21 menu rows became 6, and navigation questions stopped</h1>
+<p class="cs-lead g24">Krane makes software for construction teams. The side menu is how people move between its tools. It had grown to 21 rows plus a top bar, so I redesigned it: pick the project first, then the work.</p>
+<dl class="cs-facts g24"><div class="cs-fact"><dt>Role</dt><dd>The only designer, end to end</dd></div><div class="cs-fact"><dt>Timeline</dt><dd>September 2025</dd></div><div class="cs-fact"><dt>Team</dt><dd>1 PM and 1 engineer</dd></div></dl>
+<p class="cs-note g24">Krane work is under NDA, so names and numbers in the screens are changed.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-hero-l.webp" width="960" height="574" alt="App shell: the main screens at a glance" loading="eager" decoding="async"><img class="id" src="/side-navigation/img/s-hero-d.webp" width="960" height="574" alt="App shell: the main screens at a glance" loading="lazy" decoding="async"></figure>
+<p class="cs-eb g72">The problem</p>
+<h2 class="cs-h g12">Too many options, in two places</h2>
+<p class="cs-p g12">The menu grew one feature at a time. When I took it on, it had 21 rows: 16 links and 5 group names, for the company and each project, all mixed together.</p>
+<p class="cs-p g12">A top bar held the company and project pickers, language, help, notifications and profile. So “where am I” was split in two, and the bar took 64 px from every page.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-problem-l.webp" width="960" height="1452" alt="Before: 21 rows and a top bar. After: one menu holds it all, and the page gets 64 px more height." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-problem-d.webp" width="960" height="1452" alt="Before: 21 rows and a top bar. After: one menu holds it all, and the page gets 64 px more height." loading="lazy" decoding="async"><figcaption>Before: 21 rows and a top bar. After: one menu holds it all, and the page gets 64 px more height.</figcaption></figure>
+<p class="cs-eb g72">Research</p>
+<h2 class="cs-h g12">People didn’t know which way to go</h2>
+<p class="cs-p g12">In user testing with 3 users, people struggled to choose from so many links at once, and said the menu was confusing. Many pages could also be opened from inside another page, so they didn’t know which way to pick.</p>
+<p class="cs-p g12">So the menu needed fewer choices at each step, and one place for each option.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-research-l.webp" width="960" height="148" alt="What testing showed, counted from the old screens." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-research-d.webp" width="960" height="148" alt="What testing showed, counted from the old screens." loading="lazy" decoding="async"><figcaption>What testing showed, counted from the old screens.</figcaption></figure>
+<p class="cs-eb g72">Two levels</p>
+<h2 class="cs-h g12">Pick the project, then the work</h2>
+<p class="cs-p g12">One project card sits at the top of the menu and opens a switcher. Changing company happens inside it, in two steps. Under the card is that project’s work: AutoLog, then Materials, Submittals and Outreach under Logs, and Deliveries and Schedule under Site.</p>
+<p class="cs-p g12"><b class="w5">Trade-off:</b> switching projects is one click, but seeing all projects still needs the company page.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-levels-l.webp" width="960" height="901" alt="The project card opens the switcher, and your name opens your profile, in both menu sizes." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-levels-d.webp" width="960" height="901" alt="The project card opens the switcher, and your name opens your profile, in both menu sizes." loading="lazy" decoding="async"><figcaption>The project card opens the switcher, and your name opens your profile, in both menu sizes.</figcaption></figure>
+<p class="cs-eb g72">One place to look</p>
+<h2 class="cs-h g12">No top bar</h2>
+<p class="cs-p g12">Everything the top bar held moved into the menu. AI Agent, Notifications and Settings sit at the bottom, then your profile. Help is a small button at the bottom right of the page. Every page gets 64 px more height.</p>
+<p class="cs-p g12"><b class="w5">Trade-off:</b> the menu now holds more, so it stays quiet: one gray for icons and counts, no red badges, no shadows.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-oneplace-l.webp" width="960" height="429" alt="AI Agent and Notifications open beside the menu in the same way." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-oneplace-d.webp" width="960" height="429" alt="AI Agent and Notifications open beside the menu in the same way." loading="lazy" decoding="async"><figcaption>AI Agent and Notifications open beside the menu in the same way.</figcaption></figure>
+<p class="cs-eb g72">One home per option</p>
+<h2 class="cs-h g12">21 rows became 6 items</h2>
+<p class="cs-p g12">Each option now lives in one place. “Deliveries” and “Delivery board” became one Deliveries link, with Area Map and Reservation inside it.</p>
+<p class="cs-p g12">Tool names like “Material manager” and “Submittal viewer” became one plain word for the work. Long-time users had to learn the new names, but there are far fewer of them.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-map-l.webp" width="960" height="677" alt="Where every old menu row went. The 5 group names became 2 small labels, Logs and Site." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-map-d.webp" width="960" height="677" alt="Where every old menu row went. The 5 group names became 2 small labels, Logs and Site." loading="lazy" decoding="async"><figcaption>Where every old menu row went. The 5 group names became 2 small labels, Logs and Site.</figcaption></figure>
+<p class="cs-eb g72">Collapse</p>
+<h2 class="cs-h g12">Small when you need room</h2>
+<p class="cs-p g12">The old collapsed menu still showed group names as text, so it saved little space. Now it shows icons only, and the name shows on hover. The button at the top of the menu opens and closes it.</p>
+<p class="cs-p g12"><b class="w5">Trade-off:</b> icons alone are harder to read, so people hover to see the name.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-collapse-l.webp" width="960" height="1306" alt="Expanded is 240 px wide. Collapsed is 60 px, and the name shows on hover." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-collapse-d.webp" width="960" height="1306" alt="Expanded is 240 px wide. Collapsed is 60 px, and the name shows on hover." loading="lazy" decoding="async"><figcaption>Expanded is 240 px wide. Collapsed is 60 px, and the name shows on hover.</figcaption></figure>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-tablet-l.webp" width="960" height="1560" alt="On a tablet the menu starts closed, and the menu button opens it over the page." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-tablet-d.webp" width="960" height="1560" alt="On a tablet the menu starts closed, and the menu button opens it over the page." loading="lazy" decoding="async"><figcaption>On a tablet the menu starts closed, and the menu button opens it over the page.</figcaption></figure>
+<p class="cs-eb g72">The details</p>
+<h2 class="cs-h g12">Built from the design system</h2>
+<p class="cs-p g12">Every row comes from the Krane Design System, so the menu shares its tokens and states with every other screen. One row has four states: default, hover, selected and focus. Focus shows only with the Tab key.</p>
+<p class="cs-p g12">Dark mode is the same tokens with dark values, not a second design.</p>
+<figure class="cs-pic g24"><img class="il" src="/side-navigation/img/s-states-l.webp" width="960" height="65" alt="One row, four states." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-states-d.webp" width="960" height="65" alt="One row, four states." loading="lazy" decoding="async"><figcaption>One row, four states.</figcaption></figure>
+<p class="cs-eb g72">Outcome</p>
+<h2 class="cs-h g12">Users can take one decision at a time</h2>
+<p class="cs-p g12">I showed the new design to the same 3 users. All 3 found their way with no issues, and said they can now take one decision at a time.</p>
+<figure class="cs-pic cs-strip g24"><img class="il" src="/side-navigation/img/s-strip-l.webp" width="960" height="146" alt="21 → 6 / menu rows, before and after / 5 → 2 / group names, before and after / 8 → 1 / in 10 users needed help with the menu, before and after / 3 of 3 / users found their way in the re-test" loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-strip-d.webp" width="960" height="146" alt="21 → 6 / menu rows, before and after / 5 → 2 / group names, before and after / 8 → 1 / in 10 users needed help with the menu, before and after / 3 of 3 / users found their way in the re-test" loading="lazy" decoding="async"></figure>
+<p class="cs-p g24">Before, 8 in 10 users were confused by the menu. Now only 1 in 10 needs help, and the rest find their way alone. PostHog also showed far fewer people opening a page, going back and trying another one, and support stopped getting navigation questions.</p>
+<figure class="cs-quote g48"><blockquote><p>“Wow, I feel relaxed and relieved now.”</p></blockquote><figcaption>A Krane user, after the new menu launched</figcaption></figure>
+<figure class="cs-pic g48"><img class="il" src="/side-navigation/img/s-full-l.webp" width="960" height="600" alt="The Materials page with the new menu. Help is the small button at the bottom right." loading="lazy" decoding="async"><img class="id" src="/side-navigation/img/s-full-d.webp" width="960" height="600" alt="The Materials page with the new menu. Help is the small button at the bottom right." loading="lazy" decoding="async"><figcaption>The Materials page with the new menu. Help is the small button at the bottom right.</figcaption></figure>
+<p class="cs-p cs-bh2 g24"><b class="w5">Beyond the screens</b></p>
+<p class="cs-p g8">I built the new menu with the design system while it was still being made. It was the first screen to use it.</p>
+<p class="cs-p g12">I ran the user tests myself and shared what I found with the team. That got the menu change onto the roadmap.</p>
+<p class="cs-eb g72">What’s next</p>
+<h2 class="cs-h g12">Count the clicks next</h2>
+<p class="cs-p g12">Next I’d measure how many clicks people take to reach the right page, before and after.</p>
+<nav class="cs-next g72" aria-label="Next case study"><span>Next case study</span><a href="/autolog/" data-sheet>AutoLog<span aria-hidden="true"> →</span></a></nav>
+</article>
 </div>
 </div>
-</div>
-<script>try{var w=document.querySelector("#dc-root .wb");if(w)w.classList.toggle("light",window.siteTheme?siteTheme.apply()==="light":localStorage.getItem("wb-theme")==="light")}catch(e){}</script>
-<template id="dc-tpl">
-<div class="wb {{theme}}">
-<nav class="toc" aria-label="On this page"><a class="tt" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Work</a><a href="#top" class="{{tc_top}}" onClick="{{go_top}}">Overview</a><a href="#problem" class="{{tc_problem}}" onClick="{{go_problem}}">The problem</a><a href="#research" class="{{tc_research}}" onClick="{{go_research}}">Research</a><a href="#flow" class="{{tc_flow}}" onClick="{{go_flow}}">The workflow</a><a href="#outcome" class="{{tc_outcome}}" onClick="{{go_outcome}}">Outcome</a><a href="#next" class="{{tc_next}}" onClick="{{go_next}}">What I&#39;d do next</a></nav>
-<div class="frame" id="top">
-<header class="hbar"><div class="hl"><a class="hn" href="/" aria-label="Home">Sathish Udhayakumar</a><span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">{{now}} IST</span></span></div><nav class="hr" aria-label="Main"><a href="/">/Work</a><a href="/resume/">/Resume</a><button class="htog" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="{{themePressed}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg></button></nav></header>
-<div class="row hero cs1">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">App shell</span></nav>
-<h1 class="h1">App shell: 21 menu rows became 6, and navigation questions stopped</h1>
-<figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-hero-l.webp" alt="The new side menu and what opens from it: the full menu with the company, one project card and six items, the project switcher, the profile menu with the theme switch, the collapsed icon menu with a hover label, notifications, and one menu row in its four states." width="1440" height="900" loading="eager" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-hero-d.webp" alt="" width="1440" height="900" loading="eager" decoding="async"><figcaption>The new menu, built from the Krane Design System. Made-up data.</figcaption></figure>
-<div class="wia" id="what"><p class="eb">What is the side navigation?</p><p class="p ">Krane makes software for construction teams. The side navigation is the menu on the left of every page. It is how people move between Krane's tools: <a class="il" href="/autolog/">AutoLog</a>, materials, submittals (items the architect must approve), the schedule, deliveries and outreach.</p></div>
-<dl class="meta"><div><dt>Role</dt><dd>The only designer, end to end</dd></div><div><dt>Timeline</dt><dd>September 2025</dd></div></dl>
-<p class="nda mi"><em>Krane work is under NDA, so all screens use made-up data. The after screen shows the menu today.</em></p>
-<p class="p ld">I redesigned the side menu that every Krane page starts from.</p>
-<div class="big" role="img" aria-label="One long menu of 21 rows became 6 items: pick the project, then the work."><div class="bx"><span class="bn num">21 rows</span><span class="mi">in one menu</span></div><svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><div class="bx on"><span class="bn num">6 items</span><span class="mi">pick the project, then the work</span></div><p class="bs ui">No top bar: 64 px more height on every page. In a re-test, the same 3 users found their way.</p></div>
-<dl class="gl"><div><dt>The problem</dt><dd>Krane's side menu had 21 rows: 16 links and 5 group names, plus a top bar. Many options could also be reached from inside the page, so <strong>people had two ways to the same place</strong>.</dd></div><div><dt>What I learned</dt><dd>In user testing with 3 users, people struggled to navigate because <strong>the menu had too many options</strong>.</dd></div><div><dt>What I changed</dt><dd><strong>Two levels:</strong> pick the project first, then the work.</dd></div></dl>
-</div>
-<div class="story"><section class="cs2" id="problem"><div class="row hd"><span class="ui">The problem</span></div><div class="row csb"><h2 class="h2">Too many options, and the same option in many places</h2><p class="p ">The menu grew one feature at a time. When I took it on, it had:</p><ul class="bl "><li><span><strong>21 rows in one menu:</strong> 16 links and 5 group names, for the company and for each project, all mixed together.</span></li><li><span><strong>Navigation in two places:</strong> the menu on the left, and a top bar with the company and project pickers, language, help, notifications and profile. So "where am I" was split in two, and the bar took 64 px from every page.</span></li><li><span><strong>Two ways to the same place:</strong> many options were in the menu and also inside the page.</span></li><li><span><strong>Deliveries in two places:</strong> "Deliveries" under Material manager, and "Delivery board" on its own.</span></li><li><span><strong>Group names after tools, not work:</strong> "Material manager", "Schedule viewer", "Submittal viewer".</span></li><li><span><strong>Links that don't make sense alone:</strong> "All", "For Submission" and "For Review" only mean something under their group.</span></li><li><span><strong>A collapsed menu that wasn't small:</strong> it still showed every group name as text.</span></li></ul><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-1-l.webp" alt="Before: the old navy menu with 21 rows, and a top bar with the company, project, language, help, notifications and profile. After: one menu holds it all, with the company on top, one project card, six items in two small groups, and notifications, settings and profile at the bottom." width="1240" height="1402" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-1-d.webp" alt="" width="1240" height="1402" loading="lazy" decoding="async"><figcaption>Two places to look became one menu. Made-up data.</figcaption></figure><p class="so"><strong>So people didn't know which way to go.</strong></p><div class="own"><p><strong>My role:</strong> I owned the redesign end to end: the new structure, the names and every state.</p></div></div></section><section class="cs2" id="research"><div class="row hd"><span class="ui">Research</span></div><div class="row csb"><h2 class="h2">What I learned</h2><blockquote class="ins"><strong>In user testing with 3 users, people struggled to navigate because the menu had too many options. They needed guidance on where to go.</strong></blockquote><p class="p ">This is what started the work. In user testing, I saw:</p><ol class="nl"><li><span><strong>Too many options.</strong> People struggled to choose from so many links at once. They said the menu was confusing.</span></li><li><span><strong>Two ways in.</strong> They could reach a page from the menu or from inside the page, and didn't know which to pick.</span></li></ol><p class="so"><strong>So people needed fewer choices at each step, and one place for each option.</strong></p></div></section><section class="cs2" id="flow"><div class="row hd"><span class="ui">The workflow</span></div><div class="row csb"><h2 class="h2">How people move around Krane</h2><ol class="wf sflow"><li><span class="wfn num" aria-hidden="true">1</span><div class="wfb"><h3 class="wfs">Scan the menu</h3><div class="wfr v1"><span class="wft">Before</span><span>One menu, 21 rows: 16 links and 5 group names</span></div><div class="wfr v2"><span class="wft">After</span><span>6 items in 2 small groups. The project card sits on top, then that project's work</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-5-l.webp" alt="A map from every row of the old menu to where it went in the new one. 21 rows became 6 items in 2 small groups; views moved into their pages and related items were merged." width="1240" height="1007" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-5-d.webp" alt="" width="1240" height="1007" loading="lazy" decoding="async"><figcaption>Where every old menu item went. Made-up data.</figcaption></figure><div class="wfd"><article class="dec {{dc1}}" id="d1"><h3 class="h3"><button class="dhd" aria-expanded="{{de1}}" aria-controls="db1" onClick="{{dt1}}"><span class="dtl"><span class="dlb">Decision</span>Two levels: the project, then the work</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>switching projects is one click on the project card, but seeing all projects still needs the company page.</span></button></h3><div class="dbody" id="db1"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">too many options at once made the menu confusing.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the menu has two levels. First the project: one card at the top opens a switcher, and the company switch lives inside it. Then the work for that project: Autolog, then Materials, Submittals and Outreach under Logs, and Deliveries and Schedule under Site. AI Agent, Notifications and Settings sit at the bottom, with your profile under a line.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">2</span><div class="wfb"><h3 class="wfs">Switch project</h3><div class="wfr v1"><span class="wft">Before</span><span>Company and project pickers in a top bar</span></div><div class="wfr v2"><span class="wft">After</span><span>One project card at the top of the menu, with the company above it</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-4-l.webp" alt="Clicking the project card opens a project switcher beside the menu. Clicking your name opens a sheet with account, language, theme and log out. Both open the same way when the menu is collapsed." width="1240" height="1450" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-4-d.webp" alt="" width="1240" height="1450" loading="lazy" decoding="async"><figcaption>The project card and your name both open beside the menu. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-8-l.webp" alt="Switch company happens inside the same sheet in two steps: pick a company, then pick one of its projects." width="1240" height="860" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-8-d.webp" alt="" width="1240" height="860" loading="lazy" decoding="async"><figcaption>Switch company without leaving the page. Made-up data.</figcaption></figure></div></li><li><span class="wfn num" aria-hidden="true">3</span><div class="wfb"><h3 class="wfs">Check notifications and profile</h3><div class="wfr v1"><span class="wft">Before</span><span>Top bar, far right</span></div><div class="wfr v2"><span class="wft">After</span><span>Bottom of the menu, next to Settings</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-7-l.webp" alt="AI Agent and Notifications open as sheets beside the menu. Unread notifications are bold, with grey times and no red badges." width="1240" height="842" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-7-d.webp" alt="" width="1240" height="842" loading="lazy" decoding="async"><figcaption>Updates and AI open the same way. Made-up data.</figcaption></figure></div></li><li><span class="wfn num" aria-hidden="true">4</span><div class="wfb"><h3 class="wfs">Know where you are</h3><div class="wfr v1"><span class="wft">Before</span><span>Look at the top bar and at the menu</span></div><div class="wfr v2"><span class="wft">After</span><span>Look at the menu only</span></div><div class="wfd"><article class="dec {{dc6}}" id="d6"><h3 class="h3"><button class="dhd" aria-expanded="{{de6}}" aria-controls="db6" onClick="{{dt6}}"><span class="dtl"><span class="dlb">Decision</span>No top bar: "where am I" lives in the menu</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>the menu holds more, so it has to stay quiet: one grey for icons and counts, no red badges, no shadows.</span></button></h3><div class="dbody" id="db6"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">people had to look in two places, the menu and the top bar, to know where they were.</div></div><div class="dr"><span class="dk">So</span><div class="dv">the company sits at the top of the menu, the project is one card under it, then the work. AI Agent, Notifications and Settings sit at the bottom, then your profile. Help is a small button at the bottom right of the page.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">5</span><div class="wfb"><h3 class="wfs">Pick a way in</h3><div class="wfr v1"><span class="wft">Before</span><span>The same option in the menu and in the page, and two links for deliveries</span></div><div class="wfr v2"><span class="wft">After</span><span>One place for each option, and one "Deliveries" link</span></div><div class="wfd"><article class="dec {{dc2}}" id="d2"><h3 class="h3"><button class="dhd" aria-expanded="{{de2}}" aria-controls="db2" onClick="{{dt2}}"><span class="dtl"><span class="dlb">Decision</span>One place for each option</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>some options moved, so people used to the old menu had to learn where they are.</span></button></h3><div class="dbody" id="db2"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">people had two ways to the same page, and didn't know which to pick.</div></div><div class="dr"><span class="dk">So</span><div class="dv">each option lives in one place. "Deliveries" and "Delivery board" were two links; now there is one "Deliveries" link, and the board is a view inside it. Later, the <a class="il" href="/delivery-board/" target="_blank">Delivery Board</a> work turned the two pages behind it into one page.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">6</span><div class="wfb"><h3 class="wfs">Read a name</h3><div class="wfr v1"><span class="wft">Before</span><span>Tool names, like "Submittal viewer" > "For Review"</span></div><div class="wfr v2"><span class="wft">After</span><span>One word for the work</span></div><div class="wfd"><article class="dec {{dc4}}" id="d4"><h3 class="h3"><button class="dhd" aria-expanded="{{de4}}" aria-controls="db4" onClick="{{dt4}}"><span class="dtl"><span class="dlb">Decision</span>Name it by the work</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>the old names were gone, so long-time users had to learn new ones.</span></button></h3><div class="dbody" id="db4"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">too many options, and tool names ("manager", "viewer") added more to read.</div></div><div class="dr"><span class="dk">So</span><div class="dv">one plain word per link: Materials, Submittals, Schedule, Deliveries. Outreach emails people to collect details about materials and submittals.</div></div></div></div></article></div></div></li><li><span class="wfn num" aria-hidden="true">7</span><div class="wfb"><h3 class="wfs">Collapse the menu</h3><div class="wfr v1"><span class="wft">Before</span><span>Icons, plus group names still shown as text</span></div><div class="wfr v2"><span class="wft">After</span><span>Icons only. The name shows on hover. A toggle at the top of the menu opens and closes it</span></div><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-3-l.webp" alt="The expanded menu next to the collapsed one. Collapsed shows icons only, the name shows on hover, and the table gains 180 pixels." width="1240" height="1129" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-3-d.webp" alt="" width="1240" height="1129" loading="lazy" decoding="async"><figcaption>Collapse for more room. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-9-l.webp" alt="On a tablet the menu starts closed and the page uses the full width. Tapping the menu button opens the same menu as a drawer over the page." width="1240" height="790" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-9-d.webp" alt="" width="1240" height="790" loading="lazy" decoding="async"><figcaption>Same menu on tablet. Made-up data.</figcaption></figure><div class="wfd"><article class="dec {{dc5}}" id="d5"><h3 class="h3"><button class="dhd" aria-expanded="{{de5}}" aria-controls="db5" onClick="{{dt5}}"><span class="dtl"><span class="dlb">Decision</span>A real collapsed state</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="cd" d="m6 9 6 6 6-6"/><path class="cu" d="m18 15-6-6-6 6"/></svg><span class="dto"><span class="dtk">Trade-off</span>icons alone are harder to read, so people hover to see the name.</span></button></h3><div class="dbody" id="db5"><div class="drs"><div class="dr"><span class="dk">Research</span><div class="dv">the old collapsed menu still showed group names as text, so it saved little space.</div></div><div class="dr"><span class="dk">So</span><div class="dv">collapsed shows icons only, and the name shows on hover. Counts are plain grey text. The collapse toggle sits at the top of the menu. The selected page gets a lighter fill and a thin line, in light and dark. Built with the <a class="il" href="/design-system/">Krane Design System</a> while it was being made, so it uses the same tokens and states as every other screen.</div></div></div></div></article></div></div></li></ol><p class="so"><strong>Each step asks for one choice, and each option has one home.</strong></p><h3 class="h3n">The details</h3><p class="p">States, themes and edge cases, designed with the menu, not after it.</p><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-6-l.webp" alt="One menu row in four states, default, hover, selected and focus, in light and dark, with its sizes: 32 high, 12 px padding, 16 px icon, 8 px gap." width="1240" height="660" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-6-d.webp" alt="" width="1240" height="660" loading="lazy" decoding="async"><figcaption>One row, four states.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-2-l.webp" alt="The same menu in the light theme and the dark theme, side by side." width="1240" height="1146" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-2-d.webp" alt="" width="1240" height="1146" loading="lazy" decoding="async"><figcaption>Same menu, two themes. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-10-l.webp" alt="Edge cases: a long project name cut with an ellipsis, a search across 40 projects, and a page you cannot open that explains why and lets you ask for access." width="1240" height="1462" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-10-d.webp" alt="" width="1240" height="1462" loading="lazy" decoding="async"><figcaption>Edge cases, designed up front. Made-up data.</figcaption></figure><figure class="clip sxs"><img class="sx-l" src="/side-navigation/img/snv2-full-l.webp" alt="The full Materials page with the new menu: no top bar, the company and project at the top of the menu, and the table starting right under the page title." width="1440" height="900" loading="lazy" decoding="async"><img class="sx-d" src="/side-navigation/img/snv2-full-d.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><figcaption>The full page with the new menu. Made-up data.</figcaption></figure></div></section><section class="cs2" id="outcome"><div class="row hd"><span class="ui">Outcome</span></div><div class="row csb"><h2 class="h2">Users can take one decision at a time</h2><ul class="bl oc2"><li><span><strong>21 rows became 6 items,</strong> with two small group labels instead of five.</span></li><li><span><strong>I showed the new design to the same 3 users from the testing.</strong> All 3 found their way with no issues. They said they can now take one decision at a time.</span></li><li><span><strong>Fewer wrong turns:</strong> after the new menu launched, PostHog showed far fewer people opening a page, going back, and trying another one. That suggested people were finding the right destination more easily. One user summed up the change: “Wow, I feel relaxed and relieved now.”</span></li><li><span><strong>Support stopped getting navigation questions.</strong> With fewer options, people picked the right one on their own.</span></li><li><span><strong>One place to look:</strong> company, project, notifications and profile all live in the menu.</span></li><li><span><strong>More room for the work:</strong> with no top bar, every page gets 64 px more height.</span></li><li><span><strong>Deliveries has one link, not two.</strong></span></li><li><span><strong>The menu is built on the design system,</strong> like every new screen.</span></li></ul><div class="nxs" id="next"><p class="eb">What I&#39;d do next</p><h3 class="h3n">Put numbers on it</h3><ul class="bl "><li><span><strong>Measure how people find pages,</strong> for example clicks before they reach the right page, to back up what users showed in testing.</span></li></ul></div></div></section></div>
-<a class="row nx" href="/spi/"><span class="eb">Next case study</span><span class="nxt">SPI Service<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-<div class="row cta" id="contact"><div class="ctl2"><span class="mi qlb">Get in touch</span><h2 class="cth">Hiring a product designer?</h2><p class="ui mu">Tell me about the product and the problem. I usually reply within 24 hours.</p><a class="ui rec" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank">9 recommendations on LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div><div class="btns"><button class="btn" onClick="{{copy}}"><svg viewBox="0 0 24 24"><path d="{{copyPath}}"/></svg>{{copyLabel}}</button></div></div>
-<footer><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/sathisudhaya/" target="_blank">LinkedIn<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="/resume/">Resume</a></span></footer>
-</div>
-</div>
-</template>
-<script src="/js/morphdom.min.js"></script>
-<script src="/js/dc-lite.js"></script>
-<script>
-class Component extends DCLogic {
-constructor(p) { super(p); this.I = ["top", "problem", "research", "flow", "outcome", "next"]; this.state = { light: (() => { try { return (window.siteTheme ? siteTheme.apply() === 'light' : localStorage.getItem('wb-theme') === 'light'); } catch (e) { return false; } })(), copied: false, now: this.time(), act: 'top', full: true, dopen: [false, false, false, false, false, false] }; }
-time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { return ''; } }
-componentDidMount() {
-this.th = (e) => { if (e.key === 'wb-theme') this.setState({ light: window.siteTheme ? siteTheme.apply() === 'light' : e.newValue === 'light' }); }; window.addEventListener('storage', this.th);
-this.kd = (e) => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.classList.add('kbd'); };
-this.pd = () => document.documentElement.classList.remove('kbd');
-document.addEventListener('keydown', this.kd, true); document.addEventListener('pointerdown', this.pd, true);
-this.tk = setInterval(() => this.setState({ now: this.time() }), 1000);
-this.sc = () => { if (this.pin) { if (this.pin !== this.state.act) this.setState({ act: this.pin }); return; } const ids = this.I.slice(1); let a = 'top'; const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8; for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(); if (r.height === 0) continue; if (r.top < 160 || (bottom && r.top < window.innerHeight * 0.6)) a = id; } if (a !== this.state.act) this.setState({ act: a }); };
-this.unpin = () => { if (this.pin) { this.pin = null; this.sc(); } }; ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, this.unpin, { passive: true }));
-window.addEventListener('scroll', this.sc, { passive: true }); this.sc();
-}
-componentDidUpdate(pp, ps) { if (ps && ps.full !== this.state.full && this.sc) this.sc(); }
-componentWillUnmount() { window.removeEventListener('storage', this.th); ['wheel', 'touchmove', 'keydown'].forEach((t) => window.removeEventListener(t, this.unpin)); document.removeEventListener('keydown', this.kd, true); document.removeEventListener('pointerdown', this.pd, true); window.removeEventListener('scroll', this.sc); clearInterval(this.tk); clearTimeout(this.ct); }
-renderVals() {
-const s = this.state;
-const buzz = () => { try { if (navigator.vibrate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) navigator.vibrate(10); } catch (e) {} };
-const copy = () => { buzz(); const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); }; try { navigator.clipboard.writeText('sathisjun1@gmail.com').then(done, done); } catch (e) { done(); } };
-const go = (id) => (e) => { if (e) e.preventDefault(); this.pin = id; this.setState({ act: id }); const run = () => { const el = document.getElementById(id); if (!el) return; const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }; if (id !== 'top' && !this.state.full) { this.setState({ full: true }); setTimeout(run, 60); } else run(); };
-const back = (e) => { try { const r = document.referrer; if (r && new URL(r).origin === location.origin && history.length > 1) { if (e) e.preventDefault(); history.back(); } } catch (x) {} };
-const v = { buzz, copy, back,
- theme: s.light ? 'light' : '', themePressed: s.light ? 'false' : 'true', flip: () => {}, now: s.now, fullCls: s.full ? 'open' : '', fullExp: s.full ? 'true' : 'false', copyLabel: s.copied ? 'Copied' : 'Copy email', copyPath: s.copied ? 'M20 6 9 17l-5-5' : 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' };
-for (let i = 0; i < 6; i++) { const o = s.dopen[i]; v['dc' + (i + 1)] = o ? 'open' : ''; v['de' + (i + 1)] = o ? 'true' : 'false'; v['dt' + (i + 1)] = () => { const d = this.state.dopen.slice(); d[i] = !d[i]; this.setState({ dopen: d }); }; }
-for (const id of this.I) { const k = id.replace(/-/g, ''); v['go_' + k] = go(id); v['tc_' + k] = s.act === id ? 'on' : ''; }
-return v;
-}
-}
-dcMount(Component, 'dc-tpl', 'dc-root');
-</script>
+<script src="/js/home.js" defer></script>
+<script src="/js/sheet.js" defer></script>
 </body>
 </html>

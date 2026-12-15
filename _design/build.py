@@ -40,16 +40,8 @@ PAGES = [
     # frame, output dir, title, description
     # Home ('/') is hand-written in index.html since 2026-12-15; not built from a frame.
     # AutoLog ('/autolog/') is hand-written since 2026-12-15: Home with the case study sheet open (make_home.py).
-    ('CaseStudy-DeliveryBoard.dc.html', 'delivery-board', 'Delivery Board case study · Sathish Udhayakumar',
-     'Site teams used two pages for the same deliveries, and neither showed what a delivery carried. I put them on one page and linked every delivery to its materials.'),
-    ('CaseStudy-DesignSystem.dc.html', 'design-system', 'Krane Design System case study · Sathish Udhayakumar',
-     'Krane’s first design tokens, component library and governance. Every new screen is still built on it after handoff.'),
-    ('CaseStudy-SideNav.dc.html', 'side-navigation', 'App shell case study · Sathish Udhayakumar',
-     'A 21-row menu plus a top bar became 6 items in 2 small groups, with the project on top. The top bar is gone.'),
-    ('CaseStudy-SPI.dc.html', 'spi', 'SPI Service app case study · Sathish Udhayakumar',
-     'A mobile app where the customer, the service engineer and accounts all work on the same ticket, from the shop floor to a paid bill.'),
-    ('CaseStudy-Hanomi.dc.html', 'hanomi', 'Hanomi case study · Sathish Udhayakumar',
-     'A home page for Hanomi, an AI tool that turns 3D CAD models into 2D engineering drawings: show the drawing, not the pitch.'),
+    # Delivery Board, Design system, App shell (/side-navigation/), SPI and Hanomi are hand-written since
+    # 2026-12-15 as sheets over Home (make_home.py + sheet_part.py), like AutoLog. Their frames are no longer built.
     # Work ('/work/') is gone: all case studies are on Home since 2026-12-15; /work/ redirects to /.
     ('CaseStudy-Powerplay.dc.html', 'powerplay', 'Powerplay case study · Sathish Udhayakumar',
      'Three and a half years designing site and office tools for construction companies across India, including a field app for people new to apps.'),
