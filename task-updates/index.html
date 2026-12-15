@@ -54,12 +54,13 @@ img{display:block;max-width:100%;height:auto}
 [data-theme=dark] .il{display:none}
 [data-theme=dark] .id{display:block}
 
-/* ---------- Layout: fixed sidebar + one 680 column ---------- */
-.wrap{max-width:1040px;margin:0 auto;padding:64px 0;display:grid;grid-template-columns:280px minmax(0,680px);column-gap:80px}
+/* ---------- Layout: fixed sidebar + one 600 column (Figma "Home · 600 width test" B, 2026-12-15) ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:64px 0;display:grid;grid-template-columns:280px minmax(0,600px);column-gap:160px}
 .side{position:sticky;top:64px;align-self:start;height:calc(var(--vh,1vh)*100 - 128px);
   display:flex;flex-direction:column;justify-content:space-between;width:280px}
 /* bottom space lives inside the grid so the pinned sidebar never gets pushed up at the end of the page */
 @media (min-width:1121px){.wrap>main{padding-bottom:56px}}
+@media (min-width:861px){.hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
 /* window too short for the pinned sidebar: let it scroll with the page */
 .side-flow .side{position:static;height:auto;max-height:none}
 .bottom{width:240px}
@@ -113,7 +114,7 @@ img{display:block;max-width:100%;height:auto}
 .group h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
 .gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
 .hero{display:block;margin-top:20px}
-.media{position:relative;aspect-ratio:680/425;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
+.media{position:relative;aspect-ratio:600/338;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
 .media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .media picture.il,[data-theme=dark] .media picture.id{display:contents}
 [data-theme=dark] .media picture.il{display:none}
@@ -181,7 +182,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 
 /* ---------- Resume (Figma "Resume · Final") ---------- */
 .rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.rupd{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2)}
+.rupd{font-family:var(--mono);font-size:12px;line-height:20px;color:var(--text-2)}
 .rtop+.xh{margin-top:48px}
 .btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
 .btn2:hover{background:var(--hover)}
@@ -196,7 +197,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .rbl li{position:relative;padding-left:16px;font-size:15px;line-height:24px;color:var(--text-2)}
 .rbl li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-2)}
 .rbl strong{font-weight:500;color:var(--text)}
-.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px;padding-top:12px;font-size:14px;line-height:20px}
+.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:8px;padding-top:12px;font-size:14px;line-height:20px}
+.nw{white-space:nowrap}
 .rcs a:hover{text-decoration:underline;text-underline-offset:4px}
 .rcs .nolk{color:var(--text-2)}
 @media (max-width:860px){
