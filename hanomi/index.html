@@ -121,7 +121,8 @@ img{display:block;max-width:100%;height:auto}
 @media (min-width:861px){.wide>main{container-type:inline-size}}
 @container (max-width:719px){.wide .hg{grid-template-columns:minmax(0,1fr)}}
 /* window too short for the pinned sidebar: let it scroll with the page */
-.side-flow .side{position:static;height:auto;max-height:none}
+/* content taller than the window: the sidebar stays pinned and scrolls inside itself, never with the page */
+@media (min-width:861px){.side-flow .side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;justify-content:flex-start}.side-flow .side::-webkit-scrollbar{display:none}}
 .bottom{width:240px}
 .tabs{display:none}
 
@@ -211,7 +212,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .fine a:hover{color:var(--text)}
 
 /* ---------- Short desktop screens: sidebar scrolls with the page instead of being cut off ---------- */
-@media (min-width:861px) and (max-height:700px){.side{position:static;height:auto;min-height:0;max-height:none}.bottom{margin-top:48px}}
+/* short windows (iPad landscape in Safari is ~690 tall): the sidebar stays pinned; .bottom keeps 48 clear of the content above */
+@media (min-width:861px) and (max-height:700px){.bottom{margin-top:48px}}
 
 /* ---------- Narrower desktop ---------- */
 @media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(var(--vh,1vh)*100 - 112px)}}
