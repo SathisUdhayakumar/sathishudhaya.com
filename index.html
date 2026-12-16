@@ -116,6 +116,14 @@ img{display:block;max-width:100%;height:auto}
 .wide .quote{max-width:600px}
 .wide .about .tm{padding:19px 0 20px}.wide .about .tmall{margin-top:16px}  /* teammates quotes fill 920 like Experience (Figma 997:25780) */
 }
+/* Card clips (desktop grid only): the video replaces the picture; phone and reduced motion keep the picture (a still) */
+.media video.cv{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+.wide .media.hv picture{display:none!important}
+.wide .media video.cv.il{display:block}
+[data-theme=dark] .wide .media video.cv.il{display:none}
+[data-theme=dark] .wide .media video.cv.id{display:block}
+}
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:861px){.wide>main{container-type:inline-size}}
@@ -468,7 +476,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
 <h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
 <a href="/attendance/" class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-attendance-l.webp" width="904" height="678"><img src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-attendance-d.webp" width="904" height="678"><img src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture></div>
+  <div class="media hv"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/vid/attendance-still-l.webp" width="904" height="678"><img src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/attendance-poster-l.webp"><source src="/img/home/vid/attendance-l.mp4" type="video/mp4"></video><picture class="id"><source media="(min-width:861px)" srcset="/img/home/vid/attendance-still-d.webp" width="904" height="678"><img src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/attendance-poster-d.webp"><source src="/img/home/vid/attendance-d.mp4" type="video/mp4"></video></div>
   <div class="cap"><h3 class="t">Attendance</h3><p class="r">Daily active users went from 20% to 55%</p></div>
 </a>
 <a href="/task-updates/" class="hero">

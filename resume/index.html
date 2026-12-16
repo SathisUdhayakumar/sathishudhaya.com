@@ -116,6 +116,14 @@ img{display:block;max-width:100%;height:auto}
 .wide .quote{max-width:600px}
 .wide .about .tm{padding:19px 0 20px}.wide .about .tmall{margin-top:16px}  /* teammates quotes fill 920 like Experience (Figma 997:25780) */
 }
+/* Card clips (desktop grid only): the video replaces the picture; phone and reduced motion keep the picture (a still) */
+.media video.cv{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+.wide .media.hv picture{display:none!important}
+.wide .media video.cv.il{display:block}
+[data-theme=dark] .wide .media video.cv.il{display:none}
+[data-theme=dark] .wide .media video.cv.id{display:block}
+}
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:861px){.wide>main{container-type:inline-size}}

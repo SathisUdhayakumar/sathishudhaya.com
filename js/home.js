@@ -44,3 +44,17 @@
   }
   tick();
 })();
+
+/* Card clips: play only while on screen (and visible for the current theme), pause when off screen. */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('video.cv'));
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var v = en.target;
+      if (en.isIntersecting && v.offsetParent) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.2 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
