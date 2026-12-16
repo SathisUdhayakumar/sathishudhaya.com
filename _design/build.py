@@ -49,7 +49,6 @@ PAGES = [
      'A Powerplay feature that compares what a project spent with what it budgeted. From research to tested design in two sprints.'),
     ('CaseStudy-DPR.dc.html', 'dpr', 'Daily Progress Report case study · Sathish Udhayakumar',
      'A heuristic review found six problems in Powerplay’s daily site report. I designed a fix for each one in 15 days.'),
-    ('Locked-SideNav.dc.html', 'locked/side-navigation', 'App shell case study (locked) · Sathish Udhayakumar', 'This case study is locked. Enter the passcode to read it.'),
     ('NotFound.dc.html', '404.html', 'Page not found · Sathish Udhayakumar', 'This page has moved.'),
     # Resume is hand-written now (make_home.py page('resume')), not built from Resume.dc.html.
 ]
@@ -176,12 +175,7 @@ def page(frame, out, title, desc):
     helmet = helmet.replace('</style>', '@media (hover:none),(max-width:600px){.wb .hvo{display:none}}.wb footer a{white-space:nowrap}@media (max-width:480px){.wb .hbar{padding:0 16px;gap:8px}.wb .hr{gap:10px}.wb .hr a{letter-spacing:0.02em}.wb .hn{overflow:hidden;text-overflow:ellipsis}}@media (max-width:400px){.wb .hr{gap:8px}.wb .hr a{letter-spacing:0}}</style>', 1)
     # Same role line as the other Krane case studies.
     tpl = tpl.replace('<dd>Senior Product Designer, start to finish</dd>', '<dd>The only designer, end to end</dd>')
-    # Locked case studies: say so before anyone hovers or clicks.
     LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
-    tpl = tpl.replace('<span class="met num">21 rows → 6 items</span>', '<span class="met lkp">' + LOCK + 'Passcode</span><span class="met num">21 rows → 6 items</span>')
-    tpl = tpl.replace('<span class="nxt">App shell', '<span class="nxt">App shell <span class="lkn">' + LOCK + 'Passcode</span>')
-    tpl = tpl.replace('<article class="row dc"><div class="stg"><button class="ctl" onClick="{{pz5}}"', '<article class="row dc lk"><div class="stg"><span class="lko" aria-hidden="true">' + LOCK + 'Passcode</span><button class="ctl" onClick="{{pz5}}"')
-    helmet = helmet.replace('</style>', '.wb .row.lk .stg>.xn{filter:blur(8px);opacity:.7;transition:filter var(--t3) var(--es),opacity var(--t3) var(--es)}.wb .row.lk:hover .stg>.xn,.wb .row.lk:focus-within .stg>.xn{filter:none;opacity:1}.wb .lko{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 0 0 0.5px var(--line2);font-size:13px;line-height:20px;font-weight:500;color:var(--ink);pointer-events:none;transition:opacity var(--t2) var(--es)}.wb .lko svg{width:14px;height:14px}.wb .row.lk:hover .lko,.wb .row.lk:focus-within .lko{opacity:0}</style>', 1)
     helmet = helmet.replace('</style>', '.wb .lkp{display:inline-flex;align-items:center;gap:4px}.wb .lkp svg{width:12px;height:12px}.wb .lkn{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:400;color:var(--faint);margin:0 4px 0 8px}.wb .lkn svg{width:12px;height:12px}@media (max-width:600px){.wb .lkp{display:none}}</style>', 1)
     # "Work" in the header, breadcrumb and table of contents opens the All work page.
     for a, b in [('<a href="Home-Workbench-Blue.dc.html">/Work</a>', '<a href="Work.dc.html">/Work</a>'),

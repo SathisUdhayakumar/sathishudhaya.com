@@ -9,7 +9,7 @@ import subprocess
 import threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['powerplay', 'boq', 'dpr', '404.html', 'locked/side-navigation']
+PAGES = ['powerplay', 'boq', 'dpr', '404.html']
 MARK = '<div id="dc-root"><!--prerender--></div>'
 END = '<script>try{var w='
 
