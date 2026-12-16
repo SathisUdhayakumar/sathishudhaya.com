@@ -20,8 +20,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
 <script src="/js/theme.js"></script>
-<script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were */
-(function(){try{var h=history,k='sy:'+location.pathname,n=performance.getEntriesByType('navigation')[0];if('scrollRestoration'in h)h.scrollRestoration='manual';addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});if(n&&n.type==='back_forward'){var y=+sessionStorage.getItem(k)||0;addEventListener('load',function(){scrollTo(0,y)})}}catch(e){}})()</script>
+<script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
+   iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
+   we put the page back at the top a few times until load settles, unless the person has started scrolling. */
+(function(){try{var h=history,k='sy:'+location.pathname,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',touched=false;
+if('scrollRestoration'in h)h.scrollRestoration='manual';
+addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});
+if(t==='back_forward'){var y=+sessionStorage.getItem(k)||0;addEventListener('load',function(){scrollTo(0,y)});return}
+if(location.hash)return;
+['touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,function(){touched=true},{passive:true,once:true})});
+function top(){if(!touched&&scrollY!==0)scrollTo(0,0)}
+top();document.addEventListener('DOMContentLoaded',top);
+addEventListener('load',function(){top();requestAnimationFrame(top);[50,150,300,600].forEach(function(d){setTimeout(top,d)})});
+addEventListener('pageshow',function(e){if(!e.persisted)top()})}catch(e){}})()</script>
 <style>
 /* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
 :root{
@@ -226,7 +237,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .rcs a:hover{text-decoration:underline;text-underline-offset:4px}
 .rcs .nolk{color:var(--text-2)}
 @media (max-width:860px){
-  html{scroll-padding-top:64px}
+  html{scroll-padding-top:64px;overflow-anchor:none}
   .wrap{display:block;padding:40px 0 48px}
   .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
   .now,.nav,.bottom{display:none}
