@@ -230,7 +230,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .now,.nav,.bottom{display:none}
   .pbar{display:block;position:sticky;top:0;z-index:10;margin:26px -24px 24px;background:var(--bg)}
   .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
-  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-2)}
+  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-3);-webkit-tap-highlight-color:transparent;transition:color .15s var(--ease)}  /* plain text like desktop, no pill */
+  .pnav a:hover,.pnav a:focus-visible{color:var(--text)}
   .pnav a.on{color:var(--text);font-weight:500}
   .name{font-weight:500;margin-top:0;font-size:16px;line-height:24px}
   .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
