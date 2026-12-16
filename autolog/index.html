@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
 <script src="/js/theme.js"></script>
+<script>/* motion hooks: .js = JS runs (reveal may hide), .intro = first page of this visit (load-in plays once) */
+(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('seen')){d.classList.add('intro');sessionStorage.setItem('seen','1')}}catch(e){}})()</script>
 <script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
    iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
    we put the page back at the top a few times until load settles, unless the person has started scrolling. */
@@ -42,6 +44,7 @@ addEventListener('pageshow',function(e){if(!e.persisted)top()})}catch(e){}})()</
   --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,0,0,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 :root[data-theme=dark]{
@@ -148,18 +151,18 @@ img{display:block;max-width:100%;height:auto}
 .gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
 .hero{display:block;margin-top:20px}
 .media{position:relative;aspect-ratio:600/338;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
-.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.media img,.media video{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
 .media picture.il,[data-theme=dark] .media picture.id{display:contents}
 [data-theme=dark] .media picture.il{display:none}
-a.hero:hover .media img{transform:scale(1.012)}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
 .cap .t{flex:none}
 .cap .r{margin:0;min-width:0;text-align:right}
 .t{display:block;font-size:16px;line-height:24px;font-weight:500}
 .r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
 .meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
-a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-@media (hover:none){a.hero:hover .t,a.row:hover .t{text-decoration:none}a.hero:hover .media img{transform:none}}  /* a tap must not leave the card underlined */
+/* hover (mouse only): picture eases in 2%, title underline fades in */
+.hero .t,a.row .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){a.hero:hover .media img,a.hero:hover .media video{transform:scale(1.02)}a.hero:hover .t,a.row:hover .t{text-decoration-color:currentColor}}
 .soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
 .rows{margin-top:24px}
 .rows li{border-top:1px solid var(--line)}
@@ -283,6 +286,35 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
   .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .rsub,.rbl,.rcs{padding-left:0}
+}
+/* ---- motion: quiet load-in, scroll reveal, page cross-fade (Figma-free, his ask 2026-12-16) ---- */
+.cs-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px}
+.cs-stat{padding:28px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cs-stat+.cs-stat{border-left:1px solid var(--line)}
+.cs-stat .v{font-weight:600;font-size:32px;line-height:40px;color:var(--text);white-space:nowrap}
+.cs-stat .s{font-size:14px;line-height:20px;color:var(--text-2)}
+@media (max-width:860px){.cs-stats{grid-template-columns:1fr}.cs-stat{padding:24px}.cs-stat+.cs-stat{border-left:0;border-top:1px solid var(--line)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.intro .side .nav,.intro .side .name,.intro .side .tag,.intro .side .now,.intro .pbar,
+.intro .grid .hg:first-child .hero,.intro .csp>:nth-child(-n+4),.intro .about>:nth-child(-n+4),.intro .resume>:nth-child(-n+3){animation:rise .6s var(--ease-out) both}
+.intro .side .nav{animation-delay:0ms}.intro .side .name{animation-delay:80ms}.intro .side .tag{animation-delay:160ms}.intro .side .now,.intro .pbar{animation-delay:240ms}
+.intro .grid .hg:first-child .hero{animation-delay:320ms}.intro .grid .hg:first-child .hero+.hero{animation-delay:400ms}
+.intro .csp>:nth-child(2),.intro .about>:nth-child(2),.intro .resume>:nth-child(2){animation-delay:320ms}
+.intro .csp>:nth-child(3),.intro .about>:nth-child(3),.intro .resume>:nth-child(3){animation-delay:400ms}
+.intro .csp>:nth-child(4),.intro .about>:nth-child(4){animation-delay:480ms}
+.intro .csp>:first-child,.intro .about>:first-child,.intro .resume>:first-child{animation-delay:240ms}
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--d,0ms)}
+html.js .rv.in{opacity:1;transform:none}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:var(--ease-out)}
+@media (min-width:861px){.side{view-transition-name:side}}
+a.hero[href="/autolog/"] .media,.csp>.cs-stage img{view-transition-name:autolog-hero}
+::view-transition-group(autolog-hero){animation-duration:.5s;animation-timing-function:var(--ease-out)}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation:none!important}
+  html.js .rv{opacity:1;transform:none;transition:none}
+  a.hero:hover .media img,a.hero:hover .media video{transform:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
@@ -425,7 +457,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <section class="cs-sec" aria-labelledby="cs-s4"><p class="cs-eb">Set up</p><h2 class="cs-h" id="cs-s4">Two quick choices, in your spec’s words</h2><div class="cs-body"><p>Before it builds the lists, AutoLog asks how detailed the list should be, and whether to keep your saved settings. The examples come from your own spec, and your saved answer is already picked. Skip keeps your saved setting.</p><p><b>Trade-off:</b> one short stop before the lists, so they come out the way you want.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-setup-l.webp" width="960" height="600" alt="AutoLog setup question with examples from the spec and the saved setting picked" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-setup-d.webp" width="960" height="600" alt="AutoLog setup question with examples from the spec and the saved setting picked" loading="lazy" decoding="async"><figcaption>Set up: examples from the uploaded spec, with the saved setting picked.</figcaption></figure></div></section>
 <section class="cs-sec" aria-labelledby="cs-s5"><p class="cs-eb">Review</p><h2 class="cs-h" id="cs-s5">Nothing goes live without a person</h2><div class="cs-body"><p>Each item opens next to its spec page, with the cited lines highlighted. AutoLog tags items Suggested or Needs review, and each Needs review item says why, like two values for the same grade. A person marks it Ready, or rejects it with a reason.</p><p>I wrote the rules for when an item needs review. Each week, wrong answers became new rules.</p><p>Items follow the spec, section by section, the way people read it. A section picker shows what still needs a look. You can mark a whole section ready after a quick confirm, and AutoLog calls out the parts it couldn’t read in the Assistant panel, so nothing is missed.</p><p><b>Trade-off:</b> one more step before anything goes live.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-review-l.webp" width="960" height="600" alt="AutoLog review: an item next to its spec page with the cited lines highlighted" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-review-d.webp" width="960" height="600" alt="AutoLog review: an item next to its spec page with the cited lines highlighted" loading="lazy" decoding="async"><figcaption>Review: the Assistant explains what to do. Check the item against its page, then mark it Ready or Reject it.</figcaption></figure><figure class="cs-pic"><img class="il" src="/autolog/img/s-reasons-l.webp" width="920" height="210" alt="Four reasons AutoLog asks a person to check an item" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-reasons-d.webp" width="920" height="210" alt="Four reasons AutoLog asks a person to check an item" loading="lazy" decoding="async"><figcaption>The 4 reasons I wrote for when AutoLog asks a person to check. Each flagged item shows one.</figcaption></figure><figure class="cs-pic"><img class="il" src="/autolog/img/s-reject-l.webp" width="960" height="600" alt="Reject dialog asking for a reason" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-reject-d.webp" width="960" height="600" alt="Reject dialog asking for a reason" loading="lazy" decoding="async"><figcaption>Reject asks for a reason. AutoLog learns which items it gets wrong.</figcaption></figure></div></section>
 <section class="cs-sec" aria-labelledby="cs-s6"><p class="cs-eb">Link and finish</p><h2 class="cs-h" id="cs-s6">Confirm links in one click</h2><div class="cs-body"><p>AutoLog links each submittal to its material from the same spec section. In tests, people missed a separate confirm step, so it became one Confirm links button. Activity links stay grayed out until there’s a schedule, with a note that says why.</p><p><b>Trade-off:</b> links aren’t final until a person confirms them.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-links-l.webp" width="960" height="600" alt="Submittals with suggested links and one Confirm links button" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-links-d.webp" width="960" height="600" alt="Submittals with suggested links and one Confirm links button" loading="lazy" decoding="async"><figcaption>Links: one button confirms the suggested links.</figcaption></figure><figure class="cs-pic"><img class="il" src="/autolog/img/s-added-l.webp" width="960" height="600" alt="140 items added to the project, the rest waiting in AutoLog" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-added-d.webp" width="960" height="600" alt="140 items added to the project, the rest waiting in AutoLog" loading="lazy" decoding="async"><figcaption>Finish: ready items go into the project. The rest wait in AutoLog.</figcaption></figure></div></section>
-<section class="cs-sec" aria-labelledby="cs-out"><p class="cs-eb">Outcome</p><h2 class="cs-h" id="cs-out">6–7 hours, down from 80+</h2><div class="cs-body"><p>In one test run, a project manager made one list from a large, real spec in 6–7 hours, and checked every item. Customers now run AutoLog themselves. That is one run on one spec. I’m checking it holds for other teams.</p></div><div class="cs-stage"><figure class="cs-pic cs-strip"><img class="il" src="/autolog/img/s-strip-l.webp" width="920" height="146" alt="80+ → 6–7 h per list, by hand and with AutoLog, in one test run. 3 → 1 files needed to start, now just the spec. 4 reasons I wrote for when AutoLog asks a person to check." loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-strip-d.webp" width="920" height="146" alt="80+ → 6–7 h per list, by hand and with AutoLog, in one test run. 3 → 1 files needed to start, now just the spec. 4 reasons I wrote for when AutoLog asks a person to check." loading="lazy" decoding="async"></figure></div><div class="cs-beyond"><p class="cs-bh">Beyond the screens</p><p>I wrote the AI’s prompts and the rules for when an item needs review.</p><p>The team wasn’t sure between chat and clear steps. I built both and tested them with users. Clear steps won, so we shipped that.</p></div></section>
+<section class="cs-sec" aria-labelledby="cs-out"><p class="cs-eb">Outcome</p><h2 class="cs-h" id="cs-out">6–7 hours, down from 80+</h2><div class="cs-body"><p>In one test run, a project manager made one list from a large, real spec in 6–7 hours, and checked every item. Customers now run AutoLog themselves. That is one run on one spec. I’m checking it holds for other teams.</p></div><div class="cs-stage"><div class="cs-stats"><p class="cs-stat"><span class="sr">80+ → 6–7 h per list, by hand and with AutoLog, in one test run</span><span class="v" aria-hidden="true"><span class="cu" data-to="80">80</span>+ → <span class="cu" data-to="6">6</span>–<span class="cu" data-to="7">7</span> h</span><span class="s" aria-hidden="true">per list, by hand and with AutoLog, in one test run</span></p><p class="cs-stat"><span class="sr">3 → 1 files needed to start, now just the spec</span><span class="v" aria-hidden="true"><span class="cu" data-to="3">3</span> → <span class="cu" data-to="1">1</span></span><span class="s" aria-hidden="true">files needed to start, now just the spec</span></p><p class="cs-stat"><span class="sr">4 reasons I wrote for when AutoLog asks a person to check</span><span class="v" aria-hidden="true"><span class="cu" data-to="4">4</span> reasons</span><span class="s" aria-hidden="true">I wrote for when AutoLog asks a person to check</span></p></div></div><div class="cs-beyond"><p class="cs-bh">Beyond the screens</p><p>I wrote the AI’s prompts and the rules for when an item needs review.</p><p>The team wasn’t sure between chat and clear steps. I built both and tested them with users. Clear steps won, so we shipped that.</p></div></section>
 <section class="cs-sec" aria-labelledby="cs-nx"><p class="cs-eb">What’s next</p><h2 class="cs-h" id="cs-nx">Learn from real runs</h2><div class="cs-body"><p>Looking back, I’d put it in front of customers sooner. Real runs show how long a full list really takes.</p></div><div class="cs-stage"><figure class="cs-pic"><img class="il" src="/autolog/img/s-next-l.webp" width="920" height="260" alt="Measures to track next from real runs" loading="lazy" decoding="async"><img class="id" src="/autolog/img/s-next-d.webp" width="920" height="260" alt="Measures to track next from real runs" loading="lazy" decoding="async"><figcaption>What I’d measure next.</figcaption></figure></div></section>
 <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/hanomi/">Hanomi<span aria-hidden="true"> →</span></a></nav>
 </article>
@@ -440,5 +472,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </div>
 <script src="/js/home.js" defer></script>
 
+<script src="/js/motion.js" defer></script>
 </body>
 </html>
