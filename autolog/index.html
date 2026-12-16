@@ -67,6 +67,32 @@ img{display:block;max-width:100%;height:auto}
 [data-theme=dark] .il{display:none}
 [data-theme=dark] .id{display:block}
 
+/* ---- Case study switcher (desktop sidebar on full case study pages, Figma 1001:25699) ---- */
+.swtop{display:none}
+@media (min-width:861px){
+.sw>.top{display:none}
+.sw .swtop{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.sw .bottom{margin-top:48px}
+.swback{align-self:flex-start;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s}
+.swback:hover,.swback:focus-visible{color:var(--text)}
+.swlab{margin-top:32px;font-size:13px;line-height:20px;color:var(--text-2)}
+.swbox{position:relative;margin-top:8px;flex:1 1 0;min-height:64px}
+.swbox::before,.swbox::after{content:"";position:absolute;left:0;right:0;height:48px;pointer-events:none;z-index:1;opacity:0}
+.swbox::before{top:0;background:linear-gradient(var(--bg),transparent)}
+.swbox::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.swbox.up::before,.swbox.down::after{opacity:1}
+.swlist{display:flex;flex-direction:column;gap:2px;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.swlist::-webkit-scrollbar{display:none}
+.swi{display:flex;align-items:center;gap:12px;padding:8px;border-radius:8px;flex:none;font-size:14px;line-height:20px;color:var(--text-2)}
+.swi:hover,.swi:focus-visible{background:var(--hover)}
+.swi.on{background:var(--hover);color:var(--text);font-weight:500}
+.swi:focus-visible{outline-offset:-1px}
+.swth{flex:none;width:64px;height:48px;border-radius:4px;overflow:hidden;background:var(--subtle)}
+.swth img{width:64px;height:48px}
+.swt{min-width:0}
+.sw~main .csp>.back{display:none}
+.sw~main .csp .cs-title{margin-top:0}
+}
 /* ---------- Layout: fixed sidebar + one 600 column (Figma "Home · 600 width test" B, 2026-12-15) ---------- */
 .wrap{max-width:1040px;margin:0 auto;padding:64px 0;display:grid;grid-template-columns:280px minmax(0,600px);column-gap:160px}
 .side{position:sticky;top:64px;align-self:start;height:calc(var(--vh,1vh)*100 - 128px);
@@ -392,7 +418,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap wide">
-<aside class="side" aria-label="About Sathish">
+<aside class="side sw" aria-label="About Sathish">
   <div class="top">
     <nav class="nav" aria-label="Site">
 <a class="nl on" href="/" aria-current="page">Work</a>
@@ -402,6 +428,21 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
     <p class="name"><a href="/">Sathish Udhayakumar</a></p>
     <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
     <p class="now">Now: designing AI features at Krane</p>
+  </div>
+  <div class="swtop">
+    <a class="swback" href="/"><span aria-hidden="true">← </span>Home</a>
+    <p class="swlab" id="swlab">Case studies</p>
+    <div class="swbox"><nav class="swlist" aria-labelledby="swlab">
+      <a class="swi on" href="/autolog/" aria-current="page"><span class="swth"><img class="il" src="/img/home/s-autolog-l.webp" width="64" height="48" alt="" decoding="async"><img class="id" src="/img/home/s-autolog-d.webp" width="64" height="48" alt="" decoding="async"></span><span class="swt">AutoLog</span></a>
+      <a class="swi" href="/hanomi/"><span class="swth"><img class="il" src="/img/home/s-hanomi-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-hanomi-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Hanomi</span></a>
+      <a class="swi" href="/delivery-board/"><span class="swth"><img class="il" src="/img/home/s-delivery-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-delivery-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Delivery Board</span></a>
+      <a class="swi" href="/custom-columns/"><span class="swth"><img class="il" src="/img/home/s-cc-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-cc-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Custom columns</span></a>
+      <a class="swi" href="/spi/"><span class="swth"><img class="il" src="/img/home/s-spi-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-spi-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">SPI Service</span></a>
+      <a class="swi" href="/attendance/"><span class="swth"><img class="il" src="/img/home/s-attendance-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-attendance-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Attendance</span></a>
+      <a class="swi" href="/task-updates/"><span class="swth"><img class="il" src="/img/home/s-task-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-task-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Task updates</span></a>
+      <a class="swi" href="/design-system/"><span class="swth"><img class="il" src="/img/home/s-ds-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-ds-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Design system</span></a>
+      <a class="swi" href="/side-navigation/"><span class="swth"><img class="il" src="/img/home/s-shell-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-shell-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">App shell</span></a>
+    </nav></div>
   </div>
   <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
 <p class="sub">Remote, hybrid or relocation.</p>
@@ -438,6 +479,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </main>
 </div>
 <script src="/js/home.js" defer></script>
-
+<script src="/js/switcher.js" defer></script>
 </body>
 </html>
