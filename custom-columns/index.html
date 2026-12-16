@@ -117,12 +117,12 @@ img{display:block;max-width:100%;height:auto}
 .wide .about .tm{padding:19px 0 20px}.wide .about .tmall{margin-top:16px}  /* teammates quotes fill 920 like Experience (Figma 997:25780) */
 }
 /* Wireframe cards: 4:3 at every width; the wireframe picture sits under the clip, which fades in while playing */
-.media.hv{aspect-ratio:4/3;background:#FAFAFA;transform:translateZ(0)}
+.media.hv{aspect-ratio:4/3;background:#FAFAFA;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 [data-theme=dark] .media.hv{background:#141416}
-.media.hv img{width:100%;height:100%;object-fit:cover}
+.media.hv img{width:100%;height:100%;object-fit:cover;transform:scale(1.012)}
 .media video.cv{display:none}
 @media (prefers-reduced-motion:no-preference){
-.media.hv video.cv{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;background:#FAFAFA;opacity:0;transition:opacity .2s}
+.media.hv video.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.012);background:#FAFAFA;opacity:0;transition:opacity .2s}
 [data-theme=dark] .media.hv video.cv{background:#141416}
 .media.hv video.cv.il{display:block}
 [data-theme=dark] .media.hv video.cv.il{display:none}
