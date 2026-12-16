@@ -69,6 +69,30 @@
       [].forEach.call(c.querySelectorAll('video.cv'), function (v) { v.pause(); });
     }, 200);
   }
+  // Play-once cards (data-once): run by themselves the first time they are half on screen, then hold the finished
+  // design (the end picture) for good. No hover replay, no loop.
+  var once = cards.filter(function (c) { return c.hasAttribute('data-once'); });
+  cards = cards.filter(function (c) { return !c.hasAttribute('data-once'); });
+  function finish(c) {
+    if (c.classList.contains('done')) return;
+    c.classList.add('done');
+    [].forEach.call(c.querySelectorAll('.media img[data-end]'), function (i) { i.src = i.getAttribute('data-end'); });
+    var i = [].filter.call(c.querySelectorAll('.media img'), function (x) { return x.offsetWidth; })[0];
+    var drop = function () { c.classList.remove('on'); };
+    if (i && !i.complete) i.addEventListener('load', drop, { once: true }); else drop();
+  }
+  once.forEach(function (c) {
+    [].forEach.call(c.querySelectorAll('video.cv'), function (v) { v.addEventListener('ended', function () { finish(c); }); });
+  });
+  if (once.length && 'IntersectionObserver' in window) {
+    var io1 = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var c = en.target.closest('.vcard'); io1.unobserve(en.target); on(c);
+      });
+    }, { threshold: 0.5 });
+    once.forEach(function (c) { io1.observe(c.querySelector('.media')); });
+  }
   cards.forEach(function (c) {
     if (touch) return;
     c.addEventListener('mouseenter', function () { on(c); });
@@ -91,7 +115,7 @@
         near.unobserve(en.target);
       });
     }, { rootMargin: '400px 0px' });
-    cards.forEach(function (c) { near.observe(c.querySelector('.media')); });
+    cards.concat(once).forEach(function (c) { near.observe(c.querySelector('.media')); });
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.vpb');
