@@ -124,6 +124,25 @@ img{display:block;max-width:100%;height:auto}
 [data-theme=dark] .wide .media video.cv.il{display:none}
 [data-theme=dark] .wide .media video.cv.id{display:block}
 }
+/* Video card controls (desktop with motion only): pause/play top left, open arrow top right; shown on hover or keyboard focus */
+.vcard{position:relative}
+.vl{display:block}
+.vpb,.vgo{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+.wide .vpb,.wide .vgo{position:absolute;top:12px;z-index:2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.88);color:#171717;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08);opacity:0;transition:opacity .15s}
+.wide .vpb{left:12px;border:0;padding:0;cursor:pointer}
+.wide .vgo{right:12px;pointer-events:none}
+[data-theme=dark] .wide .vpb,[data-theme=dark] .wide .vgo{background:rgba(23,23,23,.86);color:#f5f5f5;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.wide .vpb svg,.wide .vgo svg{width:12px;height:12px}
+.vpb svg{fill:currentColor}
+.vgo svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.vpb .iy,.vpb[aria-pressed=true] .ip{display:none}
+.vpb[aria-pressed=true] .iy{display:block}
+.wide .vcard:hover .vpb,.wide .vcard:hover .vgo,.wide .vcard:focus-within .vpb,.wide .vcard:focus-within .vgo,.wide .vpb[aria-pressed=true]{opacity:1}
+.wide .vpb:focus-visible{outline-offset:2px;border-radius:50%}
+}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference) and (hover:none){.wide .vpb,.wide .vgo{opacity:1}}
+@media (hover:hover) and (pointer:fine){.vcard a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:861px){.wide>main{container-type:inline-size}}

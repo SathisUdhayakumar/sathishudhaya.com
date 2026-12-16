@@ -52,7 +52,7 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       var v = en.target;
-      if (en.isIntersecting && v.offsetParent) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (en.isIntersecting && v.offsetParent && !v.closest('.vcard.held')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       else v.pause();
     });
   }, { threshold: 0.2 });
@@ -61,4 +61,20 @@
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.preload = 'auto'; near.unobserve(en.target); } });
   }, { rootMargin: '600px 0px' });
   vids.forEach(function (v) { io.observe(v); if (v.offsetParent) near.observe(v); });
+})();
+
+/* Card clips: the pause/play button (top left of a video card). A paused card stays paused until played again. */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.vpb');
+    if (!b) return;
+    var card = b.closest('.vcard'), held = !card.classList.contains('held');
+    card.classList.toggle('held', held);
+    b.setAttribute('aria-pressed', held ? 'true' : 'false');
+    b.setAttribute('aria-label', (held ? 'Play video: ' : 'Pause video: ') + b.getAttribute('data-t'));
+    [].forEach.call(card.querySelectorAll('video.cv'), function (v) {
+      if (held) v.pause();
+      else if (v.offsetParent) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  });
 })();
