@@ -83,12 +83,14 @@ img{display:block;max-width:100%;height:auto}
 .swbox.up::before,.swbox.down::after{opacity:1}
 .swlist{display:flex;flex-direction:column;gap:2px;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .swlist::-webkit-scrollbar{display:none}
-.swi{display:flex;align-items:center;gap:12px;padding:8px;border-radius:8px;flex:none;font-size:14px;line-height:20px;color:var(--text-2)}
-.swi:hover,.swi:focus-visible{background:var(--hover)}
-.swi.on{background:var(--hover);color:var(--text);font-weight:500}
+.swi{display:block;padding:4px 12px;border-radius:8px;flex:none;font-size:14px;line-height:20px;color:var(--text-3);transition:color .15s}
+.swi:hover,.swi:focus-visible{color:var(--text)}
+.swi.on{padding:8px;border-radius:14px;background:#F0F0F0;color:var(--text)}
+[data-theme=dark] .swi.on{background:#1C1C1C}
+.swi.on .swt{display:block;margin-top:10px;padding:0 4px;font-size:15px;line-height:24px;font-weight:500}
 .swi:focus-visible{outline-offset:-1px}
-.swth{flex:none;width:64px;height:48px;border-radius:4px;overflow:hidden;background:var(--subtle)}
-.swth img{width:64px;height:48px}
+.swth{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--subtle)}
+.swth img{width:100%;height:100%;object-fit:cover}
 .swt{min-width:0}
 .sw~main .csp>.back{display:none}
 .sw~main .csp .cs-title{margin-top:0}
@@ -561,7 +563,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <section class="hg" id="experiments" aria-labelledby="h-experiments">
 <h3 class="glab" id="h-experiments">Experiments</h3>
 <div class="hero nolink">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp" width="904" height="678"><img src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp" width="904" height="678"><img src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp?v=2" width="904" height="678"><img src="/img/home/exp-l.webp" width="680" height="425" alt="AI that shows its work, still brewing" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp?v=2" width="904" height="678"><img src="/img/home/exp-d.webp" width="680" height="425" alt="AI that shows its work, still brewing" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">AI that shows its work</h3><p class="r">Four patterns for checking an AI answer</p></div>
 </div>
 </section>
