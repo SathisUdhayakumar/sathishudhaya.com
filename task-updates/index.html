@@ -288,19 +288,25 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .rsub,.rbl,.rcs{padding-left:0}
 }
 /* ---- motion: quiet load-in, scroll reveal, page cross-fade (Figma-free, his ask 2026-12-16) ---- */
+.cs-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px}
+.cs-stat{padding:28px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cs-stat+.cs-stat{border-left:1px solid var(--line)}
+.cs-stat .v{font-weight:600;font-size:32px;line-height:40px;color:var(--text);white-space:nowrap}
+.cs-stat .s{font-size:14px;line-height:20px;color:var(--text-2)}
+@media (max-width:860px){.cs-stats{grid-template-columns:1fr}.cs-stat{padding:24px}.cs-stat+.cs-stat{border-left:0;border-top:1px solid var(--line)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .intro .side .nav,.intro .side .name,.intro .side .tag,.intro .side .now,.intro .pbar,
-.intro .grid .hg:first-child .hero,.intro .csp>:nth-child(-n+4),.intro .about>:nth-child(-n+4),.intro .resume>:nth-child(-n+3){animation:rise .5s var(--ease-out) both}
-.intro .side .nav{animation-delay:0ms}.intro .side .name{animation-delay:60ms}.intro .side .tag{animation-delay:120ms}.intro .side .now,.intro .pbar{animation-delay:180ms}
-.intro .grid .hg:first-child .hero{animation-delay:240ms}.intro .grid .hg:first-child .hero+.hero{animation-delay:300ms}
-.intro .csp>:nth-child(2),.intro .about>:nth-child(2),.intro .resume>:nth-child(2){animation-delay:240ms}
-.intro .csp>:nth-child(3),.intro .about>:nth-child(3),.intro .resume>:nth-child(3){animation-delay:300ms}
-.intro .csp>:nth-child(4),.intro .about>:nth-child(4){animation-delay:360ms}
-.intro .csp>:first-child,.intro .about>:first-child,.intro .resume>:first-child{animation-delay:180ms}
-html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);transition-delay:var(--d,0ms)}
+.intro .grid .hg:first-child .hero,.intro .csp>:nth-child(-n+4),.intro .about>:nth-child(-n+4),.intro .resume>:nth-child(-n+3){animation:rise .6s var(--ease-out) both}
+.intro .side .nav{animation-delay:0ms}.intro .side .name{animation-delay:80ms}.intro .side .tag{animation-delay:160ms}.intro .side .now,.intro .pbar{animation-delay:240ms}
+.intro .grid .hg:first-child .hero{animation-delay:320ms}.intro .grid .hg:first-child .hero+.hero{animation-delay:400ms}
+.intro .csp>:nth-child(2),.intro .about>:nth-child(2),.intro .resume>:nth-child(2){animation-delay:320ms}
+.intro .csp>:nth-child(3),.intro .about>:nth-child(3),.intro .resume>:nth-child(3){animation-delay:400ms}
+.intro .csp>:nth-child(4),.intro .about>:nth-child(4){animation-delay:480ms}
+.intro .csp>:first-child,.intro .about>:first-child,.intro .resume>:first-child{animation-delay:240ms}
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--d,0ms)}
 html.js .rv.in{opacity:1;transform:none}
 @view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:var(--ease-out)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:var(--ease-out)}
 @media (min-width:861px){.side{view-transition-name:side}}
 a.hero[href="/autolog/"] .media,.csp>.cs-stage img{view-transition-name:autolog-hero}
 ::view-transition-group(autolog-hero){animation-duration:.5s;animation-timing-function:var(--ease-out)}
