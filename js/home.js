@@ -45,36 +45,62 @@
   tick();
 })();
 
-/* Card clips: play only while on screen (and visible for the current theme), pause when off screen. */
+/* Wireframe cards: the clip fades in over the wireframe and plays from the start while the card is hovered or
+   focused (touch screens: while 60% in view); it fades out and pauses when the pointer or focus leaves.
+   The pause button (top left) holds the clip until pressed again. Reduced motion: no clip, the finished design shows. */
 (function () {
-  var vids = [].slice.call(document.querySelectorAll('video.cv'));
-  if (!vids.length || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      var v = en.target;
-      if (en.isIntersecting && v.offsetParent && !v.closest('.vcard.held')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else v.pause();
-    });
-  }, { threshold: 0.2 });
-  // start loading a clip shortly before it scrolls into view
-  var near = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.preload = 'auto'; near.unobserve(en.target); } });
-  }, { rootMargin: '600px 0px' });
-  vids.forEach(function (v) { io.observe(v); if (v.offsetParent) near.observe(v); });
-})();
-
-/* Card clips: the pause/play button (top left of a video card). A paused card stays paused until played again. */
-(function () {
+  var cards = [].slice.call(document.querySelectorAll('.vcard'));
+  if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function vid(c) { return [].filter.call(c.querySelectorAll('video.cv'), function (v) { return v.offsetParent; })[0]; }
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function on(c) {
+    if (c.classList.contains('on')) return;
+    var v = vid(c); if (!v) return;
+    c.classList.add('on');
+    if (c.classList.contains('held')) return;
+    v.preload = 'auto'; try { v.currentTime = 0; } catch (e) {}
+    play(v);
+  }
+  function off(c) {
+    c.classList.remove('on');
+    setTimeout(function () {
+      if (c.classList.contains('on')) return;
+      [].forEach.call(c.querySelectorAll('video.cv'), function (v) { v.pause(); });
+    }, 200);
+  }
+  cards.forEach(function (c) {
+    if (touch) return;
+    c.addEventListener('mouseenter', function () { on(c); });
+    c.addEventListener('mouseleave', function () { if (!c.contains(document.activeElement)) off(c); });
+    c.addEventListener('focusin', function () { on(c); });
+    c.addEventListener('focusout', function (ev) { if (!c.contains(ev.relatedTarget) && !c.matches(':hover')) off(c); });
+  });
+  if (touch && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { var c = en.target.closest('.vcard'); if (en.isIntersecting) on(c); else off(c); });
+    }, { threshold: 0.6 });
+    cards.forEach(function (c) { io.observe(c.querySelector('.media')); });
+  }
+  // load the clip a little before it is needed, so a hover starts at once
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var v = vid(en.target.closest('.vcard')); if (v) v.preload = 'auto';
+        near.unobserve(en.target);
+      });
+    }, { rootMargin: '400px 0px' });
+    cards.forEach(function (c) { near.observe(c.querySelector('.media')); });
+  }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.vpb');
     if (!b) return;
-    var card = b.closest('.vcard'), held = !card.classList.contains('held');
-    card.classList.toggle('held', held);
+    var c = b.closest('.vcard'), held = !c.classList.contains('held');
+    c.classList.toggle('held', held);
     b.setAttribute('aria-pressed', held ? 'true' : 'false');
     b.setAttribute('aria-label', (held ? 'Play video: ' : 'Pause video: ') + b.getAttribute('data-t'));
-    [].forEach.call(card.querySelectorAll('video.cv'), function (v) {
-      if (held) v.pause();
-      else if (v.offsetParent) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    });
+    var v = vid(c); if (!v) return;
+    if (held) v.pause(); else { c.classList.add('on'); play(v); }
   });
 })();
