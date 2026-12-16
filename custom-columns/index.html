@@ -113,6 +113,7 @@ img{display:block;max-width:100%;height:auto}
 .wide .hero .media img{width:100%;height:100%;object-fit:cover}
 .wide .cap{justify-content:flex-start;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:12px}
 .wide .cap .r{text-align:left}
+.wide .vcard .cap{margin-top:16px}
 .wide .quote{max-width:600px}
 .wide .about .tm{padding:19px 0 20px}.wide .about .tmall{margin-top:16px}  /* teammates quotes fill 920 like Experience (Figma 997:25780) */
 }
@@ -216,6 +217,13 @@ img{display:block;max-width:100%;height:auto}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
 .cap .t{flex:none}
 .cap .r{margin:0;min-width:0;text-align:right}
+.cap .mt{display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:24px;color:#5c5c5c;white-space:nowrap}
+.cap .mtc{display:inline-flex;align-items:center;gap:4px}
+.cap .mt b{font-weight:500;color:#0a0a0a}
+.cap .mti{flex:none;width:20px;height:14px;fill:none;stroke:#0a0a0a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .cap .mt{color:#a3a3a3}
+[data-theme=dark] .cap .mt b{color:#f5f5f5}
+[data-theme=dark] .cap .mti{stroke:#f5f5f5}
 .t{display:block;font-size:16px;line-height:24px;font-weight:500}
 .r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
 .meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
