@@ -56,5 +56,9 @@
       else v.pause();
     });
   }, { threshold: 0.2 });
-  vids.forEach(function (v) { io.observe(v); });
+  // start loading a clip shortly before it scrolls into view
+  var near = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.preload = 'auto'; near.unobserve(en.target); } });
+  }, { rootMargin: '600px 0px' });
+  vids.forEach(function (v) { io.observe(v); if (v.offsetParent) near.observe(v); });
 })();
