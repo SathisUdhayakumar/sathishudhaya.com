@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
 <script src="/js/theme.js"></script>
+<script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were */
+(function(){try{var h=history,k='sy:'+location.pathname,n=performance.getEntriesByType('navigation')[0];if('scrollRestoration'in h)h.scrollRestoration='manual';addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});if(n&&n.type==='back_forward'){var y=+sessionStorage.getItem(k)||0;addEventListener('load',function(){scrollTo(0,y)})}}catch(e){}})()</script>
 <style>
 /* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
 :root{
@@ -147,6 +149,7 @@ a.hero:hover .media img{transform:scale(1.012)}
 .r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
 .meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
 a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (hover:none){a.hero:hover .t,a.row:hover .t{text-decoration:none}a.hero:hover .media img{transform:none}}  /* a tap must not leave the card underlined */
 .soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
 .rows{margin-top:24px}
 .rows li{border-top:1px solid var(--line)}
