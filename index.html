@@ -124,6 +124,25 @@ img{display:block;max-width:100%;height:auto}
 [data-theme=dark] .wide .media video.cv.il{display:none}
 [data-theme=dark] .wide .media video.cv.id{display:block}
 }
+/* Video card controls (desktop with motion only): pause/play top left, open arrow top right; shown on hover or keyboard focus */
+.vcard{position:relative}
+.vl{display:block}
+.vpb,.vgo{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+.wide .vpb,.wide .vgo{position:absolute;top:12px;z-index:2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.88);color:#171717;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08);opacity:0;transition:opacity .15s}
+.wide .vpb{left:12px;border:0;padding:0;cursor:pointer}
+.wide .vgo{right:12px;pointer-events:none}
+[data-theme=dark] .wide .vpb,[data-theme=dark] .wide .vgo{background:rgba(23,23,23,.86);color:#f5f5f5;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.wide .vpb svg,.wide .vgo svg{width:12px;height:12px}
+.vpb svg{fill:currentColor}
+.vgo svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.vpb .iy,.vpb[aria-pressed=true] .ip{display:none}
+.vpb[aria-pressed=true] .iy{display:block}
+.wide .vcard:hover .vpb,.wide .vcard:hover .vgo,.wide .vcard:focus-within .vpb,.wide .vcard:focus-within .vgo,.wide .vpb[aria-pressed=true]{opacity:1}
+.wide .vpb:focus-visible{outline-offset:2px;border-radius:50%}
+}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference) and (hover:none){.wide .vpb,.wide .vgo{opacity:1}}
+@media (hover:hover) and (pointer:fine){.vcard a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:861px){.wide>main{container-type:inline-size}}
@@ -449,10 +468,13 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <div class="grid">
 <section class="hg" id="ai-features" aria-labelledby="h-ai-features">
 <h2 class="glab" id="h-ai-features">AI features</h2>
-<a href="/autolog/" class="hero">
-  <div class="media hv"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/vid/autolog-still-l.webp?v=3" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/autolog-poster-l.webp?v=3"><source src="/img/home/vid/autolog-l.mp4?v=3" type="video/mp4"></video><picture class="id"><source media="(min-width:861px)" srcset="/img/home/vid/autolog-still-d.webp?v=3" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/autolog-poster-d.webp?v=3"><source src="/img/home/vid/autolog-d.mp4?v=3" type="video/mp4"></video></div>
+<div class="hero vcard">
+<a class="vl" href="/autolog/">
+  <div class="media hv"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/vid/autolog-still-l.webp?v=3" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/autolog-poster-l.webp?v=3"><source src="/img/home/vid/autolog-l.mp4?v=3" type="video/mp4"></video><picture class="id"><source media="(min-width:861px)" srcset="/img/home/vid/autolog-still-d.webp?v=3" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/autolog-poster-d.webp?v=3"><source src="/img/home/vid/autolog-d.mp4?v=3" type="video/mp4"></video><span class="vgo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></div>
   <div class="cap"><h3 class="t">AutoLog</h3><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
 </a>
+<button type="button" class="vpb" aria-pressed="false" aria-label="Pause video: AutoLog" data-t="AutoLog"><svg class="ip" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx=".6"/><rect x="7.1" y="2" width="2.4" height="8" rx=".6"/></svg><svg class="iy" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6a.5.5 0 0 0 .76.43l6.1-3.8a.5.5 0 0 0 0-.86l-6.1-3.8a.5.5 0 0 0-.76.43z"/></svg></button>
+</div>
 <a href="/hanomi/" class="hero">
   <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-hanomi-l.webp" width="904" height="678"><img src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-hanomi-d.webp" width="904" height="678"><img src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Hanomi</h3><p class="r">One screen to explain it, more demos booked</p></div>
@@ -475,10 +497,13 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </section>
 <section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
 <h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
-<a href="/attendance/" class="hero">
-  <div class="media hv"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/vid/attendance-still-l.webp?v=3" width="904" height="678"><img src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/attendance-poster-l.webp?v=3"><source src="/img/home/vid/attendance-l.mp4?v=3" type="video/mp4"></video><picture class="id"><source media="(min-width:861px)" srcset="/img/home/vid/attendance-still-d.webp?v=3" width="904" height="678"><img src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/attendance-poster-d.webp?v=3"><source src="/img/home/vid/attendance-d.mp4?v=3" type="video/mp4"></video></div>
+<div class="hero vcard">
+<a class="vl" href="/attendance/">
+  <div class="media hv"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/vid/attendance-still-l.webp?v=3" width="904" height="678"><img src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/attendance-poster-l.webp?v=3"><source src="/img/home/vid/attendance-l.mp4?v=3" type="video/mp4"></video><picture class="id"><source media="(min-width:861px)" srcset="/img/home/vid/attendance-still-d.webp?v=3" width="904" height="678"><img src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true" poster="/img/home/vid/attendance-poster-d.webp?v=3"><source src="/img/home/vid/attendance-d.mp4?v=3" type="video/mp4"></video><span class="vgo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></div>
   <div class="cap"><h3 class="t">Attendance</h3><p class="r">Daily active users went from 20% to 55%</p></div>
 </a>
+<button type="button" class="vpb" aria-pressed="false" aria-label="Pause video: Attendance" data-t="Attendance"><svg class="ip" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx=".6"/><rect x="7.1" y="2" width="2.4" height="8" rx=".6"/></svg><svg class="iy" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6a.5.5 0 0 0 .76.43l6.1-3.8a.5.5 0 0 0 0-.86l-6.1-3.8a.5.5 0 0 0-.76.43z"/></svg></button>
+</div>
 <a href="/task-updates/" class="hero">
   <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-task-l.webp" width="904" height="678"><img src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-task-d.webp" width="904" height="678"><img src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Task updates</h3><p class="r">Project manager drop-off went from 7% to none</p></div>
