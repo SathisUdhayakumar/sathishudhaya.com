@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="cs-open">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -418,18 +418,33 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <script>(function(){var d=document.documentElement;function f(){var z=parseFloat(getComputedStyle(d).zoom)||1;d.style.setProperty('--vh',innerHeight/z/100+'px');var s=document.querySelector('.side');if(!s)return;d.classList.remove('side-flow');var a=s.firstElementChild,b=s.lastElementChild,c=getComputedStyle(s);if(c.position=='sticky'&&a!==b&&a.offsetHeight+b.offsetHeight+parseFloat(getComputedStyle(b).marginTop)>Math.min(innerHeight/z-2*parseFloat(c.top),parseFloat(c.maxHeight)||1e9)+1)d.classList.add('side-flow')}f();addEventListener('DOMContentLoaded',f);addEventListener('load',f);addEventListener('resize',f)})()</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to work</a>
-<div class="wrap wide" inert>
-<aside class="side" aria-label="About Sathish">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap wide">
+<aside class="side sw" aria-label="About Sathish">
   <div class="top">
     <nav class="nav" aria-label="Site">
 <a class="nl on" href="/" aria-current="page">Work</a>
       <a class="nl" href="/about/">About</a>
       <a class="nl" href="/resume/">Resume</a>
     </nav>
-    <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
+    <p class="name"><a href="/">Sathish Udhayakumar</a></p>
     <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
     <p class="now">Now: designing AI features at Krane</p>
+  </div>
+  <div class="swtop">
+    <a class="swback" href="/"><span aria-hidden="true">← </span>Home</a>
+    <p class="swlab" id="swlab">Case studies</p>
+    <div class="swbox"><nav class="swlist" aria-labelledby="swlab">
+      <a class="swi" href="/autolog/"><span class="swth"><img class="il" src="/img/home/s-autolog-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-autolog-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">AutoLog</span></a>
+      <a class="swi" href="/hanomi/"><span class="swth"><img class="il" src="/img/home/s-hanomi-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-hanomi-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Hanomi</span></a>
+      <a class="swi" href="/delivery-board/"><span class="swth"><img class="il" src="/img/home/s-delivery-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-delivery-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Delivery Board</span></a>
+      <a class="swi" href="/custom-columns/"><span class="swth"><img class="il" src="/img/home/s-cc-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-cc-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Custom columns</span></a>
+      <a class="swi" href="/spi/"><span class="swth"><img class="il" src="/img/home/s-spi-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-spi-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">SPI Service</span></a>
+      <a class="swi" href="/attendance/"><span class="swth"><img class="il" src="/img/home/s-attendance-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-attendance-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Attendance</span></a>
+      <a class="swi" href="/task-updates/"><span class="swth"><img class="il" src="/img/home/s-task-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-task-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">Task updates</span></a>
+      <a class="swi on" href="/design-system/" aria-current="page"><span class="swth"><img class="il" src="/img/home/s-ds-l.webp" width="64" height="48" alt="" decoding="async"><img class="id" src="/img/home/s-ds-d.webp" width="64" height="48" alt="" decoding="async"></span><span class="swt">Design system</span></a>
+      <a class="swi" href="/side-navigation/"><span class="swth"><img class="il" src="/img/home/s-shell-l.webp" width="64" height="48" alt="" loading="lazy" decoding="async"><img class="id" src="/img/home/s-shell-d.webp" width="64" height="48" alt="" loading="lazy" decoding="async"></span><span class="swt">App shell</span></a>
+    </nav></div>
   </div>
   <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
 <p class="sub">Remote, hybrid or relocation.</p>
@@ -438,82 +453,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </aside>
 <main id="main" class="content">
 <div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav></div>
-<div class="grid">
-<section class="hg" id="ai-features" aria-labelledby="h-ai-features">
-<h2 class="glab" id="h-ai-features">AI features</h2>
-<a href="/autolog/" class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-autolog-l.webp" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-l.webp"><img src="/img/home/autolog-l.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-autolog-d.webp" width="904" height="678"><source media="(max-width:860px)" srcset="/img/home/autolog-m-d.webp"><img src="/img/home/autolog-d.webp" width="680" height="425" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">AutoLog</h3><p class="r">Spec work cut from 80+ hours to 6–7</p></div>
-</a>
-<a href="/hanomi/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-hanomi-l.webp" width="904" height="678"><img src="/img/home/hanomi-l.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-hanomi-d.webp" width="904" height="678"><img src="/img/home/hanomi-d.webp" width="680" height="425" alt="Hanomi home page: an AI tool for design engineers, with a 2D engineering drawing" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">Hanomi</h3><p class="r">One screen to explain it, more demos booked</p></div>
-</a>
-</section>
-<section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
-<h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
-<a href="/delivery-board/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-delivery-l.webp" width="904" height="678"><img src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-delivery-d.webp" width="904" height="678"><img src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">Delivery Board</h3><p class="r">Active users went from 17% to 80%</p></div>
-</a>
-<a href="/custom-columns/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-cc-l.webp" width="904" height="678"><img src="/img/home/cc-l.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-cc-d.webp" width="904" height="678"><img src="/img/home/cc-d.webp" width="680" height="425" alt="Powerplay task list with custom columns for pour zone, planned and used concrete" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">Custom columns</h3><p class="r">Retention of active task users up 25%</p></div>
-</a>
-<a href="/spi/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-spi-l.webp" width="904" height="678"><img src="/img/home/spi-l.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-spi-d.webp" width="904" height="678"><img src="/img/home/spi-d.webp" width="680" height="425" alt="SPI Service web app: open tickets and the customer’s machines" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">SPI Service</h3><p class="r">One ticket to replace four handoffs, in build</p></div>
-</a>
-</section>
-<section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
-<h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
-<a href="/attendance/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-attendance-l.webp" width="904" height="678"><img src="/img/home/attendance-l.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-attendance-d.webp" width="904" height="678"><img src="/img/home/attendance-d.webp" width="680" height="425" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">Attendance</h3><p class="r">Daily active users went from 20% to 55%</p></div>
-</a>
-<a href="/task-updates/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-task-l.webp" width="904" height="678"><img src="/img/home/task-l.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-task-d.webp" width="904" height="678"><img src="/img/home/task-d.webp" width="680" height="425" alt="Two phone screens: a tower’s task list and a daily progress update" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">Task updates</h3><p class="r">Project manager drop-off went from 7% to none</p></div>
-</a>
-</section>
-<section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
-<h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
-<a href="/design-system/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-ds-l.webp" width="904" height="678"><img src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-ds-d.webp" width="904" height="678"><img src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">Design system</h3><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
-</a>
-<a href="/side-navigation/" data-sheet class="hero">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-shell-l.webp" width="904" height="678"><img src="/img/home/shell-l.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-shell-d.webp" width="904" height="678"><img src="/img/home/shell-d.webp" width="680" height="425" alt="Krane app shell: the side menu with project switcher next to the materials list" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">App shell</h3><p class="r">21 menu rows became 6, questions stopped</p></div>
-</a>
-</section>
-<section class="hg" id="experiments" aria-labelledby="h-experiments">
-<h2 class="glab" id="h-experiments">Experiments</h2>
-<div class="hero nolink">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp" width="904" height="678"><img src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp" width="904" height="678"><img src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">AI that shows its work</h3><p class="r">Four patterns for checking an AI answer</p></div>
-</div>
-</section>
-</div><figure class="quote">
-  <blockquote><p>“Any team building complex B2B or AI products would be lucky to have him.”</p></blockquote>
-  <figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption>
-  <a class="more" href="/about/#teammates">More from teammates on About<span aria-hidden="true"> →</span></a>
-</figure>
-<footer class="foot">
-  <div class="foot-contact"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
-<p class="sub">Remote, hybrid or relocation.</p>
-<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
-<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
-  <p class="fine"><a href="/resume/">Resume</a></p>
-</footer>
-</main>
-</div>
-<div class="cs-layer" id="cs-layer" data-cs="design-system" data-title="Design system case study · Sathish Udhayakumar">
-<div class="cs-scrim" aria-hidden="true"></div>
-<div class="cs-sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cs-title">
-<header class="cs-head"><p class="cs-ht"><b>Design system</b> · Krane</p>
-<a class="cs-close" href="/" data-cs-close aria-label="Close case study"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header>
-<article class="cs-in cs-flat">
+<article class="csp cs-flat">
+<a class="back" href="/"><span aria-hidden="true">← </span>All work</a>
 <h1 class="cs-title" id="cs-title">Krane Design System: dev questions per sprint, down from 10+ to 1–2</h1>
 <p class="cs-lead g24">Krane makes software for construction teams. As its only designer, I built Krane’s first design system: the tokens, components and rules that every screen is built on.</p>
 <dl class="cs-facts g24"><div class="cs-fact"><dt>Role</dt><dd><b class="w5">The only designer, end to end</b></dd></div><div class="cs-fact"><dt>Team</dt><dd><b class="w5">2 developers built it with me</b></dd></div><div class="cs-fact"><dt>Timeline</dt><dd><b class="w5">4–5 months, live since early 2026</b></dd></div></dl>
@@ -578,11 +519,18 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <p class="cs-p g12">Once it was live, I audited it again. Some gaps only showed up when the parts met real screens: dialogs that didn’t scroll, and no “are you sure” before bulk deletes.</p>
 <p class="cs-p g12">Next time I’d start the form specs sooner, alongside the tokens. Every spec now also asks about long content, slow saves and bulk actions. Since then, every gap from that audit is closed: the missing hover, disabled and error states, a second spec page for Text field, and dark as a true mode.</p>
 <figure class="cs-pic g24"><img class="il" src="/design-system/img/s-audit-l.webp" width="960" height="435" alt="Checked again after launch" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-audit-d.webp" width="960" height="435" alt="Checked again after launch" loading="lazy" decoding="async"></figure>
-<nav class="cs-next g72" aria-label="Next case study"><span>Next case study</span><a href="/side-navigation/" data-sheet>App shell<span aria-hidden="true"> →</span></a></nav>
+<nav class="cs-next g72" aria-label="Next case study"><span>Next case study</span><a href="/side-navigation/">App shell<span aria-hidden="true"> →</span></a></nav>
 </article>
-</div>
+<footer class="foot">
+  <div class="foot-contact"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
+<p class="sub">Remote, hybrid or relocation.</p>
+<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
+<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
+  <p class="fine"><a href="/resume/">Resume</a></p>
+</footer>
+</main>
 </div>
 <script src="/js/home.js" defer></script>
-<script src="/js/sheet.js" defer></script>
+<script src="/js/switcher.js" defer></script>
 </body>
 </html>
