@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
 <script src="/js/theme.js"></script>
+<script>/* motion hooks: .js = JS runs (reveal may hide), .intro = first page of this visit (load-in plays once) */
+(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('seen')){d.classList.add('intro');sessionStorage.setItem('seen','1')}}catch(e){}})()</script>
 <script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
    iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
    we put the page back at the top a few times until load settles, unless the person has started scrolling. */
@@ -42,6 +44,7 @@ addEventListener('pageshow',function(e){if(!e.persisted)top()})}catch(e){}})()</
   --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,0,0,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 :root[data-theme=dark]{
@@ -148,18 +151,18 @@ img{display:block;max-width:100%;height:auto}
 .gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
 .hero{display:block;margin-top:20px}
 .media{position:relative;aspect-ratio:600/338;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
-.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.media img,.media video{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
 .media picture.il,[data-theme=dark] .media picture.id{display:contents}
 [data-theme=dark] .media picture.il{display:none}
-a.hero:hover .media img{transform:scale(1.012)}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
 .cap .t{flex:none}
 .cap .r{margin:0;min-width:0;text-align:right}
 .t{display:block;font-size:16px;line-height:24px;font-weight:500}
 .r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
 .meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
-a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-@media (hover:none){a.hero:hover .t,a.row:hover .t{text-decoration:none}a.hero:hover .media img{transform:none}}  /* a tap must not leave the card underlined */
+/* hover (mouse only): picture eases in 2%, title underline fades in */
+.hero .t,a.row .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){a.hero:hover .media img,a.hero:hover .media video{transform:scale(1.02)}a.hero:hover .t,a.row:hover .t{text-decoration-color:currentColor}}
 .soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
 .rows{margin-top:24px}
 .rows li{border-top:1px solid var(--line)}
@@ -283,6 +286,29 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
   .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .rsub,.rbl,.rcs{padding-left:0}
+}
+/* ---- motion: quiet load-in, scroll reveal, page cross-fade (Figma-free, his ask 2026-12-16) ---- */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.intro .side .nav,.intro .side .name,.intro .side .tag,.intro .side .now,.intro .pbar,
+.intro .grid .hg:first-child .hero,.intro .csp>:nth-child(-n+4),.intro .about>:nth-child(-n+4),.intro .resume>:nth-child(-n+3){animation:rise .5s var(--ease-out) both}
+.intro .side .nav{animation-delay:0ms}.intro .side .name{animation-delay:60ms}.intro .side .tag{animation-delay:120ms}.intro .side .now,.intro .pbar{animation-delay:180ms}
+.intro .grid .hg:first-child .hero{animation-delay:240ms}.intro .grid .hg:first-child .hero+.hero{animation-delay:300ms}
+.intro .csp>:nth-child(2),.intro .about>:nth-child(2),.intro .resume>:nth-child(2){animation-delay:240ms}
+.intro .csp>:nth-child(3),.intro .about>:nth-child(3),.intro .resume>:nth-child(3){animation-delay:300ms}
+.intro .csp>:nth-child(4),.intro .about>:nth-child(4){animation-delay:360ms}
+.intro .csp>:first-child,.intro .about>:first-child,.intro .resume>:first-child{animation-delay:180ms}
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);transition-delay:var(--d,0ms)}
+html.js .rv.in{opacity:1;transform:none}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:var(--ease-out)}
+@media (min-width:861px){.side{view-transition-name:side}}
+a.hero[href="/autolog/"] .media,.csp>.cs-stage img{view-transition-name:autolog-hero}
+::view-transition-group(autolog-hero){animation-duration:.5s;animation-timing-function:var(--ease-out)}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation:none!important}
+  html.js .rv{opacity:1;transform:none;transition:none}
+  a.hero:hover .media img,a.hero:hover .media video{transform:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
@@ -440,5 +466,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </div>
 <script src="/js/home.js" defer></script>
 
+<script src="/js/motion.js" defer></script>
 </body>
 </html>
