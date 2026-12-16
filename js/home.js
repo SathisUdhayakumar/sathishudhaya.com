@@ -47,7 +47,7 @@
 
 /* Wireframe cards: the clip fades in over the wireframe and plays from the start while the card is hovered or
    focused (touch screens: while 60% in view); it fades out and pauses when the pointer or focus leaves.
-   The pause button (top left) holds the clip until pressed again. Reduced motion: no clip, the finished design shows. */
+   The pause button (top left) holds the clip until pressed again; on a play-once card that has finished it replays. Reduced motion: no clip, the finished design shows. */
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.vcard'));
   if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -75,13 +75,28 @@
   cards = cards.filter(function (c) { return !c.hasAttribute('data-once'); });
   function finish(c) {
     if (c.classList.contains('done')) return;
-    c.classList.add('done');
+    c.classList.add('done'); c.classList.remove('held');
+    var b = c.querySelector('.vpb');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Replay video: ' + b.getAttribute('data-t')); }
     [].forEach.call(c.querySelectorAll('.media img[data-end]'), function (i) { i.src = i.getAttribute('data-end'); });
     var i = [].filter.call(c.querySelectorAll('.media img'), function (x) { return x.offsetWidth; })[0];
     var drop = function () { c.classList.remove('on'); };
     if (i && !i.complete) i.addEventListener('load', drop, { once: true }); else drop();
   }
+  // Replay: back to the start, the clip plays once more and holds the finished design again.
+  function replay(c) {
+    var v = vid(c); if (!v) return;
+    c.classList.remove('done', 'held');
+    var b = c.querySelector('.vpb');
+    if (b) b.setAttribute('aria-label', 'Pause video: ' + b.getAttribute('data-t'));
+    v.preload = 'auto'; try { v.currentTime = 0; } catch (e) {}
+    c.classList.add('on'); play(v);
+    setTimeout(function () {
+      [].forEach.call(c.querySelectorAll('.media img[data-rest]'), function (i) { i.src = i.getAttribute('data-rest'); });
+    }, 250);
+  }
   once.forEach(function (c) {
+    [].forEach.call(c.querySelectorAll('.media img[data-end]'), function (i) { i.setAttribute('data-rest', i.getAttribute('src')); });
     [].forEach.call(c.querySelectorAll('video.cv'), function (v) { v.addEventListener('ended', function () { finish(c); }); });
   });
   if (once.length && 'IntersectionObserver' in window) {
@@ -120,7 +135,9 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.vpb');
     if (!b) return;
-    var c = b.closest('.vcard'), held = !c.classList.contains('held');
+    var c = b.closest('.vcard');
+    if (c.classList.contains('done')) { replay(c); return; }
+    var held = !c.classList.contains('held');
     c.classList.toggle('held', held);
     b.setAttribute('aria-pressed', held ? 'true' : 'false');
     b.setAttribute('aria-label', (held ? 'Play video: ' : 'Pause video: ') + b.getAttribute('data-t'));
