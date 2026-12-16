@@ -258,6 +258,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .tl:hover{text-decoration-thickness:2px}
 .xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
+.xh.wh{margin-top:0}  /* Home: "Work" heading above the cards, same style as About's Experience */
 .job{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
 .jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
@@ -468,9 +469,10 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </aside>
 <main id="main" class="content">
 <div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav></div>
+<h2 class="xh wh">Work</h2>
 <div class="grid">
 <section class="hg" id="ai-features" aria-labelledby="h-ai-features">
-<h2 class="glab" id="h-ai-features">AI features</h2>
+<h3 class="glab" id="h-ai-features">AI features</h3>
 <div class="hero vcard">
 <a class="vl" href="/autolog/">
   <div class="media hv"><picture class="il"><source media="(prefers-reduced-motion: reduce)" srcset="/img/home/vid/autolog-still-l.webp?v=6"><img src="/img/home/vid/autolog-rest-l.webp?v=6" width="904" height="678" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="eager" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true"><source src="/img/home/vid/autolog-l.mp4?v=6" type="video/mp4"></video><picture class="id"><source media="(prefers-reduced-motion: reduce)" srcset="/img/home/vid/autolog-still-d.webp?v=6"><img src="/img/home/vid/autolog-rest-d.webp?v=6" width="904" height="678" alt="Spec Book screen in AutoLog: AI reads a spec and lists materials for review" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true"><source src="/img/home/vid/autolog-d.mp4?v=6" type="video/mp4"></video><span class="vgo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></div>
@@ -484,7 +486,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </a>
 </section>
 <section class="hg" id="workflow-tools" aria-labelledby="h-workflow-tools">
-<h2 class="glab" id="h-workflow-tools">Workflow tools</h2>
+<h3 class="glab" id="h-workflow-tools">Workflow tools</h3>
 <a href="/delivery-board/" class="hero">
   <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-delivery-l.webp" width="904" height="678"><img src="/img/home/delivery-l.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-delivery-d.webp" width="904" height="678"><img src="/img/home/delivery-d.webp" width="680" height="425" alt="Delivery Board calendar showing the week’s material deliveries" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Delivery Board</h3><p class="r">Active users went from 17% to 80%</p></div>
@@ -499,7 +501,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </a>
 </section>
 <section class="hg" id="apps-on-the-move" aria-labelledby="h-apps-on-the-move">
-<h2 class="glab" id="h-apps-on-the-move">Apps for people on the move</h2>
+<h3 class="glab" id="h-apps-on-the-move">Apps for people on the move</h3>
 <div class="hero vcard">
 <a class="vl" href="/attendance/">
   <div class="media hv"><picture class="il"><source media="(prefers-reduced-motion: reduce)" srcset="/img/home/vid/attendance-still-l.webp?v=6"><img src="/img/home/vid/attendance-rest-l.webp?v=6" width="904" height="678" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv il" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true"><source src="/img/home/vid/attendance-l.mp4?v=6" type="video/mp4"></video><picture class="id"><source media="(prefers-reduced-motion: reduce)" srcset="/img/home/vid/attendance-still-d.webp?v=6"><img src="/img/home/vid/attendance-rest-d.webp?v=6" width="904" height="678" alt="Two phone screens: marking labour attendance and the saved day" loading="lazy" decoding="async"></picture><video class="cv id" width="904" height="678" muted loop playsinline preload="none" aria-hidden="true"><source src="/img/home/vid/attendance-d.mp4?v=6" type="video/mp4"></video><span class="vgo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></div>
@@ -513,7 +515,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </a>
 </section>
 <section class="hg" id="systems-and-navigation" aria-labelledby="h-systems-and-navigation">
-<h2 class="glab" id="h-systems-and-navigation">Systems and navigation</h2>
+<h3 class="glab" id="h-systems-and-navigation">Systems and navigation</h3>
 <a href="/design-system/" class="hero">
   <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-ds-l.webp" width="904" height="678"><img src="/img/home/ds-l.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-ds-d.webp" width="904" height="678"><img src="/img/home/ds-d.webp" width="680" height="425" alt="Materials table built with the Krane design system" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">Design system</h3><p class="r">Dev questions per sprint from 10+ to 1–2</p></div>
@@ -524,7 +526,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </a>
 </section>
 <section class="hg" id="experiments" aria-labelledby="h-experiments">
-<h2 class="glab" id="h-experiments">Experiments</h2>
+<h3 class="glab" id="h-experiments">Experiments</h3>
 <div class="hero nolink">
   <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp" width="904" height="678"><img src="/img/home/exp-l.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp" width="904" height="678"><img src="/img/home/exp-d.webp" width="680" height="425" alt="Ask the policy: an AI-filled expense report with a row that needs a look" loading="lazy" decoding="async"></picture></div>
   <div class="cap"><h3 class="t">AI that shows its work</h3><p class="r">Four patterns for checking an AI answer</p></div>
