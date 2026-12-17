@@ -333,25 +333,23 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .rtop+.xh{margin-top:56px}
 .btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
 .btn2:hover{background:var(--hover)}
-/* cleaner version (Figma Ideas 1188:25700): no lines, company + role inline (About .job rows), case study names are the links */
-.resume .xh{margin-bottom:24px}
-.rjobs{display:flex;flex-direction:column;gap:64px;margin-top:32px}
-.rjobs.rf{gap:24px;margin-top:0}
-.rlab{margin:64px 0 16px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-2)}
-.resume .xh{margin-top:64px}
+/* final version "B · 2" (Figma Ideas 1214:26049): company + role row, one paragraph, case study links; skills with tools; no lines */
+.resume .xh{margin:64px 0 20px}
 .resume .rtop+.xh{margin-top:56px}
-.resume .jobs{gap:12px}
-.rco{font-size:16px;line-height:24px;font-weight:500;color:var(--text)}
-.rrd{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;line-height:24px;color:var(--text-2)}
-.rsub{margin-top:8px;font-size:15px;line-height:24px;color:var(--text-2)}
-.rit{display:flex;flex-direction:column;gap:20px;margin-top:24px}
-.rit li{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:24px;color:var(--text-2)}
-.rin{align-self:flex-start;font-weight:500;color:var(--text)}
-a.rin:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.rkv{display:flex;flex-direction:column;gap:16px;margin:0}
-.rkv div{display:flex;gap:0}
-.rkv dt{flex:none;width:160px;font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
-.rkv dd{margin:0;flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
+.rjobs{display:flex;flex-direction:column;gap:36px}
+.rjob{display:flex;flex-direction:column;gap:4px}
+.rrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:15px;line-height:24px;font-weight:400}
+.rnm b{font-weight:500;color:var(--text)}.rnm span{margin-left:8px;color:var(--text-2)}
+.rp{font-size:15px;line-height:24px;color:var(--text-2)}
+.rlk{display:flex;flex-wrap:wrap;column-gap:20px;padding-top:5px;font-size:15px;line-height:24px;font-weight:500}
+.rlk a{color:var(--text)}
+.rlk a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.rsk{display:flex;flex-direction:column;gap:14px;margin:0}
+.rsk div{display:flex;gap:24px;font-size:15px;line-height:24px}
+.rsk dt{flex:none;width:136px;color:var(--text-2)}
+.rsk dd{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;color:var(--text)}
+.rsk .rtools{color:var(--text-2)}
+.rbd{display:flex;flex-direction:column;gap:8px}
 .nw{white-space:nowrap}
 @media (max-width:860px){
   html{scroll-padding-top:64px;overflow-anchor:none}
@@ -403,8 +401,9 @@ a.rin:hover{text-decoration:underline;text-decoration-thickness:1px;text-underli
   .job{flex-wrap:nowrap}
   .job .jn{flex:none}
   .job .jr{order:0;flex-basis:auto}
-  .rkv div{flex-direction:column}
-  .rkv dt{width:auto}
+  .rsk div{flex-direction:column;gap:2px}
+  .rsk dt{width:auto}
+  .rrow{flex-wrap:wrap;column-gap:12px}
 }
 /* Resume printed from the browser (Cmd+P): one A4 sheet, light, content only (his ask 2026-12-17) */
 .rprint{display:none}
@@ -416,27 +415,23 @@ a.rin:hover{text-decoration:underline;text-decoration-thickness:1px;text-underli
   .side,.pbar,.foot,.skip,.rtop,.btn2,[data-theme-toggle]{display:none!important}
   .wrap.wide.narrow{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
   .content{padding:0!important;margin:0!important}
-  .resume{font-size:10px;line-height:14px}
-  .rprint{display:block;margin-bottom:12px}
-  .rpn{font-size:16px;line-height:20px;font-weight:600;color:var(--text)}
-  .rpt,.rpc{font-size:10px;line-height:14px;color:var(--text-2)}
-  .resume .xh,.resume .rtop+.xh{margin:14px 0 6px;font-size:13px;line-height:18px}
-  .rprint+.xh{margin-top:0}
-  .rjobs{gap:10px;margin-top:6px}
-  .rjobs.rf{gap:6px;margin-top:0}
-  .rlab{margin:10px 0 4px;font-size:10px;line-height:14px}
-  .rco{font-size:11px;line-height:15px}
-  .rrd,.rsub,.rit li,.jr,.jn,.rkv dt,.rkv dd{font-size:10px;line-height:14px}
-  .jw{font-size:9px;line-height:14px}
-  .rsub{margin-top:2px}
-  .rit{gap:4px;margin-top:5px}
-  .rit li{gap:0}
-  .rin{color:var(--text)!important;text-decoration:none!important}
-  .resume .jobs{gap:3px}
-  .rkv{gap:3px}
-  .rkv dt{width:90px}
-  .rkv div{flex-direction:row!important}
-  .rjob,.rit li,.rkv div,.job{break-inside:avoid}
+  .resume{font-size:10.5px;line-height:15px}
+  .rprint{display:block;margin-bottom:4px}
+  .rpn{font-size:18px;line-height:24px;font-weight:600;color:var(--text)}
+  .rpt,.rpc{font-size:10.5px;line-height:15px;color:var(--text-2)}
+  .resume .xh,.resume .rtop+.xh{margin:18px 0 7px;font-size:13px;line-height:18px}
+  .rjobs{gap:12px}
+  .rjob{gap:1px}
+  .rrow,.rp,.rlk,.rsk div{font-size:10.5px;line-height:15px}
+  .rrow .jw{font-size:9px;line-height:15px}
+  .rlk{padding-top:2px;column-gap:12px}
+  .rlk a{color:var(--text)!important;text-decoration:none!important}
+  .rsk{gap:5px}
+  .rsk div{gap:16px}
+  .rsk dt{width:90px}
+  .rsk div{flex-direction:row!important}
+  .rbd{gap:3px}
+  .rjob,.rsk div,.rrow{break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
