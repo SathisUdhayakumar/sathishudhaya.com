@@ -20,6 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
 <script src="/js/theme.js"></script>
+<script>try{if(!sessionStorage.getItem('wb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wl');sessionStorage.setItem('wb-seen','1')}catch(e){}</script>
+<style>html.wl body>:not(.wlo){visibility:hidden;animation:wlf 0s 1.5s forwards}@keyframes wlf{to{visibility:visible}}
+.wlo{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--bg);--p:-180px;-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px));mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px))}
+.wlo canvas{display:block}@media print{.wlo{display:none}html.wl body>*{visibility:visible}}</style>
 <script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
    iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
    we put the page back at the top a few times until load settles, unless the person has started scrolling. */
@@ -660,6 +664,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </main>
 </div>
 <script src="/js/home.js" defer></script>
-<script src="/js/switcher.js" defer></script><script src="/js/case.js" defer></script>
+<script src="/js/load.js" defer></script><script src="/js/switcher.js" defer></script><script src="/js/case.js" defer></script>
 </body>
 </html>
