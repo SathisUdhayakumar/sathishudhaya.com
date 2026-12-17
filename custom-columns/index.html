@@ -75,23 +75,18 @@ img{display:block;max-width:100%;height:auto}
 .sw .bottom{margin-top:48px}
 .swback{align-self:flex-start;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s}
 .swback:hover,.swback:focus-visible{color:var(--text)}
-.swlab{margin-top:32px;font-size:13px;line-height:20px;color:var(--text-2)}
-.swbox{position:relative;margin-top:8px;flex:1 1 0;min-height:64px}
-.swbox::before,.swbox::after{content:"";position:absolute;left:0;right:0;height:48px;pointer-events:none;z-index:1;opacity:0}
+.swbox{position:relative;margin-top:40px;flex:1 1 0;min-height:64px}
+.swbox::before,.swbox::after{content:"";position:absolute;left:0;right:0;height:40px;pointer-events:none;z-index:1;opacity:0}
 .swbox::before{top:0;background:linear-gradient(var(--bg),transparent)}
 .swbox::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
 .swbox.up::before,.swbox.down::after{opacity:1}
-.swlist{display:flex;flex-direction:column;gap:2px;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+/* plain list (Figma 1143:25701): 15/24, rows 40 apart, left edge = back link; padding keeps the focus ring and the last underline unclipped */
+.swlist{display:flex;flex-direction:column;align-items:flex-start;gap:16px;height:100%;margin:0 -4px;padding:0 4px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .swlist::-webkit-scrollbar{display:none}
-.swi{display:block;padding:4px 12px;border-radius:8px;flex:none;font-size:14px;line-height:20px;color:var(--text-3);transition:color .15s}
+.swi{position:relative;display:block;flex:none;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s}
 .swi:hover,.swi:focus-visible{color:var(--text)}
-.swi.on{padding:8px;border-radius:14px;background:#F0F0F0;color:var(--text)}
-[data-theme=dark] .swi.on{background:#1C1C1C}
-.swi.on .swt{display:block;margin-top:10px;padding:0 4px;font-size:15px;line-height:24px;font-weight:500}
-.swi:focus-visible{outline-offset:-1px}
-.swth{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--subtle)}
-.swth img{width:100%;height:100%;object-fit:cover}
-.swt{min-width:0}
+.swi.on{color:var(--text);font-weight:500}
+.swi.on::after{content:"";position:absolute;left:0;right:0;top:30px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
 .sw~main .csp>.back{display:none}
 .sw~main .csp .cs-title{margin-top:0}
 }
@@ -172,7 +167,7 @@ img{display:block;max-width:100%;height:auto}
 .nl{position:relative;display:inline-block;padding:0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
 .nl:hover,.nl:focus-visible{color:var(--text)}
 .nl.on{color:var(--text);font-weight:500}
-.nl.on::after{content:"";position:absolute;left:0;right:0;top:23px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}  /* current page: 1.5px line 6px under the baseline, round ends (Figma 1117:35864 B) */
+.nl.on::after{content:"";position:absolute;left:0;right:0;top:30px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}  /* current page: 1.5px line 6px below the text box, round ends (Figma 1117:35864 B) */
 
 .slinks{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start}
 .sl{display:inline-flex;align-items:center;gap:4px;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
@@ -320,7 +315,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .pnav a:hover,.pnav a:focus-visible{color:var(--text)}
   .pnav a{position:relative}
   .pnav a.on{color:var(--text);font-weight:500}
-  .pnav a.on::after{content:"";position:absolute;left:0;right:0;top:35px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
+  .pnav a.on::after{content:"";position:absolute;left:0;right:0;top:42px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
   .name{font-weight:500;margin-top:0;font-size:16px;line-height:24px}
   .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
   .tabs{display:block;border-bottom:1px solid var(--line)}
@@ -481,17 +476,16 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   </div>
   <div class="swtop">
     <a class="swback" href="/"><span aria-hidden="true">← </span>All work</a>
-    <p class="swlab" id="swlab">Case studies</p>
-    <div class="swbox"><nav class="swlist" aria-labelledby="swlab">
-      <a class="swi" href="/autolog/"><span class="swt">AutoLog</span></a>
-      <a class="swi" href="/hanomi/"><span class="swt">Hanomi</span></a>
-      <a class="swi" href="/delivery-board/"><span class="swt">Delivery Board</span></a>
-      <a class="swi on" href="/custom-columns/" aria-current="page"><span class="swth"><img class="il" src="/img/home/vid/cc-end-l.webp?v=25" width="896" height="672" alt="" decoding="async"><img class="id" src="/img/home/vid/cc-end-d.webp?v=25" width="896" height="672" alt="" decoding="async"></span><span class="swt">Custom columns</span></a>
-      <a class="swi" href="/spi/"><span class="swt">SPI Service</span></a>
-      <a class="swi" href="/attendance/"><span class="swt">Attendance</span></a>
-      <a class="swi" href="/task-updates/"><span class="swt">Task updates</span></a>
-      <a class="swi" href="/design-system/"><span class="swt">Design system</span></a>
-      <a class="swi" href="/side-navigation/"><span class="swt">App shell</span></a>
+    <div class="swbox"><nav class="swlist" aria-label="Case studies">
+      <a class="swi" href="/autolog/">AutoLog</a>
+      <a class="swi" href="/hanomi/">Hanomi</a>
+      <a class="swi" href="/delivery-board/">Delivery Board</a>
+      <a class="swi on" href="/custom-columns/" aria-current="page">Custom columns</a>
+      <a class="swi" href="/spi/">SPI Service</a>
+      <a class="swi" href="/attendance/">Attendance</a>
+      <a class="swi" href="/task-updates/">Task updates</a>
+      <a class="swi" href="/design-system/">Design system</a>
+      <a class="swi" href="/side-navigation/">App shell</a>
     </nav></div>
   </div>
   <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>

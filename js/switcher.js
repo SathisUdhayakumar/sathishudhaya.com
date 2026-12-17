@@ -3,12 +3,12 @@
 (function () {
   var box = document.querySelector('.swbox'), list = box && box.querySelector('.swlist');
   if (!list) return;
-  var ITEM = 66, HALF = 32;  // 64 tall + 2 gap; half an item
+  var ITEM = 40, HALF = 20;  // 24 tall + 16 gap; half a row
   function size() {
     if (!box.offsetParent) return;  // phone: the switcher is hidden
     box.style.flex = ''; box.style.height = '';
     var side = box.closest('.side'), sticky = getComputedStyle(side).position === 'sticky';
-    var last = list.lastElementChild, all = last.offsetTop + last.offsetHeight, avail = sticky ? box.clientHeight : 428;
+    var last = list.lastElementChild, all = last.offsetTop + last.offsetHeight + 10,  /* + list bottom padding (room for the underline) */ avail = sticky ? box.clientHeight : 428;
     var h = all <= avail ? all : Math.max(ITEM + HALF - 2, Math.floor((avail - HALF) / ITEM) * ITEM + HALF);
     box.style.flex = 'none'; box.style.height = h + 'px';
     fades();
