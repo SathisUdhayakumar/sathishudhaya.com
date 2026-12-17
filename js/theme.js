@@ -60,7 +60,7 @@
     if (!b) return;
     var t = next();
     fade(function () { set(t); });
-    label(b);
+    [].forEach.call(document.querySelectorAll('[data-theme-toggle]'), label);
   });
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('[data-theme-toggle]'), label);
