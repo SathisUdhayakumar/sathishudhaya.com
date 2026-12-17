@@ -406,6 +406,38 @@ a.rin:hover{text-decoration:underline;text-decoration-thickness:1px;text-underli
   .rkv div{flex-direction:column}
   .rkv dt{width:auto}
 }
+/* Resume printed from the browser (Cmd+P): one A4 sheet, light, content only (his ask 2026-12-17) */
+.rprint{display:none}
+@media print{
+  @page{size:A4;margin:14mm 15mm}
+  :root,:root[data-theme=dark]{--bg:#fff;--text:#121212;--text-2:#5c5c5c;--text-3:#8a8a8a;--line:#e5e5e5;color-scheme:light}
+  html{zoom:1!important}
+  body{background:#fff!important}
+  .side,.pbar,.foot,.skip,.rtop,.btn2,[data-theme-toggle]{display:none!important}
+  .wrap.wide.narrow{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
+  .content{padding:0!important;margin:0!important}
+  .resume{font-size:10px;line-height:14px}
+  .rprint{display:block;margin-bottom:12px}
+  .rpn{font-size:16px;line-height:20px;font-weight:600;color:var(--text)}
+  .rpt,.rpc{font-size:10px;line-height:14px;color:var(--text-2)}
+  .resume .xh,.resume .rtop+.xh{margin:14px 0 6px;font-size:13px;line-height:18px}
+  .rprint+.xh{margin-top:0}
+  .rjobs{gap:10px;margin-top:6px}
+  .rjobs.rf{gap:6px;margin-top:0}
+  .rlab{margin:10px 0 4px;font-size:10px;line-height:14px}
+  .rco{font-size:11px;line-height:15px}
+  .rrd,.rsub,.rit li,.jr,.jn,.rkv dt,.rkv dd{font-size:10px;line-height:14px}
+  .jw{font-size:9px;line-height:14px}
+  .rsub{margin-top:2px}
+  .rit{gap:4px;margin-top:5px}
+  .rit li{gap:0}
+  .rin{color:var(--text)!important;text-decoration:none!important}
+  .resume .jobs{gap:3px}
+  .rkv{gap:3px}
+  .rkv dt{width:90px}
+  .rkv div{flex-direction:row!important}
+  .rjob,.rit li,.rkv div,.job{break-inside:avoid}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 /* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */

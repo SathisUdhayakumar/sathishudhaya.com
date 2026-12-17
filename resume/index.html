@@ -406,6 +406,38 @@ a.rin:hover{text-decoration:underline;text-decoration-thickness:1px;text-underli
   .rkv div{flex-direction:column}
   .rkv dt{width:auto}
 }
+/* Resume printed from the browser (Cmd+P): one A4 sheet, light, content only (his ask 2026-12-17) */
+.rprint{display:none}
+@media print{
+  @page{size:A4;margin:14mm 15mm}
+  :root,:root[data-theme=dark]{--bg:#fff;--text:#121212;--text-2:#5c5c5c;--text-3:#8a8a8a;--line:#e5e5e5;color-scheme:light}
+  html{zoom:1!important}
+  body{background:#fff!important}
+  .side,.pbar,.foot,.skip,.rtop,.btn2,[data-theme-toggle]{display:none!important}
+  .wrap.wide.narrow{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
+  .content{padding:0!important;margin:0!important}
+  .resume{font-size:10px;line-height:14px}
+  .rprint{display:block;margin-bottom:12px}
+  .rpn{font-size:16px;line-height:20px;font-weight:600;color:var(--text)}
+  .rpt,.rpc{font-size:10px;line-height:14px;color:var(--text-2)}
+  .resume .xh,.resume .rtop+.xh{margin:14px 0 6px;font-size:13px;line-height:18px}
+  .rprint+.xh{margin-top:0}
+  .rjobs{gap:10px;margin-top:6px}
+  .rjobs.rf{gap:6px;margin-top:0}
+  .rlab{margin:10px 0 4px;font-size:10px;line-height:14px}
+  .rco{font-size:11px;line-height:15px}
+  .rrd,.rsub,.rit li,.jr,.jn,.rkv dt,.rkv dd{font-size:10px;line-height:14px}
+  .jw{font-size:9px;line-height:14px}
+  .rsub{margin-top:2px}
+  .rit{gap:4px;margin-top:5px}
+  .rit li{gap:0}
+  .rin{color:var(--text)!important;text-decoration:none!important}
+  .resume .jobs{gap:3px}
+  .rkv{gap:3px}
+  .rkv dt{width:90px}
+  .rkv div{flex-direction:row!important}
+  .rjob,.rit li,.rkv div,.job{break-inside:avoid}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 /* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
@@ -535,6 +567,7 @@ a.rin:hover{text-decoration:underline;text-decoration-thickness:1px;text-underli
 <div class="pbar"><nav class="pnav" aria-label="Site"><a href="/">Work</a><a href="/about/">About</a><a class="on" href="/resume/" aria-current="page">Resume</a></nav></div>
 <div class="resume">
 <h1 class="sr">Resume</h1>
+<div class="rprint" aria-hidden="true"><p class="rpn">Sathish Udhayakumar</p><p class="rpt">Senior product designer · Remote, hybrid or relocation</p><p class="rpc">sathishudhaya.com · sathisjun1@gmail.com · linkedin.com/in/sathisudhaya</p></div>
 <div class="rtop"><p class="rupd">Updated <time datetime="2026-12">Dec 2026</time></p><a class="btn2" href="/Sathish-Udhayakumar-Resume.pdf" download>Download PDF</a></div>
 <h2 class="xh">Experience</h2>
 <div class="rjobs"><article class="rjob"><h3 class="rco">Krane</h3><p class="rrd"><span>Senior product designer</span><span class="jw">Apr 2025 – now</span></p><p class="rsub">AI procurement platform for construction, US. Remote.</p><ul class="rit"><li><span class="rin">AI agents</span><span class="rid">Led the design strategy for when Krane’s agents act on their own and when they ask a person first.</span></li><li><a class="rin" href="/autolog/">AutoLog<span aria-hidden="true"> →</span></a><span class="rid">Turns 500+ page specs into procurement lists. Spec work went from 80+ hours to <span class="nw">6–7</span>, and a person checks every result.</span></li><li><a class="rin" href="/delivery-board/">Delivery Board<span aria-hidden="true"> →</span></a><span class="rid">Merged two delivery pages into one. Active users went from 17% to 80%.</span></li><li><a class="rin" href="/design-system/">Design system<span aria-hidden="true"> →</span></a><span class="rid">Krane’s first tokens and components. Dev questions per sprint went from 10+ to <span class="nw">1–2</span>.</span></li><li><a class="rin" href="/side-navigation/">App shell<span aria-hidden="true"> →</span></a><span class="rid">Ran the user tests myself. 21 menu rows became 6.</span></li></ul></article><article class="rjob"><h3 class="rco">Powerplay</h3><p class="rrd"><span>Product designer</span><span class="jw">Sep 2021 – Mar 2025</span></p><p class="rsub">Project management software for construction companies. Bengaluru.</p><ul class="rit"><li><a class="rin" href="/attendance/">Attendance<span aria-hidden="true"> →</span></a><span class="rid">Daily active users went from 20% to 55%.</span></li><li><a class="rin" href="/task-updates/">Task updates<span aria-hidden="true"> →</span></a><span class="rid">Project manager drop-off went from 7% to none.</span></li><li><a class="rin" href="/custom-columns/">Custom columns<span aria-hidden="true"> →</span></a><span class="rid">Retention of active task users went up 25% within 3 months.</span></li><li class="rft">Shipped 15+ features and ran 50+ research sessions with site and office teams.</li></ul></article></div>
