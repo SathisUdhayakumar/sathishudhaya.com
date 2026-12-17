@@ -163,6 +163,8 @@ img{display:block;max-width:100%;height:auto}
 .name{margin-top:40px;font-size:18px;line-height:26px;font-weight:600}
 .tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
 .now{margin-top:12px;font-size:15px;line-height:24px}
+.nowl{color:inherit;text-decoration:underline 1px var(--text-3);text-underline-offset:3px;transition:text-decoration-color .15s var(--ease)}
+.nowl:hover,.nowl:focus-visible{text-decoration-color:var(--text)}
 .nav{display:flex;align-items:center;gap:24px}  /* Work · About · Resume, one row at the top of the sidebar */
 .nl{position:relative;display:inline-block;padding:0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
 .nl:hover,.nl:focus-visible{color:var(--text)}
@@ -472,7 +474,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
     </nav>
     <h1 class="name"><a href="/">Sathish Udhayakumar</a></h1>
     <p class="tag">Senior product designer. I design AI features and workflow tools that busy teams actually use.</p>
-    <p class="now">Now: designing AI features at Krane</p>
+    <p class="now">Now: designing AI features at <a class="nowl" href="https://www.krane.tech/" target="_blank" rel="noopener" aria-label="Krane website (opens in new tab)">Krane</a></p>
   </div>
   <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
 <p class="sub">Remote, hybrid or relocation.</p>
