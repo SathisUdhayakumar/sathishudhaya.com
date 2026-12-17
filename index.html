@@ -156,6 +156,25 @@ img{display:block;max-width:100%;height:auto}
 @media (min-width:861px){.wrap.wide.narrow{max-width:none;padding-left:48px;padding-right:48px;grid-template-columns:280px minmax(0,640px);column-gap:clamp(72px,calc(100vw - 1016px),160px);justify-content:center}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide.narrow{grid-template-columns:240px minmax(0,640px)}}
 @container (max-width:719px){.wide .hg{grid-template-columns:minmax(0,1fr)}}
+/* Home B (Figma Ideas 1195:25745): Home in the same 640 frame as About/Resume, 2 card columns (~312 each), radius 12, caption = name 15 Medium + metric 13 secondary under it */
+@media (min-width:861px){
+.narrow .hg{column-gap:16px;row-gap:12px}
+.narrow .glab{margin:0}
+.narrow .hg>.glab~:nth-child(n+4){margin-top:28px}
+.narrow .media,.narrow .media.hv{border-radius:12px}
+.narrow .cap,.narrow .vcard .cap{display:block;margin-top:12px}
+.narrow .cap .t{font-size:15px;line-height:24px}
+.narrow .cap .mt{display:flex;flex-wrap:wrap;column-gap:4px;font-size:13px;line-height:24px;color:#5c5c5c;white-space:normal}
+[data-theme=dark] .narrow .cap .mt{color:#a3a3a3}
+[data-theme=dark] .narrow .cap .mt b{color:inherit}
+[data-theme=dark] .narrow .cap .mti{stroke:currentColor}
+.narrow .cap .mt b{font-weight:400;color:inherit}
+.narrow .cap .mtc{gap:3px;white-space:nowrap}
+.narrow .cap .mti{width:16px;height:11px;stroke:currentColor}
+.narrow .cap .r{font-size:13px;line-height:24px;color:#5c5c5c}
+[data-theme=dark] .narrow .cap .r{color:#a3a3a3}
+}
+@container (max-width:719px){.narrow .hg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* window too short for the pinned sidebar: let it scroll with the page */
 /* content taller than the window: the sidebar stays pinned and scrolls inside itself, never with the page */
 @media (min-width:861px){.side-flow .side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;justify-content:flex-start}.side-flow .side::-webkit-scrollbar{display:none}}
@@ -492,7 +511,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to work</a>
-<div class="wrap wide">
+<div class="wrap wide narrow">
 <aside class="side" aria-label="About Sathish">
   <div class="top">
     <nav class="nav" aria-label="Site">
