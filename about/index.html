@@ -272,7 +272,11 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .tl:hover{text-decoration-thickness:2px}
 .xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
 .jobs{display:flex;flex-direction:column;gap:16px}  /* About Experience, option F (Figma 1177:25715): no lines, rows 40 apart */
-.job{display:flex;align-items:center;gap:16px}
+.job{display:flex;align-items:flex-start;gap:16px}
+/* option J (Figma 1184:25699): role right after the company, 12px apart; wraps under it when there is no room */
+.jt{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.job .jn{width:auto;flex:none}
+.job .jr{flex:0 1 auto}
 .jlab{margin:32px 0 12px;font-size:13px;line-height:20px;color:var(--text-3)}
 .jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
 .jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
@@ -355,6 +359,9 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .jn{width:auto;flex:1 1 auto}
   .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
+  .job{flex-wrap:nowrap}
+  .job .jn{flex:none}
+  .job .jr{order:0;flex-basis:auto}
   .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .rsub,.rbl,.rcs{padding-left:0}
 }
@@ -491,9 +498,9 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <p class="ap">At Krane and Powerplay I’ve owned products end to end, from first research to the shipped detail. I work closely with the people who use them, shape scope with product and engineering, and build components other designers and engineers reuse.</p>
 <p class="ap">Alongside that, I helped <a class="tl" href="/hanomi/">Hanomi</a>, an AI startup that turns 3D models into engineering drawings, explain its product on one screen, and designed one shared service ticket for <a class="tl" href="/spi/">SPI Service</a> to replace four phone handoffs. Before design, I spent five years as a civil engineer.</p>
 <h2 class="xh">Experience</h2>
-<ul class="jobs"><li class="job"><span class="jn">Krane</span><span class="jr">Senior product designer</span><span class="jw">Apr 2025 – now</span></li><li class="job"><span class="jn">Powerplay</span><span class="jr">Product designer</span><span class="jw">Sep 2021 – Mar 2025</span></li></ul>
+<ul class="jobs"><li class="job"><span class="jt"><span class="jn">Krane</span><span class="jr">Senior product designer</span></span><span class="jw">Apr 2025 – now</span></li><li class="job"><span class="jt"><span class="jn">Powerplay</span><span class="jr">Product designer</span></span><span class="jw">Sep 2021 – Mar 2025</span></li></ul>
 <p class="jlab" id="freelance">Freelance</p>
-<ul class="jobs" aria-labelledby="freelance"><li class="job"><span class="jn">SPI Service</span><span class="jr">Product designer</span><span class="jw">2026</span></li><li class="job"><span class="jn">Hanomi</span><span class="jr">Product designer</span><span class="jw">2025</span></li></ul>
+<ul class="jobs" aria-labelledby="freelance"><li class="job"><span class="jt"><span class="jn">SPI Service</span><span class="jr">Product designer</span></span><span class="jw">2026</span></li><li class="job"><span class="jt"><span class="jn">Hanomi</span><span class="jr">Product designer</span></span><span class="jw">2025</span></li></ul>
 <p class="before">Before design: civil engineer, 2016 – 2021</p>
 <h2 class="xh" id="teammates">What teammates say</h2>
 <div class="tms"><figure class="tm"><blockquote><p>“He ran research with site and office teams, thought through edge cases before they became bugs, and delivered specs that were clear and easy to build from.”</p></blockquote><figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption></figure><figure class="tm"><blockquote><p>“Sathish always started with one question: who will actually use this? … He designed every experience around them.”</p></blockquote><figcaption>Anjana Pathirana, software engineer, worked with Sathish at Krane</figcaption></figure><figure class="tm"><blockquote><p>“Sathish is not just a good designer, he is also a very dependable team member. He takes ownership and delivers optimising on both speed and quality.”</p></blockquote><figcaption>Anamika Sharma, senior product manager, worked with Sathish on the same team</figcaption></figure></div>
