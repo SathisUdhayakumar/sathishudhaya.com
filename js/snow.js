@@ -38,7 +38,7 @@
         rot: Math.random() * 6.28, spin: (Math.random() - .5) * 2.5, fa: (10 + 16 * Math.random()) * (m ? .6 : 1), ff: .6 + Math.random(), fp: Math.random() * 6.28, cr: cr, warm: !cr && Math.random() < .4, tr: true });
     }
   }
-  window.__snowBurst = function (x, y, n) { burst(x, y, n); };
+  window.__snowBurst = function (x, y, n) { if (!off) burst(x, y, n); };
   function seed() {
     var keep = SN.filter(function (f) { return f.tr; }), n = mob() ? Math.min(12, Math.max(8, Math.floor(W * H / 30000))) : Math.min(50, Math.max(24, Math.floor(W * H / 32000)));
     SN = SN.filter(function (f) { return !f.tr; });
@@ -78,8 +78,20 @@
   // a quick click on empty space adds a few flakes
   var pd = null;
   addEventListener('pointerdown', function (e) { var t = e.target; if (t instanceof Element && t.closest('a,button,input,textarea,select,video,[data-sheet]')) return; pd = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-  addEventListener('pointerup', function (e) { if (!pd) return; var q = pd; pd = null; if (performance.now() - q.t < 400 && Math.hypot(e.clientX - q.x, e.clientY - q.y) < 8) burst(e.clientX, e.clientY, mob() ? 6 : 8); });
-  document.addEventListener('visibilitychange', function () { document.hidden ? cancelAnimationFrame(raf) : go(); });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
-  size(); go();
+  addEventListener('pointerup', function (e) { if (!pd) return; var q = pd; pd = null; if (!off && performance.now() - q.t < 400 && Math.hypot(e.clientX - q.x, e.clientY - q.y) < 8) burst(e.clientX, e.clientY, mob() ? 6 : 8); });
+  document.addEventListener('visibilitychange', function () { document.hidden || off ? cancelAnimationFrame(raf) : go(); });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (off) cx.clearRect(0, 0, W, H); }, 150); });
+  // snow on/off button in the menu (his ask, Figma Ideas 1247:25699): off = muted icon, canvas cleared; saved across pages
+  var off = false;
+  try { off = localStorage.getItem('wb-snow') === 'off'; } catch (e) {}
+  function setSnow(on) {
+    off = !on;
+    document.querySelectorAll('[data-snow-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (on) { size(); go(); } else { cancelAnimationFrame(raf); cx.clearRect(0, 0, W, H); }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target instanceof Element && e.target.closest('[data-snow-toggle]'); if (!b) return;
+    setSnow(off); try { localStorage.setItem('wb-snow', off ? 'off' : 'on'); } catch (e2) {}
+  });
+  size(); setSnow(!off);
 })();
