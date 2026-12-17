@@ -271,12 +271,14 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .tl:hover{text-decoration-thickness:2px}
 .xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
-.job{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.jobs{display:flex;flex-direction:column;gap:16px}  /* About Experience, option F (Figma 1177:25715): no lines, rows 40 apart */
+.job{display:flex;align-items:center;gap:16px}
+.jlab{margin:32px 0 12px;font-size:13px;line-height:20px;color:var(--text-3)}
 .jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
 .jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
 .jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
 .jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
-.before{margin-top:16px;font-size:14px;line-height:22px;color:var(--text-2)}
+.before{margin-top:24px;font-size:14px;line-height:22px;color:var(--text-2)}
 .before+.xh{margin-top:56px}
 .tm{margin:0;padding:15px 0 16px;border-top:1px solid var(--line)}
 .tm blockquote{margin:0}
@@ -489,8 +491,10 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <p class="ap">At Krane and Powerplay I’ve owned products end to end, from first research to the shipped detail. I work closely with the people who use them, shape scope with product and engineering, and build components other designers and engineers reuse.</p>
 <p class="ap">Alongside that, I helped <a class="tl" href="/hanomi/">Hanomi</a>, an AI startup that turns 3D models into engineering drawings, explain its product on one screen, and designed one shared service ticket for <a class="tl" href="/spi/">SPI Service</a> to replace four phone handoffs. Before design, I spent five years as a civil engineer.</p>
 <h2 class="xh">Experience</h2>
-<ul class="jobs"><li class="job"><span class="jn">Krane</span><span class="jr">Senior product designer</span><span class="jw">Apr 2025 – now</span></li><li class="job"><span class="jn">Powerplay</span><span class="jr">Product designer</span><span class="jw">Sep 2021 – Mar 2025</span></li><li class="job"><span class="jn">SPI Service</span><span class="jr">Service app for a textile machine maker</span><span class="jtag">Freelance</span><span class="jw">2026</span></li><li class="job"><span class="jn">Hanomi</span><span class="jr">Website for an AI startup</span><span class="jtag">Freelance</span><span class="jw">2025</span></li></ul>
-<p class="before">Before design: civil engineer, 2016 – 2021.</p>
+<ul class="jobs"><li class="job"><span class="jn">Krane</span><span class="jr">Senior product designer</span><span class="jw">Apr 2025 – now</span></li><li class="job"><span class="jn">Powerplay</span><span class="jr">Product designer</span><span class="jw">Sep 2021 – Mar 2025</span></li></ul>
+<p class="jlab" id="freelance">Freelance</p>
+<ul class="jobs" aria-labelledby="freelance"><li class="job"><span class="jn">SPI Service</span><span class="jr">Product designer</span><span class="jw">2026</span></li><li class="job"><span class="jn">Hanomi</span><span class="jr">Product designer</span><span class="jw">2025</span></li></ul>
+<p class="before">Before design: civil engineer, 2016 – 2021</p>
 <h2 class="xh" id="teammates">What teammates say</h2>
 <div class="tms"><figure class="tm"><blockquote><p>“He ran research with site and office teams, thought through edge cases before they became bugs, and delivered specs that were clear and easy to build from.”</p></blockquote><figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption></figure><figure class="tm"><blockquote><p>“Sathish always started with one question: who will actually use this? … He designed every experience around them.”</p></blockquote><figcaption>Anjana Pathirana, software engineer, worked with Sathish at Krane</figcaption></figure><figure class="tm"><blockquote><p>“Sathish is not just a good designer, he is also a very dependable team member. He takes ownership and delivers optimising on both speed and quality.”</p></blockquote><figcaption>Anamika Sharma, senior product manager, worked with Sathish on the same team</figcaption></figure></div>
 <a class="tmall" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank" rel="noopener">Read all 9 on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span></a>
