@@ -307,24 +307,26 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 /* ---------- Resume (Figma "Resume · Final") ---------- */
 .rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .rupd{font-family:var(--mono);font-size:12px;line-height:20px;color:var(--text-2)}
-.rtop+.xh{margin-top:48px}
+.rtop+.xh{margin-top:56px}
 .btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
 .btn2:hover{background:var(--hover)}
-.rrow{display:flex;align-items:flex-start;gap:16px;padding:15px 0 16px;border-top:1px solid var(--line);font-weight:400}
-.rrow dd{margin:0}
-.rrows{margin:0;padding:0}
-.rjob .rrow{padding-bottom:0}
-.rjob+.rjob{margin-top:32px}
-.rsub,.rbl,.rcs{padding-left:216px}
-.rsub{padding-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}
-.rbl{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+/* cleaner version (Figma Ideas 1188:25700): no lines, company + role inline (About .job rows), case study names are the links */
+.resume .xh{margin-bottom:24px}
+.rjobs{display:flex;flex-direction:column;gap:48px}
+.rjobs.rf{gap:24px}
+.rf+.rlab{margin-top:52px}
+.rjob h3{margin:0;font-weight:400}
+.rlab{margin:48px 0 8px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-3)}
+.rsub{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
+.rbl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .rbl li{position:relative;padding-left:16px;font-size:15px;line-height:24px;color:var(--text-2)}
-.rbl li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-2)}
+.rbl li::before{content:"";position:absolute;left:2px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--text-3)}
 .rbl strong{font-weight:500;color:var(--text)}
-.rcs{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:8px;padding-top:12px;font-size:14px;line-height:20px}
+.rkv{display:flex;flex-direction:column;gap:16px;margin:0}
+.rkv div{display:flex;gap:0}
+.rkv dt{flex:none;width:160px;font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
+.rkv dd{margin:0;flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
 .nw{white-space:nowrap}
-.rcs a:hover{text-decoration:underline;text-underline-offset:4px}
-.rcs .nolk{color:var(--text-2)}
 @media (max-width:860px){
   html{scroll-padding-top:64px;overflow-anchor:none}
   .wrap{display:block;padding:40px 0 48px}
@@ -375,8 +377,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .job{flex-wrap:nowrap}
   .job .jn{flex:none}
   .job .jr{order:0;flex-basis:auto}
-  .rrow{flex-wrap:wrap;row-gap:2px;column-gap:12px}
-  .rsub,.rbl,.rcs{padding-left:0}
+  .rkv div{flex-direction:column}
+  .rkv dt{width:auto}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
