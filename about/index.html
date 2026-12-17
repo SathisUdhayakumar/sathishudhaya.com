@@ -112,7 +112,6 @@ img{display:block;max-width:100%;height:auto}
 .wide .cap .r{text-align:left}
 .wide .vcard .cap{margin-top:16px}
 .wide .quote{max-width:600px}
-.wide .about .tm{padding:19px 0 20px}.wide .about .tmall{margin-top:16px}  /* teammates quotes fill 920 like Experience (Figma 997:25780) */
 }
 /* Wireframe cards: 4:3 at every width; the wireframe picture sits under the clip, which fades in while playing */
 .media.hv{aspect-ratio:4/3;background:#FAFAFA;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
@@ -284,11 +283,25 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
 .before{margin-top:24px;font-size:14px;line-height:22px;color:var(--text-2)}
 .before+.xh{margin-top:56px}
-.tm{margin:0;padding:15px 0 16px;border-top:1px solid var(--line)}
+/* "A few kind words" (Figma 1185:25778): one quote at a time, no lines; without JS all three stack */
+#teammates+.tq{margin-top:24px}
+.tqs{display:flex;flex-direction:column;gap:40px}
+.tm{margin:0}
 .tm blockquote{margin:0}
-.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
-.tm figcaption{margin-top:8px;font-size:14px;line-height:22px;color:var(--text-2)}
-.tmall{display:inline-block;margin-top:8px;font-size:14px;line-height:22px;color:var(--text)}
+.tm blockquote p{font-size:22px;line-height:32px;color:var(--text)}
+.tm figcaption{margin-top:16px;display:flex;flex-wrap:wrap;column-gap:8px;font-size:15px;line-height:24px}
+.tmn{font-weight:500;color:var(--text)}
+.tmr{color:var(--text-2)}
+.tq.on .tqs{display:grid}
+.tq.on .tm{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .15s var(--ease),visibility 0s .15s}
+.tq.on .tm.cur{opacity:1;visibility:visible;transition:opacity .15s var(--ease)}
+.tqc{display:flex;align-items:center;height:24px;margin-top:32px}
+.tqn{font-family:var(--mono);font-size:13px;line-height:24px;color:var(--text-2);min-width:40px}
+.tqb{display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px -8px 0;padding:0;border:0;background:none;color:var(--text);font:inherit;font-size:16px;cursor:pointer;border-radius:8px}
+.tqn+.tqb{margin-left:4px}
+.tqb:hover{background:var(--hover)}
+@media (prefers-reduced-motion:reduce){.tq.on .tm,.tq.on .tm.cur{transition:none}}
+.tmall{display:inline-block;margin-top:24px;font-size:14px;line-height:22px;color:var(--text)}
 .tmall:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- Resume (Figma "Resume · Final") ---------- */
@@ -356,6 +369,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .foot-contact .status{font-size:14px;line-height:20px}
   .foot-contact .sub{font-size:13px;line-height:20px}
   .xh{margin-top:56px}
+  .tm blockquote p{font-size:18px;line-height:28px}
   .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
   .jn{width:auto;flex:1 1 auto}
   .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
@@ -502,8 +516,9 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <p class="jlab" id="freelance">Freelance</p>
 <ul class="jobs" aria-labelledby="freelance"><li class="job"><span class="jt"><span class="jn">SPI Service</span><span class="jr">Product designer</span></span><span class="jw">2026</span></li><li class="job"><span class="jt"><span class="jn">Hanomi</span><span class="jr">Product designer</span></span><span class="jw">2025</span></li></ul>
 <p class="before">Before design: civil engineer, 2016 – 2021</p>
-<h2 class="xh" id="teammates">What teammates say</h2>
-<div class="tms"><figure class="tm"><blockquote><p>“He ran research with site and office teams, thought through edge cases before they became bugs, and delivered specs that were clear and easy to build from.”</p></blockquote><figcaption>Arvind Pachahara, product designer, worked with Sathish at Powerplay</figcaption></figure><figure class="tm"><blockquote><p>“Sathish always started with one question: who will actually use this? … He designed every experience around them.”</p></blockquote><figcaption>Anjana Pathirana, software engineer, worked with Sathish at Krane</figcaption></figure><figure class="tm"><blockquote><p>“Sathish is not just a good designer, he is also a very dependable team member. He takes ownership and delivers optimising on both speed and quality.”</p></blockquote><figcaption>Anamika Sharma, senior product manager, worked with Sathish on the same team</figcaption></figure></div>
+<h2 class="xh" id="teammates">A few kind words</h2>
+<section class="tq" aria-roledescription="carousel" aria-label="Quotes from teammates"><div class="tqs" aria-live="polite"><figure class="tm"><blockquote><p>“Sathish always started with one question: who will actually use this? … He designed every experience around them.”</p></blockquote><figcaption><span class="tmn">Anjana Pathirana</span><span class="tmr">Software engineer, Krane</span></figcaption></figure><figure class="tm"><blockquote><p>“He ran research with site and office teams, thought through edge cases before they became bugs, and delivered specs that were clear and easy to build from.”</p></blockquote><figcaption><span class="tmn">Arvind Pachahara</span><span class="tmr">Product designer, Powerplay</span></figcaption></figure><figure class="tm"><blockquote><p>“Sathish is not just a good designer, he is also a very dependable team member. He takes ownership and delivers optimising on both speed and quality.”</p></blockquote><figcaption><span class="tmn">Anamika Sharma</span><span class="tmr">Senior product manager</span></figcaption></figure></div>
+<div class="tqc" hidden><span class="tqn" aria-hidden="true">1 / 3</span><button class="tqb" type="button" data-dir="-1" aria-label="Previous quote"><span aria-hidden="true">←</span></button><button class="tqb" type="button" data-dir="1" aria-label="Next quote"><span aria-hidden="true">→</span></button></div></section>
 <a class="tmall" href="https://www.linkedin.com/in/sathisudhaya/details/recommendations/" target="_blank" rel="noopener">Read all 9 on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span></a>
 </div>
 <footer class="foot">
@@ -516,6 +531,6 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </main>
 </div>
 <script src="/js/home.js" defer></script>
-
+<script src="/js/quotes.js" defer></script>
 </body>
 </html>
