@@ -28,7 +28,7 @@
   });
   document.body.appendChild(wrap);
 
-  var name = document.querySelector('h1.name');
+  var name = document.querySelector('.side .name, h1.name');
   if (name) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'xhat'; b.setAttribute('aria-label', 'Let it snow');
