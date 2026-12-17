@@ -217,6 +217,9 @@ img{display:block;max-width:100%;height:auto}
 .thb{flex:none;margin-left:auto;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
 .thb:hover,.thb:focus-visible{background:var(--line)}
 .nav .thb{margin-top:-4px;margin-bottom:-4px}
+.snb+.thb{margin-left:-20px}.snb[aria-pressed=false]{color:var(--text-3)}
+@media (prefers-reduced-motion:reduce){.snb{display:none}.snb+.thb{margin-left:auto}}
+@media print{.snb{display:none}}
 /* falling snow on Home (js/snow.js): above the page, never takes clicks */
 canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 /* Christmas touches on Home (js/xmas.js, Figma Ideas 1240:25699) */
