@@ -224,15 +224,6 @@ canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 .xhat{position:absolute;left:-5px;top:-9px;width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:4px}
 .xhat .xw{fill:#fff;stroke:#E3E3E6;stroke-width:.6}[data-theme=dark] .xhat .xw{stroke:none}
 @media print{canvas.snow{display:none}}
-.xbells{position:absolute;top:0;left:0;right:0;height:0;pointer-events:none;z-index:30}
-.xbell{position:absolute;top:0;transform-origin:50% 0;animation:xswing 5s ease-in-out infinite alternate}
-.xbell svg{display:block;overflow:visible}
-@keyframes xswing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.xbell .xth{stroke:#C4C7CE;stroke-width:1}[data-theme=dark] .xbell .xth{stroke:#4A4A50}
-.xbell .xgl{display:none}[data-theme=dark] .xbell .xgl{display:block;opacity:.22;filter:blur(10px)}
-@media (max-width:1359px){.xbells{display:none}}
-@media (prefers-reduced-motion:reduce){.xbell{animation:none}}
-@media print{.xbells,.xhat{display:none}}
 /* one big card per case study; small grey group label above each group's first card */
 .hg+.hg{margin-top:72px}
 .hg .hero+.hero{margin-top:48px}
