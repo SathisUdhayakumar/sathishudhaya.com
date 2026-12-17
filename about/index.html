@@ -151,6 +151,10 @@ img{display:block;max-width:100%;height:auto}
 @media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
 @media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:861px){.wide>main{container-type:inline-size}}
+/* About + Resume (Figma Ideas 1192:25700 / 1192:25740): 640 content column, sidebar + content centred as one group
+   (1440: 180 | 280 | 160 | 640 | 180); the gap shrinks to 72 and the outer padding to 48 on smaller laptops */
+@media (min-width:861px){.wrap.wide.narrow{max-width:none;padding-left:48px;padding-right:48px;grid-template-columns:280px minmax(0,640px);column-gap:clamp(72px,calc(100vw - 1016px),160px);justify-content:center}}
+@media (min-width:861px) and (max-width:1120px){.wrap.wide.narrow{grid-template-columns:240px minmax(0,640px)}}
 @container (max-width:719px){.wide .hg{grid-template-columns:minmax(0,1fr)}}
 /* window too short for the pinned sidebar: let it scroll with the page */
 /* content taller than the window: the sidebar stays pinned and scrolls inside itself, never with the page */
@@ -488,7 +492,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap wide">
+<div class="wrap wide narrow">
 <aside class="side" aria-label="About Sathish">
   <div class="top">
     <nav class="nav" aria-label="Site">
