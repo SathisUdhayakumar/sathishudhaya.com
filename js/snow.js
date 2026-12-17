@@ -38,6 +38,7 @@
         rot: Math.random() * 6.28, spin: (Math.random() - .5) * 2.5, fa: (10 + 16 * Math.random()) * (m ? .6 : 1), ff: .6 + Math.random(), fp: Math.random() * 6.28, cr: cr, warm: !cr && Math.random() < .4, tr: true });
     }
   }
+  window.__snowBurst = function (x, y, n) { burst(x, y, n); };
   function seed() {
     var keep = SN.filter(function (f) { return f.tr; }), n = mob() ? Math.min(12, Math.max(8, Math.floor(W * H / 30000))) : Math.min(50, Math.max(24, Math.floor(W * H / 32000)));
     SN = SN.filter(function (f) { return !f.tr; });
@@ -45,7 +46,30 @@
     SN.length = n; SN = SN.concat(keep);
   }
   function size() { D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0); SN = []; seed(); }
-  addEventListener('pointermove', function (e) { P.vx = e.clientX - P.x; P.vy = e.clientY - P.y; P.x = e.clientX; P.y = e.clientY; P.on = e.pointerType === 'mouse'; }, { passive: true });
+  // snow cursor: moving the mouse leaves a short fading trail of tiny flakes (mouse only)
+  var TR = [], tx0 = null, ty0 = null;
+  addEventListener('pointermove', function (e) {
+    P.vx = e.clientX - P.x; P.vy = e.clientY - P.y; P.x = e.clientX; P.y = e.clientY; P.on = e.pointerType === 'mouse';
+    if (!P.on) return;
+    if (tx0 === null || Math.hypot(e.clientX - tx0, e.clientY - ty0) >= 28) {
+      tx0 = e.clientX; ty0 = e.clientY;
+      TR.push({ x: e.clientX - 10, y: e.clientY - 6, t: performance.now(), dy: 6 + 4 * Math.random(), r: Math.random() * 1.05 });
+      if (TR.length > 8) TR.shift();
+    }
+  }, { passive: true });
+  function trail(now, dk) {
+    cx.save(); cx.strokeStyle = dk ? '#FFFBF4' : '#64748B'; cx.lineWidth = 1.1; cx.lineCap = 'round';
+    for (var i = TR.length - 1; i >= 0; i--) {
+      var f = TR[i], k = (now - f.t) / 700;
+      if (k >= 1) { TR.splice(i, 1); continue; }
+      var s = 7 * (1 - .55 * k), y = f.y + f.dy * k;
+      cx.globalAlpha = .9 * (1 - k); cx.setTransform(D, 0, 0, D, 0, 0); cx.translate(f.x, y); cx.rotate(f.r);
+      cx.beginPath();
+      for (var j = 0; j < 6; j++) { cx.moveTo(0, 0); cx.lineTo(0, -s); cx.moveTo(0, -s * .55); cx.lineTo(-s * .25, -s * .8); cx.moveTo(0, -s * .55); cx.lineTo(s * .25, -s * .8); cx.rotate(Math.PI / 3); }
+      cx.stroke();
+    }
+    cx.restore();
+  }
   document.addEventListener('pointerleave', function () { P.on = false; });
   function ss(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
   function draw(t) {
@@ -68,6 +92,7 @@
       else cx.drawImage(f.warm && dk ? sp.warm : (dk ? sp.dotD : sp.dotL), -M / 2, -M / 2, M, M);
       cx.restore();
     }
+    if (TR.length) trail(performance.now(), dk);
     raf = requestAnimationFrame(draw);
   }
   var raf = 0;

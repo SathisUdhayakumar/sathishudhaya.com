@@ -219,6 +219,20 @@ img{display:block;max-width:100%;height:auto}
 .nav .thb{margin-top:-4px;margin-bottom:-4px}
 /* falling snow on Home (js/snow.js): above the page, never takes clicks */
 canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+/* Christmas touches on Home (js/xmas.js, Figma Ideas 1240:25699) */
+.xstars{position:absolute;top:0;left:0;right:0;height:0;pointer-events:none;z-index:30}
+.xstar{position:absolute;top:0;transform-origin:50% 0;animation:xsway 6s ease-in-out infinite alternate}
+.xstar svg{display:block;overflow:visible}
+@keyframes xsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.xt{stroke:#C4C7CE;stroke-width:1}.xs{fill:#F6F7F9;stroke:#C4C7CE;stroke-width:1;stroke-linejoin:round}.xf{stroke:#D5D8DE;stroke-width:.8;opacity:.8}.xg{display:none}
+[data-theme=dark] .xt{stroke:#4A4A50}[data-theme=dark] .xs{fill:#FFE9B5;stroke:#FFE7B0}[data-theme=dark] .xf{stroke:#F2C873}
+[data-theme=dark] .xg{display:block;fill:#FFD98A;opacity:.28;filter:blur(14px)}
+@media (max-width:1199px){.xstars{display:none}}
+h1.name{position:relative}
+.xhat{position:absolute;left:-5px;top:-9px;width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:4px}
+.xhat .xw{fill:#fff;stroke:#E3E3E6;stroke-width:.6}[data-theme=dark] .xhat .xw{stroke:none}
+@media (prefers-reduced-motion:reduce){.xstar{animation:none}}
+@media print{.xstars,.xhat{display:none}}
 @media print{canvas.snow{display:none}}
 /* one big card per case study; small grey group label above each group's first card */
 .hg+.hg{margin-top:72px}
