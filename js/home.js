@@ -72,7 +72,16 @@
   // Play-once cards (data-once): run by themselves the first time they are half on screen, then hold the finished
   // design (the end picture) for good. No hover replay, no loop.
   var once = cards.filter(function (c) { return c.hasAttribute('data-once'); });
-  cards = cards.filter(function (c) { return !c.hasAttribute('data-once'); });
+  // Looping cards (data-loop): play on repeat while half on screen; the pause button holds them.
+  var loops = cards.filter(function (c) { return c.hasAttribute('data-loop'); });
+  cards = cards.filter(function (c) { return !c.hasAttribute('data-once') && !c.hasAttribute('data-loop'); });
+  loops.forEach(function (c) { [].forEach.call(c.querySelectorAll('video.cv'), function (v) { v.loop = true; }); });
+  if (loops.length && 'IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { var c = en.target.closest('.vcard'); if (en.isIntersecting) on(c); else off(c); });
+    }, { threshold: 0.5 });
+    loops.forEach(function (c) { io2.observe(c.querySelector('.media')); });
+  }
   function finish(c) {
     if (c.classList.contains('done')) return;
     c.classList.add('done'); c.classList.remove('held');
@@ -130,7 +139,7 @@
         near.unobserve(en.target);
       });
     }, { rootMargin: '400px 0px' });
-    cards.concat(once).forEach(function (c) { near.observe(c.querySelector('.media')); });
+    cards.concat(once, loops).forEach(function (c) { near.observe(c.querySelector('.media')); });
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.vpb');
