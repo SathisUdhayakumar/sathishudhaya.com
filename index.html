@@ -23,7 +23,9 @@
 <script>try{if(!sessionStorage.getItem('wb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wl');sessionStorage.setItem('wb-seen','1')}catch(e){}</script>
 <style>html.wl body>:not(.wlo){visibility:hidden;animation:wlf 0s 1.5s forwards}@keyframes wlf{to{visibility:visible}}
 .wlo{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--bg);--p:-180px;-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px));mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px))}
-.wlo canvas{display:block}@media print{.wlo{display:none}html.wl body>*{visibility:visible}}</style>
+.wlo canvas{display:block}@media print{.wlo{display:none}html.wl body>*{visibility:visible}}.ipg{display:inline-grid;place-items:center;height:22px;padding:0 9px;margin-left:10px;border-radius:11px;background:#f5f5f5;color:#5c5c5c;font-size:13px;font-weight:400;line-height:1;vertical-align:1px}
+[data-theme=dark] .ipg{background:#1f1f1f;color:#a3a3a3}
+</style>
 <script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
    iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
    we put the page back at the top a few times until load settles, unless the person has started scrolling. */
@@ -694,8 +696,8 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 <section class="hg" id="experiments" aria-labelledby="h-experiments">
 <h3 class="glab" id="h-experiments"><span class="gt">Experiments</span><span class="gd">Ideas I'm still testing.</span></h3>
 <div class="hero nolink">
-  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp?v=3" width="904" height="678"><img src="/img/home/exp-l.webp" width="680" height="425" alt="AI that shows its work, still brewing" loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp?v=3" width="904" height="678"><img src="/img/home/exp-d.webp" width="680" height="425" alt="AI that shows its work, still brewing" loading="lazy" decoding="async"></picture></div>
-  <div class="cap"><h3 class="t">AI that shows its work</h3><p class="r">Four patterns for checking an AI answer</p></div>
+  <div class="media"><picture class="il"><source media="(min-width:861px)" srcset="/img/home/g-exp-l.webp?v=4" width="904" height="678"><img src="/img/home/exp-l.webp?v=4" width="680" height="425" alt="AI that shows its work: two of four patterns ready. One flags a receipt that needs a look and says why; one lets you accept, edit or remove what the AI suggested." loading="lazy" decoding="async"></picture><picture class="id"><source media="(min-width:861px)" srcset="/img/home/g-exp-d.webp?v=4" width="904" height="678"><img src="/img/home/exp-d.webp?v=4" width="680" height="425" alt="AI that shows its work: two of four patterns ready. One flags a receipt that needs a look and says why; one lets you accept, edit or remove what the AI suggested." loading="lazy" decoding="async"></picture></div>
+  <div class="cap"><h3 class="t">AI that shows its work<span class="ipg">In progress</span></h3><p class="r">Four patterns for checking an AI answer</p></div>
 </div>
 </section>
 </div><footer class="foot">
