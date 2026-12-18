@@ -600,6 +600,9 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 .narrow .cap .t{flex:0 1 auto;font-size:15px;line-height:22px;min-width:0}
 .cap .co{flex:none;font-size:13px;line-height:20px;font-weight:400;color:#737373;white-space:nowrap}
 [data-theme=dark] .cap .co{color:#8f8f8f}</style>
+<style>/* group heading and description on one line, wrap on narrow widths (his approval 2026-12-18, Figma Ideas 1287:25700/25701) */
+h3.glab{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:4px}
+h3.glab>.gd{margin-top:0;min-width:0}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to work</a>
