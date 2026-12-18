@@ -60,7 +60,11 @@
     c.classList.add('on');
     if (c.classList.contains('held')) return;
     v.preload = 'auto'; try { v.currentTime = 0; } catch (e) {}
-    play(v);
+    var p = v.play();
+    // Autoplay blocked (low-power mode, data saver) or the clip can't play: a play-once card shows its finished design.
+    if (p && p.catch) p.catch(function (err) {
+      if (err && (err.name === 'NotAllowedError' || err.name === 'NotSupportedError') && c.hasAttribute('data-once')) finish(c);
+    });
   }
   function off(c) {
     c.classList.remove('on');
@@ -105,8 +109,12 @@
     }, 250);
   }
   once.forEach(function (c) {
-    [].forEach.call(c.querySelectorAll('.media img[data-end]'), function (i) { i.setAttribute('data-rest', i.getAttribute('src')); });
-    [].forEach.call(c.querySelectorAll('video.cv'), function (v) { v.addEventListener('ended', function () { finish(c); }); });
+    // The page ships with the finished design; when the clip is set to run, the card starts from its first frame.
+    if ('IntersectionObserver' in window) [].forEach.call(c.querySelectorAll('.media img[data-rest]'), function (i) { i.src = i.getAttribute('data-rest'); });
+    [].forEach.call(c.querySelectorAll('video.cv'), function (v) {
+      v.addEventListener('ended', function () { finish(c); });
+      v.addEventListener('error', function () { finish(c); });
+    });
   });
   if (once.length && 'IntersectionObserver' in window) {
     var io1 = new IntersectionObserver(function (es) {
