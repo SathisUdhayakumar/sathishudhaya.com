@@ -451,7 +451,7 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
   .rbd{gap:3px}
   .rjob,.rsk div,.rrow{break-inside:avoid}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-property:opacity,color,background-color,border-color,text-decoration-color!important;transition-delay:0s!important}}
 
 /* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
 .cs-open,.cs-open body{overflow:hidden}
@@ -556,6 +556,15 @@ a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
 
 </style>
 <script>(function(){var d=document.documentElement;function f(){var z=parseFloat(getComputedStyle(d).zoom)||1;d.style.setProperty('--vh',innerHeight/z/100+'px');var s=document.querySelector('.side');if(!s)return;d.classList.remove('side-flow');var a=s.firstElementChild,b=s.lastElementChild,c=getComputedStyle(s);if(c.position=='sticky'&&a!==b&&a.offsetHeight+b.offsetHeight+parseFloat(getComputedStyle(b).marginTop)>Math.min(innerHeight/z-2*parseFloat(c.top),parseFloat(c.maxHeight)||1e9)+1)d.classList.add('side-flow')}f();addEventListener('DOMContentLoaded',f);addEventListener('load',f);addEventListener('resize',f)})()</script>
+<style id="emil-polish">/* Emil Kowalski polish pass (2026-12-18): strong ease-out, press feedback, gated hovers, origin-aware tooltip */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.btn,.btn2,.thb,.tbtn,.tqb,.ico,.cs-close{transition-property:transform,background,color,opacity;transition-duration:160ms;transition-timing-function:var(--ease-out)}
+.btn:active,.btn2:active,.thb:active,.tbtn:active,.tqb:active,.ico:active,.cs-close:active{transform:scale(.97)}
+@media (hover:none){.btn:hover{opacity:1}.btn2:hover,.ico:hover,.thb:hover,.tbtn:hover,.tqb:hover,.cs-close:hover{background:transparent}}
+.ico::after{transform:translateX(-50%) scale(.97);transform-origin:50% 0;transition:opacity 125ms var(--ease-out),transform 125ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.ico:hover::after{transition-delay:350ms}}
+.ico:hover::after,.ico:focus-visible::after{transform:translateX(-50%) scale(1)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
