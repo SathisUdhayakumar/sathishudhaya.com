@@ -23,6 +23,8 @@ body{position:relative;overflow-x:clip}
 .ib{width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .ib:hover{background:var(--hover)}
 .csp{padding-top:46px}
+.resume{padding-top:56px}
+@media print{.glow1,.tn{display:none!important}.resume{padding-top:0}}
 .cx-bk{position:sticky;top:88px;z-index:5;margin:0 -24px 24px;padding:8px 24px;background:var(--bg)}
 .cx-bk::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;background:var(--bg);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
 .csp .cx-bk .back{display:inline-flex!important;gap:6px;font-size:14px;line-height:1.6;color:var(--text-2)}
