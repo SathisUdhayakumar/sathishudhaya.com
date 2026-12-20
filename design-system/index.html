@@ -20,666 +20,492 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
 <script src="/js/theme.js"></script>
-<script>try{if(!sessionStorage.getItem('wb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wl');sessionStorage.setItem('wb-seen','1')}catch(e){}</script>
-<style>html.wl body>:not(.wlo){visibility:hidden;animation:wlf 0s 1.5s forwards}@keyframes wlf{to{visibility:visible}}
-.wlo{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--bg);--p:-180px;-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px));mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px))}
-.wlo canvas{display:block}@media print{.wlo{display:none}html.wl body>*{visibility:visible}}</style>
-<script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
-   iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
-   we put the page back at the top a few times until load settles, unless the person has started scrolling. */
-(function(){try{var h=history,k='sy:'+location.pathname,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',touched=false;
-if('scrollRestoration'in h)h.scrollRestoration='manual';
-addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});
-if(t==='back_forward'){var y=+sessionStorage.getItem(k)||0;addEventListener('load',function(){scrollTo(0,y)});return}
-if(location.hash)return;
-['touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,function(){touched=true},{passive:true,once:true})});
-function top(){if(!touched&&scrollY!==0)scrollTo(0,0)}
-top();document.addEventListener('DOMContentLoaded',top);
-addEventListener('load',function(){top();requestAnimationFrame(top);[50,150,300,600].forEach(function(d){setTimeout(top,d)})});
-addEventListener('pageshow',function(e){if(!e.persisted)top()})}catch(e){}})()</script>
 <style>
-/* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
-:root{
-  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --text-3:#a3a3a3; --hover:#ededed; --subtle:#fafafa;
-  --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
-  --focus:#c17d00;
-  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,0,0,1);
-  color-scheme:light;
-}
-:root[data-theme=dark]{
-  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --text-3:#6b6b6b; --hover:#262626; --subtle:#1c1c1c;
-  --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
-  --focus:#facc15;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:32px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
-ul{list-style:none}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-:focus{outline:none}
-:focus-visible{outline:1px solid var(--focus);outline-offset:2px;border-radius:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:16px;top:-48px;z-index:50;padding:8px 12px;border-radius:6px;background:var(--inverse);color:var(--on-inverse);font-weight:500}
-.skip:focus{top:16px}
-/* light/dark pictures: only the one for the current theme is shown (and loaded) */
-.id{display:none}
-[data-theme=dark] .il{display:none}
-[data-theme=dark] .id{display:block}
+body{margin:0}
+body{margin:0}
+html,body{background:#fafafa}
+.pg{position:relative;overflow:clip;min-height:100vh;background:#fafafa;font-family:Geist,ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.6;color:#5c5c5c;-webkit-font-smoothing:antialiased}
+.pg *{box-sizing:border-box}
+.pg a{color:#121212;text-decoration:none}
+.pg .ul{text-decoration:underline;text-decoration-color:#d4d4d4;text-underline-offset:4px;transition:text-decoration-color .2s}
+.pg .ul:hover{text-decoration-color:#121212}
+.glow1{position:absolute;top:0;left:0;right:0;height:300px;z-index:31;mix-blend-mode:multiply;background:radial-gradient(ellipse 60% 100% at 50% 0%,rgba(206,219,250,.6),rgba(206,219,250,.2) 50%,rgba(250,250,250,0) 100%);pointer-events:none}
+.box{position:relative;z-index:1;max-width:928px;margin:0 auto;padding:0 24px}
+.tn{position:sticky;top:0;z-index:30;padding-top:24px;background:#fafafa}
+.tn::after{content:"";position:absolute;left:0;right:0;top:100%;height:56px;background:linear-gradient(#fafafa,rgba(250,250,250,0));pointer-events:none}
+.tn .r1{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.menu{display:flex;align-items:center;gap:24px;font-size:14px}
+.menu a{color:#5c5c5c!important;transition:color .2s}
+.menu a:hover{color:#121212!important}
+.menu a.on{color:#121212!important;font-weight:500}
+.menu a.ct{display:inline-flex;align-items:center;color:#121212!important}
+.menu a.ct u{text-decoration:underline;text-decoration-color:#d4d4d4;text-underline-offset:4px;transition:text-decoration-color .2s}
+.menu a.ct:hover u{text-decoration-color:#121212}
+.ut{display:inline-flex;margin-left:-4px;margin-right:-7px}
+.ib{width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:#121212;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.ib:hover{background:rgba(18,18,18,.06)}
+.ib:focus-visible{outline:2px solid #121212;outline-offset:2px}
+.pgc{padding-top:53px}
+.cx-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:32px;font-size:14px;color:#5c5c5c!important;transition:color .2s}
+.cx-back:hover{color:#121212!important}
+.jh{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.jh h1{margin:0;font-size:20px;font-weight:500;letter-spacing:-0.015em;color:#121212}
+.jh .r,.jh .w{font-size:14px;color:#5c5c5c}
+.jh .ld{flex:1 1 24px}
+.jd{margin:8px 0 0;max-width:773px;font-size:15px;line-height:1.6;color:#5c5c5c}
+.cx-facts{display:flex;flex-wrap:wrap;gap:4px 28px;margin:12px 0 0;font-size:14px}
+.cx-facts span{color:#5c5c5c}
+.cx-facts b{font-weight:400;color:#121212;margin-left:6px}
+.cx-facts.cx-now{margin-top:6px}
+/* summary at a reading width; role and team as small label above, value under it. The second column starts where the text column of the Result card starts */
+.cx-sum{max-width:773px}
 
-/* ---- Case study switcher (desktop sidebar on full case study pages, Figma 1001:25699) ---- */
-.swtop{display:none}
-@media (min-width:861px){
-.sw>.top{display:none}
-.sw .swtop{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
-.sw .bottom{margin-top:48px}
-.swback{align-self:flex-start;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s}
-.swback:hover,.swback:focus-visible{color:var(--text)}
-.swbox{position:relative;margin-top:40px;flex:1 1 0;min-height:64px}
-.swbox::before,.swbox::after{content:"";position:absolute;left:0;right:0;height:40px;pointer-events:none;z-index:1;opacity:0}
-.swbox::before{top:0;background:linear-gradient(var(--bg),transparent)}
-.swbox::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
-.swbox.up::before,.swbox.down::after{opacity:1}
-/* plain list (Figma 1143:25701): 15/24, rows 40 apart, left edge = back link; padding keeps the focus ring and the last underline unclipped */
-.swlist{display:flex;flex-direction:column;align-items:flex-start;gap:16px;height:100%;margin:0 -4px;padding:0 4px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.swlist::-webkit-scrollbar{display:none}
-.swi{position:relative;display:block;flex:none;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s}
-.swi:hover,.swi:focus-visible{color:var(--text)}
-.swi.on{color:var(--text);font-weight:500}
-.swi.on::after{content:"";position:absolute;left:0;right:0;top:30px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
-.sw~main .csp>.back{display:none}
-.sw~main .csp .cs-title{margin-top:0}
-}
-/* ---------- Layout: fixed sidebar + one 600 column (Figma "Home · 600 width test" B, 2026-12-15) ---------- */
-.wrap{max-width:1040px;margin:0 auto;padding:64px 0;display:grid;grid-template-columns:280px minmax(0,600px);column-gap:160px}
-.side{position:sticky;top:64px;align-self:start;height:calc(var(--vh,1vh)*100 - 128px);
-  display:flex;flex-direction:column;justify-content:space-between;width:280px}
-/* bottom space lives inside the grid so the pinned sidebar never gets pushed up at the end of the page */
-/* At the end of the page the last line of content ends level with the sidebar icons (glyphs sit 11px inside their 40px box) */
-@media (min-width:861px){.wrap>main{padding-bottom:8px}}
-@media (min-width:861px){.wrap:not(.wide) .hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
-/* Home · Grid (Figma 973:26029): page padding 80, content up to 920, 2 columns of 4:3 cards, no group labels */
-@media (min-width:861px){
-.wrap.wide{max-width:1440px;padding-left:80px;padding-right:80px;grid-template-columns:280px minmax(0,920px);column-gap:80px}
-/* each group: its grey label, then its own 2-column grid (his ask: keep the grouping in the grid) */
-.wide .hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:40px}
-.wide .hg+.hg{margin-top:72px}
-.wide .glab{grid-column:1/-1;margin-bottom:-28px}
-.wide .hero,.wide .hg .hero+.hero{margin-top:0}
-.wide .media{aspect-ratio:4/3}
-.wide .hero .media img{width:100%;height:100%;object-fit:cover}
-.wide .cap{justify-content:flex-start;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:12px}
-.wide .cap .r{text-align:left}
-.wide .vcard .cap{margin-top:16px}
-.wide .quote{max-width:600px}
-}
-/* Wireframe cards: 4:3 at every width; the wireframe picture sits under the clip, which fades in while playing */
-.media.hv{aspect-ratio:4/3;background:#FAFAFA;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
-[data-theme=dark] .media.hv{background:#141416}
-.media.hv img{width:100%;height:100%;object-fit:cover;transform:scale(1.012)}
-.media video.cv{display:none}
-@media (prefers-reduced-motion:no-preference){
-.media.hv video.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.012);background:#FAFAFA;opacity:0;transition:opacity .2s}
-[data-theme=dark] .media.hv video.cv{background:#141416}
-.media.hv video.cv.il{display:block}
-[data-theme=dark] .media.hv video.cv.il{display:none}
-[data-theme=dark] .media.hv video.cv.id{display:block}
-.vcard.on .media.hv video.cv{opacity:1}
-}
-/* Video card controls (desktop with motion only): pause/play top left, open arrow top right; shown on hover or keyboard focus */
-.vcard{position:relative}
-.vl{display:block}
-.vpb,.vgo{display:none}
-@media (min-width:861px) and (prefers-reduced-motion:no-preference){
-.wide .vpb,.wide .vgo{position:absolute;top:12px;z-index:2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.88);color:#171717;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08);opacity:0;transition:opacity .15s}
-.wide .vpb{left:12px;border:0;padding:0;cursor:pointer}
-.wide .vgo{right:12px;pointer-events:none}
-[data-theme=dark] .wide .vpb,[data-theme=dark] .wide .vgo{background:rgba(23,23,23,.86);color:#f5f5f5;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-.wide .vpb svg,.wide .vgo svg{width:12px;height:12px}
-.vpb svg{fill:currentColor}
-.vgo svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.vpb .iy,.vpb[aria-pressed=true] .ip{display:none}
-.vpb[aria-pressed=true] .iy{display:block}
-.vpb .ir{display:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.vcard.done .vpb .ip,.vcard.done .vpb .iy{display:none}
-.vcard.done .vpb .ir{display:block}
-.wide .vcard:hover .vpb,.wide .vcard:hover .vgo,.wide .vcard:focus-within .vpb,.wide .vcard:focus-within .vgo,.wide .vpb[aria-pressed=true]{opacity:1}
-.wide .vpb:focus-visible{outline-offset:2px;border-radius:50%}
-}
-@media (min-width:861px) and (prefers-reduced-motion:no-preference) and (hover:none){.wide .vpb,.wide .vgo{opacity:1}}
-@media (hover:hover) and (pointer:fine){.vcard a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-@media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
-@media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
-@media (min-width:861px){.wide>main{container-type:inline-size}}
-/* About + Resume (Figma Ideas 1192:25700 / 1192:25740): 640 content column, sidebar + content centred as one group
-   (1440: 180 | 280 | 160 | 640 | 180); the gap shrinks to 72 and the outer padding to 48 on smaller laptops */
-@media (min-width:861px){.wrap.wide.narrow{max-width:none;padding-left:48px;padding-right:48px;grid-template-columns:280px minmax(0,640px);column-gap:clamp(72px,calc(100vw - 1016px),160px);justify-content:center}}
-@media (min-width:861px) and (max-width:1120px){.wrap.wide.narrow{grid-template-columns:240px minmax(0,640px)}}
-@container (max-width:719px){.wide .hg{grid-template-columns:minmax(0,1fr)}}
-/* Home B (Figma Ideas 1195:25745): Home in the same 640 frame as About/Resume, 2 card columns (~312 each), radius 12, caption = name 15 Medium + metric 13 secondary under it */
-@media (min-width:861px){
-.narrow .hg{column-gap:16px;row-gap:12px}
-.narrow .glab{margin:0}
-.narrow .hg>.glab~:nth-child(n+4){margin-top:28px}
-.narrow .media,.narrow .media.hv{border-radius:12px}
-.narrow .cap,.narrow .vcard .cap{display:block;margin-top:12px}
-.narrow .cap .t{font-size:15px;line-height:24px}
-.narrow .cap .mt{display:flex;flex-wrap:wrap;column-gap:4px;font-size:13px;line-height:24px;color:#5c5c5c;white-space:normal}
-[data-theme=dark] .narrow .cap .mt{color:#a3a3a3}
-[data-theme=dark] .narrow .cap .mt b{color:inherit}
-[data-theme=dark] .narrow .cap .mti{stroke:currentColor}
-.narrow .cap .mt b{font-weight:400;color:inherit}
-.narrow .cap .mtc{gap:3px;white-space:nowrap}
-.narrow .cap .mti{width:16px;height:11px;stroke:currentColor}
-.narrow .cap .r{font-size:13px;line-height:24px;color:#5c5c5c}
-[data-theme=dark] .narrow .cap .r{color:#a3a3a3}
-}
-@container (max-width:719px){.narrow .hg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* window too short for the pinned sidebar: let it scroll with the page */
-/* content taller than the window: the sidebar stays pinned and scrolls inside itself, never with the page */
-@media (min-width:861px){.side-flow .side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;justify-content:flex-start}.side-flow .side::-webkit-scrollbar{display:none}}
-.bottom{width:240px}
-.tabs{display:none}
+/* results: the outcome first in dark, then what it was before, right next to it. Same rows as Skills on the Resume page */
+/* role and team: small label above, value under it. The second column starts where the text column of the Result card starts */
+.cx-meta{display:grid;grid-template-columns:276px 320px minmax(0,1fr);gap:12px 0;margin:24px 0 0;font-size:14px;line-height:1.5}
+.cx-meta dt{font-size:13px;color:#5c5c5c}
+.cx-meta dd{margin:2px 0 0;color:#121212}
+/* the one raised block on the page: a white card with a small label, so the result reads as the value */
+.cx-res{margin:24px 0 0;padding:16px 22px 4px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);font-size:14px;line-height:1.5}
+.cx-res .h{margin:0;padding:0 0 12px;font-size:13px;color:#5c5c5c}
+.cx-res>div{display:grid;grid-template-columns:232px minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid #f0f0f0;color:#5c5c5c}
+.cx-res b{font-weight:500;color:#121212}
+.cx-res span{max-width:600px}
+@media (max-width:760px){.cx-meta,.cx-res>div{grid-template-columns:1fr}}
 
-/* ---------- Sidebar ---------- */
-.name{margin-top:40px;font-size:18px;line-height:26px;font-weight:600}
-.tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
-.now{margin-top:12px;font-size:15px;line-height:24px;color:var(--text-2)}
-.nowl{color:var(--text);text-decoration:underline 1px var(--text-3);text-underline-offset:3px;transition:text-decoration-color .15s var(--ease)}
-.nowl:hover,.nowl:focus-visible{text-decoration-color:var(--text)}
-.nav{display:flex;align-items:center;gap:24px}  /* Work · About · Resume, one row at the top of the sidebar */
-.nl{position:relative;display:inline-block;padding:0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
-.nl:hover,.nl:focus-visible{color:var(--text)}
-.nl.on{color:var(--text);font-weight:500}
-.nl.on::after{content:"";position:absolute;left:0;right:0;top:30px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}  /* current page: 1.5px line 6px below the text box, round ends (Figma 1117:35864 B) */
+/* ---------- sections: the same heading line and text as the Work page, then each screen in full, one under the other ---------- */
+.jb{margin-top:56px;padding-top:48px;border-top:1px solid #ececec}
+.jh h2{margin:0;font-size:20px;font-weight:500;letter-spacing:-0.015em;color:#121212}
+/* the section name sits on its own line above the heading, in the same small style as the Result label */
+.ey{margin:0 0 6px;font-size:13px;line-height:1.5;color:#5c5c5c}
+/* a screen: as wide as the text column, no frame, square corners, a small plus on each corner */
+.sc{margin:32px 0 0}
+.sc+.sc{margin-top:40px}
+.sc .m{position:relative;display:block;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(60,80,160,.12)}
+.bv>.m{border-radius:0;overflow:visible;box-shadow:none}
+.sc .m::before{content:none}
+.sc img{display:block;width:100%;height:auto;background:#fff}
+/* a long table that runs on: fade its right and bottom edge */
+.sc .m.fade-r::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(255,255,255,0) 90%,#fff)}
+.sc .m.fade::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(255,255,255,0) 90%,#fff),linear-gradient(to bottom,rgba(255,255,255,0) 86%,#fff)}
+.sc figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:2px 16px;flex-wrap:wrap;margin-top:14px}
+.sc .t{font-size:15px;font-weight:500;color:#121212}
+.sc .r{font-size:14px;color:#5c5c5c}
+/* before: the old screen at half width, with what was counted on it beside it */
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.ba .sc{margin:0}
+.ba-l{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5}
+.ba-l li{padding:12px 0;border-top:1px solid #ececec}
+.ba-l li:first-child{border-top:0;padding-top:0}
+.ba-l b{font-weight:500;color:#121212}
+/* audit figure: numbered markers on the screen, matched by the numbered findings under it */
+.au-p,.au-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#121212;color:#fff;font-size:11px;font-weight:500;font-style:normal;line-height:1}
+.au-p{position:absolute;z-index:2;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+.au-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:stretch;margin-top:32px}
 
-.slinks{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start}
-.sl{display:inline-flex;align-items:center;gap:4px;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
-.sl .ar{opacity:0;font-size:13px;transition:opacity .15s var(--ease)}
-.sl:hover,.sl:focus-visible{color:var(--text)}
-.sl:hover .ar,.sl:focus-visible .ar{opacity:1}
-.status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
-.sub{margin-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}  /* 4px under the status, left edge = the dot (Figma 1171:25699 A) */
-.btn{display:inline-flex;align-items:center;height:36px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:500;transition:opacity .15s var(--ease)}
-.btn:hover{opacity:.86}
-.social{display:flex;margin-top:12px;margin-left:-11px}
-.ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;color:var(--text-2);transition:background .15s var(--ease),color .15s var(--ease)}
-.ico svg{width:18px;height:18px;fill:currentColor}
-.ico:hover{background:var(--hover);color:var(--text)}
-.ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border-radius:4px;background:var(--inverse);color:var(--on-inverse);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
-.ico:hover::after,.ico:focus-visible::after{opacity:1}
+.au-g .sc{margin:0}
+.au-l{list-style:none;margin:0;padding:0}
+.au-l{display:grid;gap:14px;align-content:center;height:100%}
+.au-l li{position:relative;padding-left:32px;font-size:14px;line-height:1.5}
+.au-l .au-n{position:absolute;left:0;top:1px}
+.au-l em{font-style:normal;color:#121212}
+.au-l b{display:block;font-weight:500;color:#121212}
+.au-l span{display:block;margin-top:2px;color:#5c5c5c}
+@media (max-width:760px){.au-g{grid-template-columns:1fr;gap:24px}}
+/* versions: the same part redrawn as it is built on different pages. One row per part: name on the left, versions on the right */
+.bv{margin-top:32px}
+.bv .au-g{margin:0;padding:24px 0 32px}
+.bv .au-g+.bv-row{border-top:1px solid #ececec}
+.bv-in{display:block;background:#fff;padding:8px 32px;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.bv .au .m{border-radius:10px;box-shadow:0 0 0 1px rgba(60,80,160,.12)}
+.jh .bv-a{display:inline-flex;align-items:center;gap:6px;align-self:center;color:#121212;text-decoration:underline;text-decoration-color:#c9c9c9;text-underline-offset:3px}
+.bv-a:hover{text-decoration-color:#121212}
+.bv-a:focus-visible{outline:2px solid #121212;outline-offset:2px;border-radius:2px}
+.bv-a .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bv-row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid #ececec}
+.bv-row:first-child{border-top:0}
+.bv-h{display:flex;align-items:center;gap:12px;height:40px;font-size:14px;line-height:1.5;color:#5c5c5c}
+.bv-h b{font-weight:500;color:#121212}
+.bv-h span{display:block;font-size:12.5px}
+.bv-r{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.bv-r.bv-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bv-r li{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bv-c{display:flex;align-items:center;height:40px;width:100%}
+.bv-c.bv-tall{height:65px;align-items:flex-start}
+.bv-th{display:flex;align-items:center;box-sizing:border-box;width:100%;padding:0 12px;font-size:14px;line-height:1;border:1px solid #ececec}
+.bv-b{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;color:#071424;line-height:1;white-space:nowrap}
+.bv-i{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;padding:0 10px;font-size:14px;line-height:1;color:#a3a3a3;background:#fff}
+.bv-x{display:inline-flex;align-items:center;box-sizing:border-box;font-size:14px;line-height:1;white-space:nowrap}
+.bv-t{color:#071424;line-height:1;letter-spacing:-0.01em;white-space:nowrap}
+.bv-s{margin-top:10px;font-size:12.5px;line-height:1.5;color:#5c5c5c}
+.bv-w{margin-top:2px;font-size:12.5px;line-height:1.5;color:#5c5c5c}
+@media (max-width:760px){.bv-r.bv-6{grid-template-columns:repeat(3,minmax(0,1fr))}.bv-in{padding:4px 20px}.bv-row{grid-template-columns:1fr;gap:12px}.bv-h{padding-top:0}.bv-r{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* redesigned back half: layers, token before and after, live button matrix, rules, results */
+.ap.ap-c{margin-top:28px;padding:6px 28px;border:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.ap-c .ap-r{grid-template-columns:minmax(0,1.5fr) 16px minmax(0,.9fr) 16px minmax(0,1.5fr);gap:16px;align-items:center;padding:16px 0}
+.ap-c .ap-r:last-child{border-bottom:0}
+.ap-c .ap-h{padding:12px 0}
+.ap-a{font-style:normal;color:#a3a3a3;text-align:center}
+.ap-f{display:block}
+.ap-f>span{display:block}
+.ap-e{margin-top:2px;font-size:12.5px;color:#8a8a8a}
+@media (max-width:760px){.ap.ap-c{padding:6px 20px}.ap-c .ap-r{grid-template-columns:1fr;gap:4px}.ap-a,.ap-c .ap-h{display:none}}
+.ds-ly{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px}
+.ds-ly li{position:relative;padding:18px 22px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);font-size:14px;line-height:1.5}
+.ds-ly b{display:block;font-weight:500;color:#121212}
+.ds-ly li>span:not(.ds-ex){display:block;margin-top:2px;color:#5c5c5c}
+.ds-ly .ds-ar{position:absolute;right:-36px;top:50%;transform:translateY(-50%);display:block;width:20px;height:20px;color:#8a8a8a}
+.ds-ly .ds-ex{display:flex;align-items:center;gap:8px;height:72px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid #ececec}
+.ds-ex code{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;color:#121212}
+.ds-ex .ds-sw{width:20px;height:20px;border-radius:5px}
+.ds-ly .ds-pg{width:128px;flex:none}
+.ds-tk .ap-r{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,1.5fr);align-items:center}
+.ds-ru .ap-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ds-rs .ap-r{grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr)}
+.ds-sws{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.ds-sws span{margin-left:4px}
+.ds-sws code{margin-left:4px;font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;color:#121212}
+.ds-sw{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.ds-card{background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.06);padding:28px 32px 32px;overflow-x:auto}
+.ds-mx{display:grid;grid-template-columns:112px repeat(6,minmax(96px,1fr));gap:16px 8px;align-items:center;min-width:720px}
+.ds-mh{font-size:12.5px;line-height:1.5;color:#5c5c5c}
+.ds-ml{font-size:14px;line-height:1.5;color:#121212}
+.ds-mc{display:flex;align-items:center;height:44px}
+.kb{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:76px;height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-family:Lato,Geist,sans-serif;font-size:14px;line-height:1;color:#121212;white-space:nowrap}
+.kb.p{background:#FFD503}.kb.p.hover{background:#F5C400}.kb.p.pressed{background:#E0B000}
+.kb.s{background:#fff;border-color:#D4D4D4}.kb.s.hover,.kb.s.focus{background:#EDEDED}.kb.s.pressed{background:#D4D4D4}
+.kb.g{background:transparent}.kb.g.hover,.kb.g.focus{background:#EDEDED}.kb.g.pressed{background:#D4D4D4}
+.kb.d{background:#B91C1C;color:#fff}.kb.d.hover{background:#991B1B}.kb.d.pressed{background:#7F1D1D}
+.kb.s.focus,.kb.g.focus{border-color:#C17D00}
+.kb.p.focus,.kb.d.focus{outline:1px solid #C17D00;outline-offset:2px}
+.kb.disabled{background:#F4F4F4;border-color:transparent;color:#A3A3A3}
+.kb.g.disabled{background:transparent}
+.kb.sm{height:32px;min-width:64px;padding:0 12px}
+.ds-sz{display:grid;grid-template-columns:112px auto auto 1fr;gap:8px;align-items:center;min-width:720px;margin-top:24px;padding-top:24px;border-top:1px solid #ececec}
+.ds-szi+.ds-szi{margin-left:32px}
+.ds-szi{display:flex;align-items:center;gap:12px;font-size:12.5px;line-height:1.5;color:#5c5c5c}
+.ds-spin{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;opacity:.7}
+.ds-gap{margin-top:32px}
+.ds-all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;overflow:hidden}
+.ds-all>div{padding:22px 28px 24px;border-top:1px solid #ececec;border-left:1px solid #ececec}
+.ds-all>div:nth-child(-n+3){border-top:0}.ds-all>div:nth-child(3n+1){border-left:0}
+.ds-all b{display:block;font-size:14px;line-height:1.5;font-weight:500;color:#121212}
+.ds-all b span{font-weight:400;color:#8a8a8a}
+.ds-all p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#5c5c5c}
+.ds-one{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;padding:24px 32px}
+.ds-one-b{display:flex;align-items:center;justify-content:center;align-self:stretch;min-height:120px;border-radius:10px;background:#fafafa;box-shadow:inset 0 0 0 1px #ececec}
+.ds-one-t>div{display:grid;grid-template-columns:104px minmax(0,1fr) 112px;gap:16px;align-items:center;padding:9px 0;border-top:1px solid #ececec;font-size:14px;line-height:1.5;color:#5c5c5c}
+.ds-one-t>div:first-child{border-top:0}
+.ds-one-t code{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;color:#121212}
+.ds-one-t .ds-sws{color:#5c5c5c}
+.ds-ba{align-items:start}
+.ds-rs{margin-bottom:8px}
+@media (max-width:760px){.ds-ly{grid-template-columns:1fr;gap:16px}.ds-ly .ds-ar{display:none}.ds-card{padding:20px}.ds-all{grid-template-columns:1fr;padding:0}.ds-all>div{border-left:0;padding:18px 20px}.ds-all>div:nth-child(-n+3){border-top:1px solid #ececec}.ds-all>div:first-child{border-top:0}.ds-one{grid-template-columns:1fr;gap:16px}.ds-one-t>div{grid-template-columns:88px minmax(0,1fr);}.ds-one-t>div .ds-sws{display:none}}
+/* evidence rows: number, issue and one line on the left; the versions on the right with the differing part drawn dark */
+.pv-row{display:grid;grid-template-columns:264px minmax(0,1fr);gap:32px;padding:20px 0;border-top:1px solid #ececec;align-items:center}
+.pv-row:first-child{border-top:0}
+.pv-h{display:flex;gap:12px;font-size:14px;line-height:1.5;color:#5c5c5c}
+.pv-h .au-n{flex:none;align-self:flex-start;width:14px;height:auto;margin-top:0;border-radius:0;background:none;color:#8a8a8a;font-size:14px;font-weight:400;line-height:1.5;justify-content:flex-start;font-variant-numeric:tabular-nums}
+.pv-h b{display:block;font-weight:500;color:#121212}
+.pv-r{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
+.pv-r li{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.pv-c{display:flex;align-items:flex-end;width:100%}
+.pv-c.pv-lo{height:40px;align-items:center}
+.wf{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#fafafa;overflow:hidden}
+.wf::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px #d4d4d4;pointer-events:none}
+.wf i{position:absolute;display:block}
+.wf.tb{background:#fff}
+.wf.tb u{display:block;box-sizing:border-box;border-bottom:1px solid #e5e5e5;text-decoration:none;position:relative}
+.wf.tb u::before{content:"";position:absolute;left:8%;top:50%;width:22%;height:3px;margin-top:-1.5px;border-radius:2px;background:#d4d4d4}
+.wf.tb u.h{border-bottom-color:#5c5c5c}
+.wf.tb u.h::before{background:#5c5c5c}
+.wf-s{left:0;top:0;bottom:0;width:12%;background:#e5e5e5}
+.wf-b{background:#ececec;border-radius:2px}
+.wf-d{inset:0;background:rgba(18,18,18,.12)}
+.wf-p{background:#fff;box-shadow:0 0 0 1px #5c5c5c}
+.wf-p.wf-k{background:#5c5c5c;box-shadow:none}
+@media (max-width:760px){.pv-row{grid-template-columns:1fr;gap:16px}.pv-r{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* live components, drawn from the system's tokens and working: hover, press, focus, type */
+.ds-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;overflow:hidden}
+.lv-c{padding:20px 28px 18px;border-top:1px solid #ececec;border-left:1px solid #ececec;font-size:14px;line-height:1.5}
+.lv-c:nth-child(-n+3){border-top:0}.lv-c:nth-child(3n+1){border-left:0}
+.lv-c>b{display:block;font-weight:500;color:#121212}
+.lv-c>span{display:block;font-size:12.5px;color:#5c5c5c}
+.lv-d{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:64px;margin-bottom:14px;font-family:Lato,Geist,sans-serif;font-size:14px;color:#121212}
+.kb.lv{cursor:pointer;font-family:Lato,Geist,sans-serif;transition:background .12s}
+.kb.lv.p:hover{background:#F5C400}.kb.lv.p:active{background:#E0B000}
+.kb.lv.s:hover{background:#EDEDED}.kb.lv.s:active{background:#D4D4D4}
+.kb.lv.p:focus-visible{outline:1px solid #C17D00;outline-offset:2px}
+.kb.lv.s:focus-visible{outline:0;border-color:#C17D00;background:#EDEDED}
+.lv-tf{display:block;width:100%;max-width:200px}
+.lv-tf>span{display:block;margin-bottom:6px;font-size:14px;color:#121212}
+.lv-tf input{box-sizing:border-box;width:100%;height:40px;padding:0 12px;border:1px solid #8D8D8D;border-radius:8px;background:#fff;font:14px/1 Lato,Geist,sans-serif;color:#121212;outline:0}
+.lv-tf input::placeholder{color:#6B6B6B}
+.lv-tf input:hover{border-color:#3F3F3F}.lv-tf input:focus{border-color:#C17D00}
+.lv-se{position:relative}.lv-se svg{position:absolute;left:12px;top:12px}.lv-se input{padding-left:36px}
+.lv-tg,.lv-cb{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.lv-tg input,.lv-cb input{position:absolute;opacity:0;width:1px;height:1px}
+.lv-tg i{position:relative;flex:none;width:36px;height:20px;border-radius:999px;background:#8D8D8D;transition:background .12s}
+.lv-tg i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.lv-tg input:checked+i{background:#121212}.lv-tg input:checked+i::after{transform:translateX(16px)}
+.lv-cb i{display:flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #8D8D8D}
+.lv-cb i svg{opacity:0}
+.lv-cb input:checked+i{background:#121212;box-shadow:none}.lv-cb input:checked+i svg{opacity:1}
+.lv-tg input:focus-visible+i,.lv-cb input:focus-visible+i{outline:1px solid #C17D00;outline-offset:2px}
+.lv-col{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.lv-rd{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.lv-rd input{position:absolute;opacity:0;width:1px;height:1px}
+.lv-rd i{position:relative;flex:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #8D8D8D}
+.lv-rd input:checked+i{box-shadow:inset 0 0 0 1px #121212}
+.lv-rd input:checked+i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#121212}
+.lv-rd input:focus-visible+i{outline:1px solid #C17D00;outline-offset:2px}
+.kb.lv-ib{min-width:0;width:40px;padding:0}
+.kb.lv-ib.sm{width:32px;height:32px}
+.kb.g.lv:hover{background:#EDEDED}.kb.g.lv:active{background:#D4D4D4}
+.kb.g.lv:focus-visible{outline:0;border-color:#C17D00;background:#EDEDED}
+.lv-ts{display:inline-flex;align-items:center;gap:10px;padding:12px 14px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #D4D4D4}
+.lv-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#EDEDED;font-size:13px;color:#121212}
+.lv-av.lv-pt{border-radius:8px}
+.lv-tb{display:inline-flex;gap:20px;box-shadow:inset 0 -1px 0 #EDEDED}
+.lv-tb label{cursor:pointer}
+.lv-tb input{position:absolute;opacity:0;width:1px;height:1px}
+.lv-tb label>span{display:inline-flex;align-items:center;gap:6px;height:36px;color:#6B6B6B;box-shadow:inset 0 -2px 0 transparent}
+.lv-tb label>span i{font-style:normal;font-size:12px;color:#6B6B6B}
+.lv-tb label:hover>span{color:#121212}
+.lv-tb input:checked+span{color:#121212;box-shadow:inset 0 -2px 0 #121212}
+.lv-tb input:focus-visible+span{outline:1px solid #C17D00;outline-offset:2px;border-radius:4px}
+.lv-al{display:flex;align-items:flex-start;gap:10px;box-sizing:border-box;width:100%;max-width:420px;padding:12px 14px;border-radius:8px;background:#EEF2FF;box-shadow:inset 0 0 0 1px #C7D2FE}
+.lv-al svg{flex:none;margin-top:2px}
+.lv-al b{display:block;font-weight:400;color:#121212}
+.lv-al span span{display:block;color:#121212}
+.lv-bd{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:1}
+@media (max-width:760px){.ds-lv{grid-template-columns:1fr}.lv-c{border-left:0}.lv-c:nth-child(-n+3){border-top:1px solid #ececec}.lv-c:first-child{border-top:0}}
+/* components by group: names on the left, live examples of that group on the right */
+.ds-cg{padding:0;overflow:hidden}
+.cg-r{display:grid;grid-template-columns:288px minmax(0,1fr);border-top:1px solid #ececec}
+.cg-r:first-child{border-top:0}
+.cg-h{padding:22px 28px 24px}
+.cg-h b{display:block;font-size:14px;line-height:1.5;font-weight:500;color:#121212}
+.cg-h b span{font-weight:400;color:#8a8a8a}
+.cg-h p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#5c5c5c}
+.cg-d{display:flex;align-items:center;flex-wrap:wrap;gap:20px 28px;padding:22px 28px;border-left:1px solid #ececec;font-family:Lato,Geist,sans-serif;font-size:14px;color:#121212}
+.cg-i{display:inline-flex;align-items:center;gap:8px}
+.cg-i.cg-col{flex-direction:column;align-items:flex-start;gap:10px}
+.cg-i .lv-tf{width:200px}
+.cg-i .lv-al{width:auto;max-width:300px}
+.lv-mn{display:inline-flex;flex-direction:column;width:168px;padding:4px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #D4D4D4}
+.lv-mn span{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6px}
+.lv-mn .on{background:#EDEDED}
+@media (max-width:760px){.cg-r{grid-template-columns:1fr}.cg-d{border-left:0;border-top:1px solid #ececec;padding:18px 20px}.cg-h{padding:18px 20px}}
+/* approach: audit finding, its cause, the fix. Plain rows with hairlines */
+.ap{margin-top:28px;border-top:1px solid #ececec}
+.ap-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:14px 0;border-bottom:1px solid #ececec;font-size:14px;line-height:1.5;color:#5c5c5c}
+.ap-r b{font-weight:500;color:#121212}
+.ap-h{padding:10px 0;font-size:13px}
+@media (max-width:760px){.ap-r{grid-template-columns:1fr;gap:2px}.ap-h{display:none}}
+.qr{margin:40px 0 0}
+.qr blockquote{margin:0;max-width:600px;font-size:15px;line-height:1.65;color:#121212}
+.qr figcaption{margin-top:8px;font-size:13px;color:#5c5c5c}
+.cx-next{display:flex;align-items:baseline;gap:12px}
+.cx-next .v{font-size:20px;font-weight:500;letter-spacing:-0.015em;color:#121212}
+.cx-next .v u{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:text-decoration-color .2s}
+.cx-next .v:hover u{text-decoration-color:#121212}
+.cx-next .k{font-size:14px;color:#5c5c5c}
+.cx-next .all{margin-left:auto;font-size:14px;color:#5c5c5c!important}
+.cx-next .all:hover{color:#121212!important}
+.foot{max-width:928px;margin:0 auto;padding:56px 24px 48px}
+.foot>div{padding-top:24px;border-top:1px solid #ececec;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
+.cn{display:flex;gap:20px;font-size:14px}
+@media (max-width:760px){.ba{grid-template-columns:1fr}.box{padding:0 20px}.menu{gap:16px}.jh{flex-wrap:wrap;white-space:normal;gap:2px 10px}.jh .ld{display:none}.jh h1,.jh h2{flex:1 0 100%}.jb{margin-top:40px;padding-top:32px}.foot{padding:72px 20px 40px}}
 
-/* ---------- Top row: theme button, then the clock ---------- */
-.toprow{display:flex;align-items:center}
-.pbar{display:none}
-/* light/dark switch at the right end of the menu row (desktop + phone bar) */
-.thb{flex:none;margin-left:auto;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
-.thb:hover,.thb:focus-visible{background:var(--line)}
-.nav .thb{margin-top:-4px;margin-bottom:-4px}
-.snb+.thb{margin-left:-20px}.snb[aria-pressed=false]{color:var(--text-3)}
-@media (prefers-reduced-motion:reduce){.snb{display:none}.snb+.thb{margin-left:auto}}
-@media print{.snb{display:none}}
-/* falling snow on Home (js/snow.js): above the page, never takes clicks */
-canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-/* Christmas touches on Home (js/xmas.js, Figma Ideas 1240:25699) */
-.name{position:relative}
-.xhat{position:absolute;left:-5px;top:-9px;width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:4px}
-.xhat .xw{fill:#fff;stroke:#E3E3E6;stroke-width:.6}[data-theme=dark] .xhat .xw{stroke:none}
-@media print{canvas.snow{display:none}}
-/* one big card per case study; small grey group label above each group's first card */
-.hg+.hg{margin-top:72px}
-.hg .hero+.hero{margin-top:48px}
-.glab+.hero{margin-top:0}
-.glab{margin-bottom:12px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-2)}
+.lv-sg{display:inline-flex;padding:2px;border-radius:8px;background:#EDEDED}
+.lv-sg label,.lv-fc,.lv-pg label{cursor:pointer}
+.lv-sg input,.lv-fc input,.lv-pg input{position:absolute;opacity:0;width:1px;height:1px}
+.lv-sg label>span{display:inline-flex;align-items:center;height:28px;padding:0 14px;border-radius:6px;color:#6B6B6B}
+.lv-sg label:hover>span{color:#121212}
+.lv-sg input:checked+span{background:#fff;color:#121212}
+.lv-sg input:focus-visible+span,.lv-pg input:focus-visible+span{outline:1px solid #C17D00;outline-offset:1px}
+.lv-fc>span{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #D4D4D4}
+.lv-fc>span i{font-style:normal;color:#6B6B6B}
+.lv-fc:hover>span{background:#F4F4F4}
+.lv-fc input:checked+span{background:#EDEDED;box-shadow:none}
+.lv-fc input:focus-visible+span{box-shadow:inset 0 0 0 1px #C17D00}
+.lv-pg{display:inline-flex;align-items:center;gap:4px}
+.lv-pg>span,.lv-pg label>span{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;color:#121212}
+.lv-pg>span.off{color:#A3A3A3}
+.lv-pg>span.gap{color:#6B6B6B}
+.lv-pg label:hover>span{background:#EDEDED}
+.lv-pg input:checked+span{background:#fff;box-shadow:inset 0 0 0 1px #D4D4D4}
+.lv-bc{display:inline-flex;align-items:center;gap:8px}
+.lv-bc>span{color:#6B6B6B}
+.lv-bc>b{font-weight:400;color:#121212}
+.lv-st,.lv-pr{display:block;width:100%;max-width:256px}
+.lv-st-b{display:flex;gap:4px}
+.lv-st-b i{flex:1;height:4px;border-radius:2px;background:#D4D4D4}
+.lv-st-b i.on{background:#121212}
+.lv-st-t{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.lv-st-t span,.lv-pr-h span,.lv-pr-s{font-size:12.5px;color:#6B6B6B}
+.lv-st-t b,.lv-pr-h b{font-weight:400;color:#121212}
+.lv-pr-h{display:flex;align-items:baseline;justify-content:space-between}
+.lv-pr-b{display:block;height:4px;margin:8px 0;border-radius:2px;background:#EDEDED}
+.lv-pr-b i{display:block;height:4px;border-radius:2px;background:#121212}
+.lv-pr-s{display:block}
+.lv-mnl{margin:4px 0}
+.lv-mnl button{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;font:14px/1 Lato,Geist,sans-serif;color:#121212;text-align:left;cursor:pointer}
+.lv-mnl button:hover,.lv-mnl button:focus-visible{background:#EDEDED;outline:0}
+.lv-mnl button.dg{color:#B91C1C}
+.lv-mnl hr{height:1px;margin:4px 0;border:0;background:#EDEDED}
+.lv-tt{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#121212;font-size:12px;color:#fff}
+.lv-ttw{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.lv-ag{display:inline-flex;margin-right:4px}
+.lv-ag .lv-av{width:32px;height:32px;font-size:12px;box-shadow:0 0 0 2px #fff}
+.lv-ag .lv-av+.lv-av{margin-left:-4px}
+.lv-ag.sm .lv-av{width:24px;height:24px;font-size:11px}
+.lv-ag.sm .lv-av+.lv-av{margin-left:-2px}
 
-.tools{display:flex;align-items:center;gap:8px;margin-left:-11px;position:relative}
-.clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
-.tbtn:hover{background:var(--hover)}
-.tbtn:focus-visible{outline-offset:0;border-radius:8px}
-.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tbtn svg .half{fill:currentColor;stroke:none}
+.ru-2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:380px}
+.ru-2 li,.ru-6 li{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ru-bx{display:flex;align-items:center;justify-content:center;width:100%;height:72px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #ececec}
+.ru-yt{font-family:Lato,Geist,sans-serif;font-size:14px;color:#FFD503}
+.ru-do,.ru-dn{display:inline-flex;align-items:center;gap:6px}
+.ru-do svg{color:#15803D}
+.ru-dn svg{color:#B91C1C}
+.ru-fx{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.ru-in{display:inline-flex;align-items:center;box-sizing:border-box;width:132px;height:40px;padding:0 12px;border:1px solid #C17D00;border-radius:8px;background:#fff;font:14px/1 Lato,Geist,sans-serif;color:#121212}
+.ru-cb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#121212;outline:1px solid #C17D00;outline-offset:2px}
+.ru-6{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 10px}
+.ru-6 li{align-items:center}
+.ru-6 .kb{min-width:60px}
+.ru-nm{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:14px}
+.ru-nm span{display:flex;flex-direction:column;gap:4px}
+.ru-nm i{font-style:normal;font-size:12.5px;color:#5c5c5c}
+@media (min-width:761px){.pv-row.ru-row{grid-template-columns:312px minmax(0,1fr);gap:40px}}
 
-/* ---------- Groups ---------- */
-.group+.group{margin-top:64px}
-.group h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
-.gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
-.hero{display:block;margin-top:20px}
-.media{position:relative;aspect-ratio:600/338;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
-.media img,.media video{width:100%;height:100%;object-fit:cover}
-.media picture.il,[data-theme=dark] .media picture.id{display:contents}
-[data-theme=dark] .media picture.il{display:none}
-.cap{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
-.cap .t{flex:none}
-.cap .r{margin:0;min-width:0;text-align:right}
-.cap .mt{display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:24px;color:#5c5c5c;white-space:nowrap}
-.cap .mtc{display:inline-flex;align-items:center;gap:4px}
-.cap .mt b{font-weight:500;color:#0a0a0a}
-.cap .mti{flex:none;width:20px;height:14px;fill:none;stroke:#0a0a0a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-[data-theme=dark] .cap .mt{color:#a3a3a3}
-[data-theme=dark] .cap .mt b{color:#f5f5f5}
-[data-theme=dark] .cap .mti{stroke:#f5f5f5}
-.t{display:block;font-size:16px;line-height:24px;font-weight:500}
-.r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
-.meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
-/* hover (mouse only): title underline, no motion */
-@media (hover:hover) and (pointer:fine){a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-.soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
-.rows{margin-top:24px}
-.rows li{border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:20px;padding:16px 0}
-.thumb{flex:none;width:128px;height:80px;border-radius:8px;overflow:hidden}
-.thumb img{width:100%;height:100%}
-.txt{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
-.txt .t{font-size:16px;line-height:24px;grid-column:1}
-.txt .r{margin-top:2px;font-size:14px;line-height:21px;grid-column:1}
-.txt .meta{grid-column:2;grid-row:1/span 2}
-.arr{flex:none;width:16px;height:16px;fill:none;stroke:var(--text-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease),stroke .2s var(--ease)}
-a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
-.row .soon{margin-top:0;flex:none}
+.jd.sp-p{margin-top:12px}
+.ds-one-t.sp-o>div{grid-template-columns:104px minmax(0,1fr)}
+.ds-one-t.sp-o span+span{color:#121212}
+.sp-pv{gap:16px}
+.sp-tw{position:relative;display:inline-flex}
+.sp-tw .lv-tt{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.sp-tw:hover .lv-tt,.sp-tw:focus-within .lv-tt{opacity:1}
 
-/* ---------- Quote + footer ---------- */
-.quote{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
-.quote blockquote p{font-size:20px;line-height:30px;font-weight:500}
-.quote figcaption{margin-top:16px;font-size:13px;line-height:20px;color:var(--text-2)}
-.more{display:inline-block;margin-top:16px;font-size:14px;line-height:20px;font-weight:500}
-.more:hover{text-decoration:underline;text-underline-offset:4px}
-.foot{display:none}
-.foot-contact{display:none}
-.fine{font-size:13px;line-height:20px;color:var(--text-2)}
-.fine a:hover{color:var(--text)}
 
-/* ---------- Short desktop screens: sidebar scrolls with the page instead of being cut off ---------- */
-/* short windows (iPad landscape in Safari is ~690 tall): the sidebar stays pinned; .bottom keeps 48 clear of the content above */
-@media (min-width:861px) and (max-height:700px){.bottom{margin-top:48px}}
+.hx{position:relative;margin:24px 0 0;padding:12px 0 32px;overflow:hidden;font:14px/1.5 Lato,Geist,sans-serif;color:#121212}
+.hx-m{-webkit-mask-image:linear-gradient(to right,transparent,#000 72px,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(to right,transparent,#000 72px,#000 calc(100% - 72px),transparent)}
+.hx-r{display:flex;width:max-content;animation:hx-a 60s linear infinite}
+.hx-r+.hx-r{margin-top:20px;animation-direction:reverse;animation-duration:84s}
+.hx-g{display:flex;flex:none;align-items:center;gap:20px;height:40px;padding-right:20px;white-space:nowrap}
+@keyframes hx-a{to{transform:translateX(-50%)}}
+.hx:has(.hx-p input:checked) .hx-r,.hx-m:hover .hx-r{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.hx-r{animation:none}}
+.hx-p{position:absolute;right:0;bottom:2px;cursor:pointer}
+.hx-p input{position:absolute;opacity:0;width:1px;height:1px}
+.hx-p span{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font:12.5px/1 Inter,system-ui,sans-serif;color:#5c5c5c}
+.hx-p span::before{content:"Pause"}
+.hx-p input:checked+span::before{content:"Play"}
+.hx-p:hover span{background:#f4f4f4;color:#121212}
+.hx-p input:focus-visible+span{outline:2px solid #121212;outline-offset:1px}
+.hx-in{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;width:168px;height:40px;padding:0 12px;border:1px solid #8D8D8D;border-radius:8px;background:#fff}
+.hx-in.hx-se{color:#6B6B6B}
+.hx-tg,.hx-cb,.hx-rd{display:inline-flex;align-items:center;gap:10px}
+.hx-tg i{position:relative;width:36px;height:20px;border-radius:999px;background:#121212}
+.hx-tg i::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.hx-cb i{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#121212}
+.hx-rd i{position:relative;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #121212}
+.hx-rd i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#121212}
+.hx .lv-sg>span{display:inline-flex;align-items:center;height:28px;padding:0 14px;border-radius:6px;color:#6B6B6B}
+.hx .lv-sg>span.hx-on{background:#fff;color:#121212}
+.hx-ts{padding:9px 14px}
+.hx-fc{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px #D4D4D4}
+.hx-fc.hx-on{background:#EDEDED;box-shadow:none}
+.hx-fc i,.hx-tb i{font-style:normal;color:#6B6B6B}
+.hx-tb{display:inline-flex;gap:20px;box-shadow:inset 0 -1px 0 #EDEDED}
+.hx-tb>span{display:inline-flex;align-items:center;gap:6px;height:36px;color:#6B6B6B}
+.hx-tb>span i{font-size:12px}
+.hx-tb>span.hx-on{color:#121212;box-shadow:inset 0 -2px 0 #121212}
+.hx .lv-pg>span.hx-cur{box-shadow:inset 0 0 0 1px #D4D4D4}
+.hx .lv-ag{margin-right:0}
 
-/* ---------- Narrower desktop ---------- */
-@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(var(--vh,1vh)*100 - 112px)}}
+.cx-bk{position:sticky;top:88px;z-index:5;margin:-8px -24px 24px;padding:8px 24px;background:#fafafa}
+.cx-bk::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;background:linear-gradient(#fafafa,rgba(250,250,250,0));pointer-events:none}
+.cx-bk .cx-back{margin-bottom:0;vertical-align:top}
+.tn::after{display:none}
 
-/* ---------- Phone and tablet: one column, sticky text tabs ---------- */
+@media (max-width:760px){.ds-tk .ap-r{grid-template-columns:1fr;gap:6px}}
 
-/* ---------- About (Figma "About · Final") ---------- */
-.lead{font-size:15px;line-height:24px;color:var(--text)}
-.ap{margin-top:16px;font-size:15px;line-height:24px;color:var(--text-2)}
-.lead+.ap{margin-top:16px}
-.ap+.xh{margin-top:56px}
-.tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
-.tl:hover{text-decoration-thickness:2px}
-.xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
-.jobs{display:flex;flex-direction:column;gap:16px}  /* About Experience, option F (Figma 1177:25715): no lines, rows 40 apart */
-.job{display:flex;align-items:flex-start;gap:16px}
-/* option J (Figma 1184:25699): role right after the company, 12px apart; wraps under it when there is no room */
-.jt{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
-.job .jn{width:auto;flex:none}
-.job .jr{flex:0 1 auto}
-.jlab{margin:32px 0 12px;font-size:13px;line-height:20px;color:var(--text-3)}
-.jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
-.jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
-.jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
-.jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
-.before{margin-top:24px;font-size:14px;line-height:22px;color:var(--text-2)}
-.before+.xh{margin-top:56px}
-/* "A few kind words" (Figma 1185:25778): one quote at a time, no lines; without JS all three stack */
-#teammates+.tq{margin-top:24px}
-.tqs{display:flex;flex-direction:column;gap:40px}
-.tm{margin:0}
-.tm blockquote{margin:0}
-.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
-.tm figcaption{margin-top:16px;display:flex;flex-wrap:wrap;column-gap:8px;font-size:15px;line-height:24px}
-.tmn{font-weight:500;color:var(--text)}
-.tmr{color:var(--text-2)}
-.tq.on .tqs{display:grid}
-.tq.on .tm{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .15s var(--ease),visibility 0s .15s}
-.tq.on .tm.cur{opacity:1;visibility:visible;transition:opacity .15s var(--ease)}
-.tqc{display:flex;align-items:center;height:24px;margin-top:32px}
-.tqn{font-family:var(--mono);font-size:13px;line-height:24px;color:var(--text-2);min-width:40px}
-.tqb{display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px -8px 0;padding:0;border:0;background:none;color:var(--text);font:inherit;font-size:16px;cursor:pointer;border-radius:8px}
-.tqn+.tqb{margin-left:4px}
-.tqb:hover{background:var(--hover)}
-@media (prefers-reduced-motion:reduce){.tq.on .tm,.tq.on .tm.cur{transition:none}}
-.tmall{display:inline-block;margin-top:24px;font-size:14px;line-height:22px;color:var(--text)}
-.tmall:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* ---------- Resume (Figma "Resume · Final") ---------- */
-.rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.rupd{font-family:var(--mono);font-size:12px;line-height:20px;color:var(--text-2)}
-.rtop+.xh{margin-top:56px}
-.btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
-.btn2:hover{background:var(--hover)}
-/* final version "B · 2" (Figma Ideas 1214:26049): company + role row, one paragraph, case study links; skills with tools; no lines */
-.resume .xh{margin:64px 0 20px}
-.resume .rtop+.xh{margin-top:56px}
-.rjobs{display:flex;flex-direction:column;gap:36px}
-.rjob{display:flex;flex-direction:column;gap:4px}
-.rrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:15px;line-height:24px;font-weight:400}
-.rnm b{font-weight:500;color:var(--text)}.rnm span{margin-left:8px;color:var(--text-2)}
-.rp{font-size:15px;line-height:24px;color:var(--text-2)}
-.rlk{display:flex;flex-wrap:wrap;column-gap:20px;padding-top:5px;font-size:15px;line-height:24px;font-weight:500}
-.rlk a{color:var(--text)}
-.rlk a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.rsk{display:flex;flex-direction:column;gap:14px;margin:0}
-.rsk div{display:flex;gap:24px;font-size:15px;line-height:24px}
-.rsk dt{flex:none;width:136px;color:var(--text-2)}
-.rsk dd{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;color:var(--text)}
-.rsk .rtools{color:var(--text-2)}
-.rbd{display:flex;flex-direction:column;gap:8px}
-.nw{white-space:nowrap}
-@media (max-width:860px){
-  html{scroll-padding-top:64px;overflow-anchor:none}
-  .wrap{display:block;padding:40px 0 48px}
-  .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
-  .now,.nav,.bottom{display:none}
-  .pbar{display:block;position:sticky;top:0;z-index:10;margin:26px -24px 24px;background:var(--bg)}
-  .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
-  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-3);-webkit-tap-highlight-color:transparent;transition:color .15s var(--ease)}  /* plain text like desktop, no pill */
-  .pnav a:hover,.pnav a:focus-visible{color:var(--text)}
-  .pnav a{position:relative}
-  .pnav a.on{color:var(--text);font-weight:500}
-  .pnav a.on::after{content:"";position:absolute;left:0;right:0;top:42px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
-  .name{font-weight:500;margin-top:0;font-size:16px;line-height:24px}
-  .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
-  .tabs{display:block;border-bottom:1px solid var(--line)}
-  .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .tabs-in::-webkit-scrollbar{display:none}
-  .tabs a{flex:none;font-size:13px;line-height:20px;color:var(--text-2);white-space:nowrap}
-  .tabs a[aria-current]{color:var(--text);font-weight:500}
-  .content{padding:0 24px}
-  .group+.group{margin-top:56px}
-  .gd{line-height:21px}
-  .media{border-radius:8px}
-  .hg+.hg{margin-top:56px}
-  .cap{display:block;margin-top:12px}
-  .cap .r{margin-top:2px;text-align:left}
-  .t{font-size:16px;line-height:24px}
-  .r{margin-top:2px;font-size:14px;line-height:21px}
-  .hg .hero+.hero{margin-top:40px}
-  .foot{display:block}
-  .rows{margin-top:20px}
-  .row{gap:16px;padding:16px 0}
-  .thumb{width:96px;height:60px;border-radius:6px}
-  .txt{display:block}
-  .txt .t{font-size:16px;line-height:24px}
-  .txt .r{font-size:15px;line-height:21px}
-  .txt .meta{display:block;margin-top:4px}
-  .row .soon{display:none}
-  .quote blockquote p{font-size:20px;line-height:28px}
-  .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
-  .foot-contact{display:block;margin-bottom:24px}
-  .foot-contact .status{font-size:14px;line-height:20px}
-  .foot-contact .sub{font-size:13px;line-height:20px}
-  .xh{margin-top:56px}
-  .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
-  .jn{width:auto;flex:1 1 auto}
-  .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
-  .job{flex-wrap:nowrap}
-  .job .jn{flex:none}
-  .job .jr{order:0;flex-basis:auto}
-  .rsk div{flex-direction:column;gap:2px}
-  .rsk dt{width:auto}
-  .rrow{flex-wrap:wrap;column-gap:12px}
-}
-/* Resume printed from the browser (Cmd+P): one A4 sheet, light, content only (his ask 2026-12-17) */
-.rprint{display:none}
-@media print{
-  @page{size:A4;margin:14mm 15mm}
-  :root,:root[data-theme=dark]{--bg:#fff;--text:#121212;--text-2:#5c5c5c;--text-3:#8a8a8a;--line:#e5e5e5;color-scheme:light}
-  html{zoom:1!important}
-  body{background:#fff!important}
-  .side,.pbar,.foot,.skip,.rtop,.btn2,[data-theme-toggle]{display:none!important}
-  .wrap.wide.narrow{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
-  .content{padding:0!important;margin:0!important}
-  .resume{font-size:10.5px;line-height:15px}
-  .rprint{display:block;margin-bottom:4px}
-  .rpn{font-size:18px;line-height:24px;font-weight:600;color:var(--text)}
-  .rpt,.rpc{font-size:10.5px;line-height:15px;color:var(--text-2)}
-  .resume .xh,.resume .rtop+.xh{margin:18px 0 7px;font-size:13px;line-height:18px}
-  .rjobs{gap:12px}
-  .rjob{gap:1px}
-  .rrow,.rp,.rlk,.rsk div{font-size:10.5px;line-height:15px}
-  .rrow .jw{font-size:9px;line-height:15px}
-  .rlk{padding-top:2px;column-gap:12px}
-  .rlk a{color:var(--text)!important;text-decoration:none!important}
-  .rsk{gap:5px}
-  .rsk div{gap:16px}
-  .rsk dt{width:90px}
-  .rsk div{flex-direction:row!important}
-  .rbd{gap:3px}
-  .rjob,.rsk div,.rrow{break-inside:avoid}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-property:opacity,color,background-color,border-color,text-decoration-color!important;transition-delay:0s!important}}
-
-/* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
-.cs-open,.cs-open body{overflow:hidden}
-.cs-layer{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.cs-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.cs-sheet:focus{outline:none}
-.cs-sheet{position:relative;width:min(1160px,calc(100% - 80px));margin:40px auto;background:var(--bg);border-radius:16px;overflow:clip}
-.cs-head{position:sticky;top:0;z-index:2;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
-.cs-ht{font-size:15px;line-height:24px;color:var(--text-2)}
-.cs-ht b{font-weight:500;color:var(--text)}
-.cs-close{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--text);transition:background .15s var(--ease)}
-.cs-close:hover{background:var(--hover)}
-.cs-close:focus-visible{border-radius:20px;outline-offset:0}
-.cs-in{max-width:1160px;margin:0 auto;padding:56px 100px}
-.cs-title{font-size:32px;line-height:40px;font-weight:500;letter-spacing:0}
-.cs-lead{margin-top:24px;font-size:15px;line-height:24px}
-.cs-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
-.cs-fact{border-top:1px solid var(--line);padding-top:16px}
-.cs-fact dt{font-size:13px;line-height:20px;color:var(--text-2)}
-.cs-fact dd{margin:8px 0 0;font-size:15px;line-height:24px}
-.cs-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-stage{margin-top:24px}
-.cs-pic+.cs-pic{margin-top:40px}
-.cs-pic img{width:100%}
-.cs-pic figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-sec{margin-top:72px}
-.cs-eb{font-size:13px;line-height:20px;color:var(--text-2)}
-.cs-h{margin-top:12px;font-size:20px;line-height:28px;font-weight:500}
-.cs-body{margin-top:12px}
-.cs-body p{font-size:15px;line-height:24px}
-.cs-body p+p{margin-top:12px}
-.cs-body b{font-weight:600}
-.cs-beyond{margin-top:24px;font-size:15px;line-height:24px}
-.cs-bh{font-weight:500;margin-bottom:8px}
-.cs-beyond p:not(.cs-bh)+p{margin-top:12px}
-.cs-next{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;color:var(--text-2)}
-.cs-next a{font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
-.cs-next a:hover{text-decoration:underline;text-underline-offset:4px}
-.cs-layer{animation:cs-in .2s var(--ease)}
-.cs-layer .cs-sheet{animation:cs-up .28s var(--ease)}
-@keyframes cs-in{from{opacity:0}}
-@keyframes cs-up{from{transform:translateY(24px)}}
-@media (max-width:1120px){.cs-in{padding:48px 56px}}
-@media (max-width:860px){
-  .cs-sheet{width:100%;margin:16px 0 0;border-radius:16px 16px 0 0;min-height:calc(100% - 16px)}
-  .cs-head{height:56px;padding:0 8px 0 20px}
-  .cs-in{padding:32px 20px 40px}
-  .cs-title{font-size:26px;line-height:32px}
-  .cs-facts{grid-template-columns:1fr;row-gap:16px}
-  .cs-sec{margin-top:56px}
-  .cs-next{margin-top:56px}
-}
-@media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
-/* AutoLog as its own page (Figma 983:25699): Home shell, back link, content 920 */
-.csp .back{display:inline-block;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
-.csp .back:hover,.csp .back:focus-visible{color:var(--text)}
-.csp .cs-title{margin-top:40px}
-@media (max-width:860px){.csp .cs-title{margin-top:24px;font-size:26px;line-height:32px}.csp .cs-facts{grid-template-columns:1fr;row-gap:16px}.csp .cs-sec{margin-top:56px}.csp .cs-next{margin-top:56px}}
-
-/* the 8 sheets built from the Figma dumps: gaps come from Figma (classes gN) */
-.cs-flat>*{margin-top:0}
-.cs-flat>.g8{margin-top:8px}.cs-flat>.g12{margin-top:12px}.cs-flat>.g24{margin-top:24px}.cs-flat>.g48{margin-top:48px}.cs-flat>.g72{margin-top:72px}.cs-flat>.g144{margin-top:144px}
-.cs-flat .w5{font-weight:500}.cs-flat .w6{font-weight:600}
-.cs-flat .cs-title .w5,.cs-flat .cs-h .w5{font-weight:inherit}
-.cs-p{font-size:15px;line-height:24px}
-.cs-next{border-top:1px solid var(--line)}
-.cs-os{display:flex;align-items:center;gap:16px;height:40px}
-.cs-seg{display:flex;gap:4px;padding:4px;margin:-2px 0;border:1px solid var(--line);background:var(--subtle);border-radius:999px;flex:none}
-.cs-seg button{font:500 14px/20px var(--font);padding:6px 16px;border:1px solid transparent;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;transition:color .15s var(--ease)}
-.cs-seg button:hover{color:var(--text)}
-.cs-seg button[aria-pressed=true]{background:var(--bg);border-color:var(--line-strong);color:var(--text)}
-.cs-seg button:focus-visible{outline:1px solid var(--focus);outline-offset:1px}
-.cs-os p{font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-flat[data-os=android] img.ios,.cs-flat[data-os=ios] img.and{display:none}
-.cs-quote{margin-left:0;margin-right:0;padding-left:24px;border-left:2px solid var(--text)}
-.cs-quote blockquote{margin:0;font-size:22px;line-height:34px}
-.cs-quote figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-more details{border-bottom:1px solid var(--line)}
-.cs-more details:first-child{border-top:1px solid var(--line)}
-.cs-more summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer}
-.cs-more summary::-webkit-details-marker{display:none}
-.cs-more summary:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
-.cs-rm{display:block;font-size:12px;line-height:16px;color:var(--text-2)}
-.cs-rt{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
-.cs-rl{flex:1;min-width:0}
-.cs-more .cs-chev{flex:none;transition:transform .2s var(--ease)}
-.cs-more details[open] .cs-chev{transform:rotate(180deg)}
-.cs-rb{padding:0 0 24px;font-size:15px;line-height:24px}
-.cs-rb>*+*{margin-top:12px}
-.cs-rb code{font-family:var(--mono);font-size:13px}
-.cs-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
-.cs-tbl th{text-align:left;font-weight:400;color:var(--text-2);font-size:13px;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
-.cs-tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.cs-ul{padding-left:20px}.cs-ul li+li{margin-top:8px}.cs-ul b{font-weight:500}
-@media (max-width:860px){
-.cs-flat>.g72{margin-top:56px}.cs-flat>.g144{margin-top:72px}.cs-flat>.g48{margin-top:40px}
-.cs-os{height:auto;flex-wrap:wrap;row-gap:12px}.cs-seg{margin:0}
-.cs-quote blockquote{font-size:19px;line-height:28px}
-.cs-tbl{font-size:13px}
-}
-/* big screens: scale the whole page so it keeps the 1440 proportions (2026-12-15) */
-
-</style>
-<script>(function(){var d=document.documentElement;function f(){var z=parseFloat(getComputedStyle(d).zoom)||1;d.style.setProperty('--vh',innerHeight/z/100+'px');var s=document.querySelector('.side');if(!s)return;d.classList.remove('side-flow');var a=s.firstElementChild,b=s.lastElementChild,c=getComputedStyle(s);if(c.position=='sticky'&&a!==b&&a.offsetHeight+b.offsetHeight+parseFloat(getComputedStyle(b).marginTop)>Math.min(innerHeight/z-2*parseFloat(c.top),parseFloat(c.maxHeight)||1e9)+1)d.classList.add('side-flow')}f();addEventListener('DOMContentLoaded',f);addEventListener('load',f);addEventListener('resize',f)})()</script>
-<style id="emil-polish">/* Emil Kowalski polish pass (2026-12-18): strong ease-out, press feedback, gated hovers, origin-aware tooltip */
-:root{--ease-out:cubic-bezier(.23,1,.32,1)}
-.btn,.btn2,.thb,.tbtn,.tqb,.ico,.cs-close{transition-property:transform,background,color,opacity;transition-duration:160ms;transition-timing-function:var(--ease-out)}
-.btn:active,.btn2:active,.thb:active,.tbtn:active,.tqb:active,.ico:active,.cs-close:active{transform:scale(.97)}
-@media (hover:none){.btn:hover{opacity:1}.btn2:hover,.ico:hover,.thb:hover,.tbtn:hover,.tqb:hover,.cs-close:hover{background:transparent}}
-.ico::after{transform:translateX(-50%) scale(.97);transform-origin:50% 0;transition:opacity 125ms var(--ease-out),transform 125ms var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.ico:hover::after{transition-delay:350ms}}
-.ico:hover::after,.ico:focus-visible::after{transform:translateX(-50%) scale(1)}
+.ut{display:none}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="wrap wide narrow">
-<aside class="side sw" aria-label="About Sathish">
-  <div class="top">
-    <nav class="nav" aria-label="Site">
-<a class="nl on" href="/" aria-current="page">Work</a>
-      <a class="nl" href="/about/">About</a>
-      <a class="nl" href="/resume/">Resume</a>
-      <button class="thb" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
-    </nav>
-    <p class="name"><a href="/">Sathish Udhayakumar</a></p>
-    <p class="tag">Senior product designer, bringing clarity to complex products.</p>
-    <p class="now">Now: designing AI features at <a class="nowl" href="https://www.krane.tech/" target="_blank" rel="noopener" aria-label="Krane website (opens in new tab)">Krane</a></p>
+<div class="pg">
+ <div class="glow1" aria-hidden="true"></div>
+ <div class="tn"><div class="box"><div class="r1"><nav class="menu" aria-label="Site"><a href="/" class="on" aria-current="page">Work</a><a href="/about/">About</a><a href="/Sathish-Udhayakumar-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF (opens in new tab)">Resume</a></nav><div class="menu"><a class="ct" href="mailto:sathisjun1@gmail.com" aria-label="Email Sathish"><u>Email me</u></a><span class="ut"><button type="button" class="ib" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"></path></svg></button></span></div></div></div></div>
+
+ <div class="box pgc"><div class="cx-bk"><a class="cx-back" href="/"><span aria-hidden="true">←</span>All work</a></div>
+  <div class="jh"><h1>Design Blueprint</h1><span class="r">Krane · Design system</span></div>
+  <p class="jd cx-sum">Krane makes software for construction teams. As its only designer, I built Krane’s first design system: the tokens, components and rules that every screen is built on.</p>
+  <dl class="cx-meta"><div><dt>Role</dt><dd>The only designer, end to end</dd></div><div><dt>Team</dt><dd>2 of about 14 developers built it with me</dd></div><div><dt>Timeline</dt><dd>2 months</dd></div></dl>
+  <div class="hx"><div class="hx-m" aria-hidden="true"><div class="hx-r"><div class="hx-g"><span class="kb p">Publish</span><span class="kb s">Edit</span><span class="hx-in">Home office</span><span class="lv-bd" style="color:#15803D;background:#ECFDF3;box-shadow:inset 0 0 0 1px #BBF7D0">Ready</span><span class="lv-bd" style="color:#C2410C;background:#FFF7ED;box-shadow:inset 0 0 0 1px #FED7AA">Needs review</span><span class="hx-tg"><i></i>Email me when an order is late</span><span class="lv-sg"><span class="hx-on">Day</span><span>Week</span><span>Month</span></span><span class="lv-ts hx-ts"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#15803D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg><span>4 products published.</span></span><span class="kb s lv-ib"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></span><span class="hx-fc hx-on">Active <i>3</i></span><span class="hx-fc">Draft <i>12</i></span><span class="lv-ag"><span class="lv-av">PR</span><span class="lv-av">AK</span><span class="lv-av">MS</span><span class="lv-av">+3</span></span></div><div class="hx-g"><span class="kb p">Publish</span><span class="kb s">Edit</span><span class="hx-in">Home office</span><span class="lv-bd" style="color:#15803D;background:#ECFDF3;box-shadow:inset 0 0 0 1px #BBF7D0">Ready</span><span class="lv-bd" style="color:#C2410C;background:#FFF7ED;box-shadow:inset 0 0 0 1px #FED7AA">Needs review</span><span class="hx-tg"><i></i>Email me when an order is late</span><span class="lv-sg"><span class="hx-on">Day</span><span>Week</span><span>Month</span></span><span class="lv-ts hx-ts"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#15803D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg><span>4 products published.</span></span><span class="kb s lv-ib"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></span><span class="hx-fc hx-on">Active <i>3</i></span><span class="hx-fc">Draft <i>12</i></span><span class="lv-ag"><span class="lv-av">PR</span><span class="lv-av">AK</span><span class="lv-av">MS</span><span class="lv-av">+3</span></span></div></div><div class="hx-r"><div class="hx-g"><span class="hx-in hx-se"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>Search products</span><span class="hx-cb"><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></i>Send me a copy</span><span class="hx-tb"><span class="hx-on">Items <i>412</i></span><span>Links <i>38</i></span><span>Activity</span></span><span class="kb d">Delete</span><span class="lv-bd" style="color:#B91C1C;background:#FEF2F2;box-shadow:inset 0 0 0 1px #FECACA">Rejected</span><span class="lv-bd" style="color:#6B6B6B;background:#F4F4F4;box-shadow:inset 0 0 0 1px #EDEDED">Draft</span><span class="hx-rd"><i></i>Standard delivery</span><span class="lv-bc"><span>Home</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 3.8 4 4.2-4 4.2"/></svg><span>Products</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 3.8 4 4.2-4 4.2"/></svg><b>Desk lamp</b></span><span class="lv-tt">Export as CSV</span><span class="lv-pg"><span class="hx-cur">1</span><span>2</span><span>3</span><span class="gap">…</span><span>9</span></span><span class="kb s sm">Cancel</span><span class="kb p sm">Save</span></div><div class="hx-g"><span class="hx-in hx-se"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>Search products</span><span class="hx-cb"><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></i>Send me a copy</span><span class="hx-tb"><span class="hx-on">Items <i>412</i></span><span>Links <i>38</i></span><span>Activity</span></span><span class="kb d">Delete</span><span class="lv-bd" style="color:#B91C1C;background:#FEF2F2;box-shadow:inset 0 0 0 1px #FECACA">Rejected</span><span class="lv-bd" style="color:#6B6B6B;background:#F4F4F4;box-shadow:inset 0 0 0 1px #EDEDED">Draft</span><span class="hx-rd"><i></i>Standard delivery</span><span class="lv-bc"><span>Home</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 3.8 4 4.2-4 4.2"/></svg><span>Products</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 3.8 4 4.2-4 4.2"/></svg><b>Desk lamp</b></span><span class="lv-tt">Export as CSV</span><span class="lv-pg"><span class="hx-cur">1</span><span>2</span><span>3</span><span class="gap">…</span><span>9</span></span><span class="kb s sm">Cancel</span><span class="kb p sm">Save</span></div></div></div><label class="hx-p"><input type="checkbox" aria-label="Pause the moving components"><span></span></label></div>
+  <div class="cx-res">
+   <p class="h">Result · from sprint records and team estimates</p>
+   <div><b>1 or 2 questions per sprint</b><span>Before, developers asked 10+ questions every sprint about how components work, since there was no dedicated library to use.</span></div>
+   <div><b>1 fix reaches every screen</b><span>Before, one button color change had to be made in 12 places.</span></div>
+   <div><b>7-day sprints</b><span>Before, sprints were 15 days long.</span></div>
   </div>
-  <div class="swtop">
-    <a class="swback" href="/"><span aria-hidden="true">← </span>All work</a>
-    <div class="swbox"><nav class="swlist" aria-label="Case studies">
-      <a class="swi" href="/autolog/">AutoLog</a>
-      <a class="swi" href="/hanomi/">Hanomi</a>
-      <a class="swi" href="/delivery-board/">Delivery Board</a>
-      <a class="swi" href="/custom-columns/">Custom columns</a>
-      <a class="swi" href="/spi/">SPI Service</a>
-      <a class="swi" href="/attendance/">Attendance</a>
-      <a class="swi" href="/task-updates/">Task updates</a>
-      <a class="swi on" href="/design-system/" aria-current="page">Design system</a>
-      <a class="swi" href="/side-navigation/">App shell</a>
-    </nav></div>
-  </div>
-  <div class="bottom"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
-<p class="sub">Remote, hybrid or relocation</p>
-<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
-<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
-</aside>
-<main id="main" class="content">
-<div class="pbar"><nav class="pnav" aria-label="Site"><a class="on" href="/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><button class="thb" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button></nav></div>
-<article class="csp cs-flat">
-<a class="back" href="/"><span aria-hidden="true">← </span>All work</a>
-<h1 class="cs-title" id="cs-title">Krane Design System: dev questions per sprint, down from 10+ to 1–2</h1>
-<p class="cs-lead g24">Krane makes software for construction teams. As its only designer, I built Krane’s first design system: the tokens, components and rules that every screen is built on.</p>
-<dl class="cs-facts g24"><div class="cs-fact"><dt>Role</dt><dd><b class="w5">The only designer, end to end</b></dd></div><div class="cs-fact"><dt>Team</dt><dd><b class="w5">2 developers built it with me</b></dd></div><div class="cs-fact"><dt>Timeline</dt><dd><b class="w5">4–5 months, live since early 2026</b></dd></div></dl>
-<p class="cs-note g24">Krane work is under NDA, so names and numbers in the screens are changed.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-hero-l.webp" width="960" height="574" alt="Design system: the main screens at a glance" loading="eager" decoding="async"><img class="id" src="/design-system/img/s-hero-d.webp" width="960" height="574" alt="Design system: the main screens at a glance" loading="lazy" decoding="async"></figure>
-<p class="cs-eb g72">The problem</p>
-<h2 class="cs-h g12">Every screen made the same choices again</h2>
-<p class="cs-p g12">Krane had no shared rules, so about 14 developers built the same parts in different ways. My audit found the same button built several ways, one-off grays typed into screens, and the brand yellow used differently from screen to screen. One fix had to be made in many places.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-beforeafter-l.webp" width="960" height="491" alt="Both sides counted the same way, from the screens in Figma." loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-beforeafter-d.webp" width="960" height="491" alt="Both sides counted the same way, from the screens in Figma." loading="lazy" decoding="async"><figcaption>Both sides counted the same way, from the screens in Figma.</figcaption></figure>
-<p class="cs-eb g72">Research</p>
-<h2 class="cs-h g12">Developers kept asking the same three questions</h2>
-<p class="cs-p g12">I audited the product screen by screen and talked to developers and our solution architect about handoffs. Every time, they asked what a part looks like when it is loading, disabled or showing an error.</p>
-<p class="cs-p g12">Feature work always came first. So the system had to answer every state before building, and be the fastest way to build.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-research-l.webp" width="960" height="261" alt="The three questions developers asked at every handoff. Each one is now a state in the spec." loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-research-d.webp" width="960" height="261" alt="The three questions developers asked at every handoff. Each one is now a state in the spec." loading="lazy" decoding="async"><figcaption>The three questions developers asked at every handoff. Each one is now a state in the spec.</figcaption></figure>
-<p class="cs-eb g72">Tokens</p>
-<h2 class="cs-h g12">One name, from Figma to code</h2>
-<p class="cs-p g12">Every value got a name that works in Figma and in code. A name reads type, group and role, then the state after a dash, like color.action.primary-hover. Each token has a light and a dark value, so dark mode is a change of values, not a redesign. In all: 88 tokens in 11 groups.</p>
-<p class="cs-p g12">Components use only these tokens, and screens use only components. So one change reaches every screen.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-tokens-l.webp" width="960" height="897" alt="How tokens are named" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-tokens-d.webp" width="960" height="897" alt="How tokens are named" loading="lazy" decoding="async"></figure>
-<div class="cs-more g24"><details><summary><span class="cs-rl"><span class="cs-rm">Read more</span><span class="cs-rt">How I chose the naming style</span></span><svg class="cs-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="cs-rb"><p>Names had to work in Figma, CSS, JavaScript and TypeScript, so I compared four styles.</p>
-<table class="cs-tbl"><thead><tr><th scope="col">Style</th><th scope="col">Example</th><th scope="col">What happens</th></tr></thead><tbody>
-<tr><td>Flat</td><td><code>blue600</code></td><td>No clear groups once there are hundreds of tokens</td></tr>
-<tr><td>Hyphen</td><td><code>font-size-14</code></td><td>You can’t tell where the group ends and the name begins</td></tr>
-<tr><td>Underscore</td><td><code>space_4</code></td><td>Clear, but no tool treats it as a group</td></tr>
-<tr><td>Dot (chosen)</td><td><code>color.yellow.400</code></td><td>Each dot is a level, converted to what each tool expects</td></tr></tbody></table>
-<p>Dots follow the W3C design token standard. Atlassian and GitLab name their tokens the same way. In Figma the dots show as folders (<code>color/action/primary-hover</code>), and in CSS the same token is <code>--k-color-action-primary-hover</code>.</p></div></details><details><summary><span class="cs-rl"><span class="cs-rm">Read more</span><span class="cs-rt">Four layers, each built on the one before</span></span><svg class="cs-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="cs-rb"><p>Raw values come first: 88 tokens in 11 groups, like colour, type, spacing, radius, motion and breakpoints. Then tokens that say what a value is for, then components, then screens.</p>
-<p>Components use only the “what it’s for” tokens. Screens use only components. So one change reaches every screen.</p>
-<p>Trade-off: developers can’t type a quick value into a screen. It has to go through the system.</p></div></details></div>
-<p class="cs-eb g72">Rules</p>
-<h2 class="cs-h g12">Taming yellow, and focus you can see</h2>
-<p class="cs-p g12">Yellow is the Krane brand, but on white it is only 1.4:1. So: one yellow button per view, never yellow text, and orange for warnings.</p>
-<p class="cs-p g12">For keyboard focus I tried four rings. The 2 px rings felt loud on every control, so a 1 px ring won. It shows only with the Tab key.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-yellow-l.webp" width="960" height="290" alt="Taming yellow" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-yellow-d.webp" width="960" height="290" alt="Taming yellow" loading="lazy" decoding="async"></figure>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-focus-l.webp" width="960" height="344" alt="Focus ring journey" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-focus-d.webp" width="960" height="344" alt="Focus ring journey" loading="lazy" decoding="async"></figure>
-<p class="cs-eb g72">Handoff</p>
-<h2 class="cs-h g12">No spec, no build</h2>
-<p class="cs-p g12">Every component gets a written spec first: default, hover, focus, error, disabled and loading, plus props, do and don’t, and an accessibility checklist. I started from shadcn/ui, so we owned the code and got keyboard and screen reader support built in.</p>
-<p class="cs-p g12">One developer didn’t want to wait, so they shipped with the plain shadcn part, then swapped ours in once its spec was ready. The feature kept moving, and the system caught up.</p>
-<p class="cs-p g12">Missing parts used to be built by each developer. Now they come to me first: I write the spec, review the build and add it to the system. Every part lives in Storybook, so anyone can check its states before they build.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-spec-l.webp" width="960" height="829" alt="Every part has a spec" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-spec-d.webp" width="960" height="829" alt="Every part has a spec" loading="lazy" decoding="async"></figure>
-<div class="cs-more g24"><details><summary><span class="cs-rl"><span class="cs-rm">Read more</span><span class="cs-rt">Why I started from shadcn/ui</span></span><svg class="cs-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="cs-rb"><p>I started from shadcn/ui, an open-source component kit, instead of building every part from scratch.</p>
-<ul class="cs-ul"><li><b>We own the code.</b> shadcn copies each part into our codebase, so we could change anything to fit our tokens.</li>
-<li><b>Accessibility comes built in.</b> It’s built on Radix, which already handles keyboard use, focus and screen readers.</li>
-<li><b>Theming matches our tokens.</b> It uses CSS variables, so light and dark came from our token values.</li></ul>
-<p>MUI comes with Google’s Material look, which is hard to make our own. Radix alone has no styling, so we’d style every part from scratch.</p></div></details></div>
-<p class="cs-eb g72">Dark theme</p>
-<h2 class="cs-h g12">Dark is its own theme, not inverted light</h2>
-<p class="cs-p g12">Three things that worked in light broke in dark: the yellow row tint turned olive, quiet gray text failed contrast on hover, and lines got as loud as the text. Each one got its own dark value under the same token name. In Figma, light and dark are two modes of one collection, so any screen switches theme in one click.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-dark-l.webp" width="960" height="607" alt="Dark theme craft" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-dark-d.webp" width="960" height="607" alt="Dark theme craft" loading="lazy" decoding="async"></figure>
-<p class="cs-eb g72">Outcome</p>
-<h2 class="cs-h g12">Every new screen is still built on it</h2>
-<p class="cs-p g12">That includes AutoLog and Delivery Board, and 6 older screens moved over in phases.</p>
-<figure class="cs-pic cs-strip g24"><img class="il" src="/design-system/img/s-strip-l.webp" width="960" height="130" alt="1 / fix instead of 12 / 10+ → 1–2 / state questions per sprint, before and after" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-strip-d.webp" width="960" height="130" alt="1 / fix instead of 12 / 10+ → 1–2 / state questions per sprint, before and after" loading="lazy" decoding="async"></figure>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-one-fix-l.webp" width="960" height="170" alt="One button color change, before and after the system. The 12 places are counted from Krane before the system." loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-one-fix-d.webp" width="960" height="170" alt="One button color change, before and after the system. The 12 places are counted from Krane before the system." loading="lazy" decoding="async"><figcaption>One button color change, before and after the system. The 12 places are counted from Krane before the system.</figcaption></figure>
-<figure class="cs-quote g48"><blockquote><p>“Having the component states documented made implementation clearer, and I spent less time checking how edge cases should behave.”</p></blockquote><figcaption>A developer at Krane</figcaption></figure>
-<figure class="cs-pic g48"><img class="il" src="/design-system/img/s-flows-l.webp" width="960" height="464" alt="One system, three flows" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-flows-d.webp" width="960" height="464" alt="One system, three flows" loading="lazy" decoding="async"></figure>
-<p class="cs-p cs-bh2 g24"><b class="w5">Beyond the screens</b></p>
-<p class="cs-p g8">Developers worried the system would slow them down. So we agreed: if our part isn’t ready, use the plain shadcn one and swap ours in later. No feature had to wait.</p>
-<p class="cs-p g12">I started handing designs over in pull requests. This helped the team move from 15-day to 7-day sprints.</p>
-<p class="cs-eb g72">Looking back</p>
-<h2 class="cs-h g12">What I’d change</h2>
-<p class="cs-p g12">Once it was live, I audited it again. Some gaps only showed up when the parts met real screens: dialogs that didn’t scroll, and no “are you sure” before bulk deletes.</p>
-<p class="cs-p g12">Next time I’d start the form specs sooner, alongside the tokens. Every spec now also asks about long content, slow saves and bulk actions. Since then, every gap from that audit is closed: the missing hover, disabled and error states, a second spec page for Text field, and dark as a true mode.</p>
-<figure class="cs-pic g24"><img class="il" src="/design-system/img/s-audit-l.webp" width="960" height="435" alt="Checked again after launch" loading="lazy" decoding="async"><img class="id" src="/design-system/img/s-audit-d.webp" width="960" height="435" alt="Checked again after launch" loading="lazy" decoding="async"></figure>
-<nav class="cs-next g72" aria-label="Next case study"><span>Next case study</span><a href="/side-navigation/">App shell<span aria-hidden="true"> →</span></a></nav>
-</article>
-<footer class="foot">
-  <div class="foot-contact"><p class="status"><span class="dot" aria-hidden="true"></span>Open to product design roles</p>
-<p class="sub">Remote, hybrid or relocation</p>
-<a class="btn" href="mailto:sathisjun1@gmail.com">Email me</a>
-<ul class="social"><li><a class="ico" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.3353 15.339H12.6698V11.1623C12.6698 10.1663 12.6495 8.8845 11.2808 8.8845C9.891 8.8845 9.67875 9.96825 9.67875 11.0887V15.339H7.01325V6.75H9.57375V7.92075H9.60825C9.966 7.24575 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.31075 15.336 10.6245L15.3353 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6688 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6688Z"/></svg></a></li><li><a class="ico" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in a new tab)" data-tip="Medium"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.15751 7.25026e-06C2.74261 -0.000882563 2.33162 0.0801813 1.94813 0.238545C1.56465 0.396909 1.21621 0.629455 0.922833 0.922833C0.629455 1.21621 0.396909 1.56465 0.238545 1.94813C0.0801813 2.33162 -0.000882566 2.74261 7.24661e-06 3.15751V14.8425C-0.000882566 15.2574 0.0801813 15.6684 0.238545 16.0519C0.396909 16.4354 0.629455 16.7838 0.922833 17.0772C1.21621 17.3706 1.56465 17.6031 1.94813 17.7615C2.33162 17.9198 2.74261 18.0009 3.15751 18H14.8425C15.2574 18.0009 15.6684 17.9198 16.0519 17.7615C16.4354 17.6031 16.7838 17.3706 17.0772 17.0772C17.3706 16.7838 17.6031 16.4354 17.7615 16.0519C17.9198 15.6684 18.0009 15.2574 18 14.8425V14.0228C17.8973 14.0325 17.7915 14.0378 17.6835 14.0378C15.7508 14.0378 14.6633 12.4283 14.616 10.4138C14.6132 10.2366 14.6187 10.0594 14.6325 9.88276C14.7023 8.99326 14.9888 8.20201 15.4613 7.61626C15.7416 7.26414 16.0997 6.98176 16.5075 6.79126C16.8585 6.61351 17.3528 6.51601 17.7555 6.51601H17.7728C17.8485 6.51601 17.9243 6.51901 18 6.52351V3.15826C18.001 2.7433 17.92 2.33223 17.7617 1.94865C17.6034 1.56508 17.3708 1.21656 17.0774 0.923098C16.7841 0.62964 16.4356 0.397027 16.0521 0.238616C15.6685 0.0802055 15.2575 -0.000882922 14.8425 7.25026e-06H3.15751ZM3.30601 4.18726H6.42976L9.12076 10.5135L11.8133 4.18726H14.7113V4.29676L14.697 4.29976C14.1683 4.41976 13.8998 4.59751 13.8998 5.24026H13.8975L13.8998 12.9458C13.9448 13.4528 14.2178 13.6095 14.697 13.7183L14.712 13.7213V13.83H11.0198V13.7213L11.034 13.7175C11.5133 13.6095 11.7795 13.4528 11.8245 12.945V5.45026L8.26576 13.8128H8.07001L4.61251 5.67676V12.7605C4.61251 13.4033 4.88101 13.581 5.40976 13.7003L5.42476 13.7033V13.8135H3.30376V13.7033L3.31801 13.7003C3.84676 13.5803 4.11676 13.4025 4.11676 12.7605V5.24026C4.11676 4.59751 3.84826 4.41976 3.31876 4.29976L3.30526 4.29676L3.30601 4.18726ZM17.7435 6.93826C16.929 6.95551 16.4438 7.93051 16.3838 9.28126H18V6.97351C17.9163 6.95105 17.8301 6.93921 17.7435 6.93826ZM16.347 9.66226C16.272 10.9793 16.992 12.0915 18 12.3878V9.66226H16.347Z"/></svg></a></li><li><a class="ico" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.22275C4.0275 0.22275 0 4.2525 0 9.22275C0 13.2 2.5785 16.5727 6.15375 17.7615C6.60375 17.8462 6.76875 17.568 6.76875 17.3287C6.76875 17.115 6.76125 16.5488 6.7575 15.7988C4.254 16.3417 3.726 14.5912 3.726 14.5912C3.3165 13.5525 2.72475 13.275 2.72475 13.275C1.9095 12.717 2.78775 12.7282 2.78775 12.7282C3.6915 12.7912 4.16625 13.6552 4.16625 13.6552C4.96875 15.0315 6.273 14.634 6.7875 14.4037C6.8685 13.8217 7.10025 13.425 7.3575 13.2C5.35875 12.975 3.258 12.201 3.258 8.7525C3.258 7.77 3.60675 6.9675 4.18425 6.3375C4.083 6.11025 3.77925 5.19525 4.263 3.9555C4.263 3.9555 5.01675 3.714 6.738 4.878C7.458 4.67775 8.223 4.57875 8.988 4.57425C9.753 4.57875 10.518 4.67775 11.238 4.878C12.948 3.714 13.7017 3.9555 13.7017 3.9555C14.1855 5.19525 13.8818 6.11025 13.7917 6.3375C14.3655 6.9675 14.7142 7.77 14.7142 8.7525C14.7142 12.21 12.6105 12.9712 10.608 13.1925C10.923 13.4625 11.2155 14.0145 11.2155 14.8575C11.2155 16.062 11.2043 17.0295 11.2043 17.322C11.2043 17.5583 11.3617 17.8395 11.823 17.7495C15.4237 16.569 18 13.194 18 9.22275C18 4.2525 13.9703 0.22275 9 0.22275Z"/></svg></a></li><li><a class="ico" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" data-tip="X"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.6755 7.6215L17.2327 0H15.6788L9.9855 6.618L5.43825 0H0.1935L7.0695 10.0072L0.1935 18H1.7475L7.7595 11.0115L12.5618 18H17.8065L10.6755 7.6215ZM8.54775 10.0958L7.851 9.099L2.307 1.17H4.6935L9.16725 7.569L9.864 8.56575L15.6795 16.8832H13.293L8.54775 10.0958Z"/></svg></a></li></ul></div>
-  <p class="fine"><a href="/resume/">Resume</a></p>
-</footer>
-</main>
+  <section class="jb"><p class="ey">Problem</p><div class="jh"><h2>No shared component library led to inconsistent screens and slipping releases</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">About 14 developers were building Krane without a shared library, so the same button was built differently across the product. Each implementation drifted from the design. Before every release, we audited and fixed the UI screen by screen. Sprints ran long and release dates slipped. The developers weren’t the problem; they lacked a shared design system.</p>
+  </section>
+  <section class="jb"><p class="ey">Evidence</p><div class="jh"><h2>An audit of the product confirmed it</h2><span class="ld" aria-hidden="true"></span><a class="w bv-a" href="https://docs.google.com/spreadsheets/d/1rqXK_Hmez7TOSIMq3HmrvvpHY8jiSxd5Qj5c_p5Zru4/edit?usp=sharing" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6.2h12M2 9.8h12M6.2 6.2v7.3"></path></svg>View the audit sheet<span class="sr"> (opens in a new tab)</span></a></div>
+   <p class="jd">To confirm the problem, I audited 8 pages of the product and logged every difference. The same task worked in different ways from page to page, and the same parts were built in different ways. One fix had to be made in many places.</p>
+   <figure class="sc bv"><div class="m"><div class="bv-in"><div class="pv-row"><span class="pv-h"><span><b>Create forms</b><span>Creating an item opens a side sheet on two pages and a dialog on two others.</span></span></span><ul class="pv-r"><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-d"></i><i class="wf-p" style="right:0;top:0;bottom:0;width:31%"></i></span></span><span class="bv-s">Side sheet · 560 wide</span></li><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-d"></i><i class="wf-p" style="left:28%;width:44%;top:20%;height:58%;border-radius:3px"></i></span></span><span class="bv-s">Dialog · about 800 wide</span></li><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-d"></i><i class="wf-p" style="left:14.5%;width:71%;top:6%;height:88%;border-radius:3px"></i></span></span><span class="bv-s">Dialog · 1280 wide</span></li></ul></div><div class="pv-row"><span class="pv-h"><span><b>Filters</b><span>A button in the toolbar on three pages. A panel that is always open on one.</span></span></span><ul class="pv-r"><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-b" style="left:21%;right:18%;top:22%;height:7%"></i><i class="wf-p wf-k" style="right:5%;top:21%;width:11%;height:9%;border-radius:2px"></i><i class="wf-b" style="left:21%;right:5%;top:36%;bottom:8%"></i></span></span><span class="bv-s">Button in the toolbar</span></li><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-p wf-k" style="left:16%;top:14%;bottom:0;width:20%"></i><i class="wf-b" style="left:40%;right:5%;top:22%;bottom:8%"></i></span></span><span class="bv-s">Panel, always open</span></li></ul></div><div class="pv-row"><span class="pv-h"><span><b>Search</b><span>Full width on two pages. A short field on the left on three others.</span></span></span><ul class="pv-r"><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-p wf-k" style="left:21%;right:5%;top:22%;height:9%;border-radius:2px"></i><i class="wf-b" style="left:21%;right:5%;top:38%;bottom:8%"></i></span></span><span class="bv-s">Full width</span></li><li><span class="pv-c"><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-p wf-k" style="left:21%;top:22%;width:16%;height:9%;border-radius:2px"></i><i class="wf-b" style="left:21%;right:5%;top:38%;bottom:8%"></i></span></span><span class="bv-s">231 wide, on the left</span></li></ul></div><div class="pv-row"><span class="pv-h"><span><b>Tables</b><span>Header and row heights change from page to page, from 28 to 65 high.</span></span></span><ul class="pv-r"><li><span class="pv-c"><span class="wf tb" aria-hidden="true"><u class="h" style="height:14.0px;background:#FFFFFF"></u><u style="height:14.0px"></u><u style="height:14.0px"></u><u style="height:14.0px"></u><u style="height:14.0px"></u><u style="height:14.0px"></u><u style="height:14.0px"></u><u style="height:14.0px"></u></span></span><span class="bv-s">Header 28 · rows 28</span></li><li><span class="pv-c"><span class="wf tb" aria-hidden="true"><u class="h" style="height:16.5px;background:#F5F5F5"></u><u style="height:19.0px"></u><u style="height:19.0px"></u><u style="height:19.0px"></u><u style="height:19.0px"></u><u style="height:19.0px"></u></span></span><span class="bv-s">Header 33 · rows 38</span></li><li><span class="pv-c"><span class="wf tb" aria-hidden="true"><u class="h" style="height:32.5px;background:#EBEEF2"></u><u style="height:32.5px"></u><u style="height:32.5px"></u><u style="height:32.5px"></u></span></span><span class="bv-s">Header 65 · rows 65</span></li></ul></div><div class="pv-row"><span class="pv-h"><span><b>Main button</b><span>Four versions across the product. Two are shown here.</span></span></span><ul class="pv-r"><li><span class="pv-c pv-lo"><span class="bv-b" style="height:36px;border-radius:8px;background:#FFDB43;font-weight:500;font-size:14px;padding:0 16px">Add item</span></span><span class="bv-s">36 high · lighter yellow</span></li><li><span class="pv-c pv-lo"><span class="bv-b" style="height:40px;border-radius:10px;background:#FFD503;font-weight:600;font-size:14px;padding:0 16px">Add item</span></span><span class="bv-s">40 high · bolder text</span></li></ul></div><div class="pv-row"><span class="pv-h"><span><b>Text contrast</b><span>8 color pairs fail the 4.5:1 rule. These are the lowest three.</span></span></span><ul class="pv-r"><li><span class="pv-c pv-lo"><span class="bv-x" style="color:#BEC8D4;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;padding:0 10px;height:32px">Search materials</span></span><span class="bv-s">1.7:1 · placeholder</span></li><li><span class="pv-c pv-lo"><span class="bv-x" style="color:#C78B20;background:#FFFFFF;">Linked item</span></span><span class="bv-s">2.9:1 · orange text</span></li><li><span class="pv-c pv-lo"><span class="bv-x" style="color:#7F90A3;background:#FFFFFF;">Last synced today</span></span><span class="bv-s">3.3:1 · gray text</span></li></ul></div></div></div><figcaption><span class="t">What the audit found: the same task, done in different ways</span></figcaption></figure>
+  </section>
+  <section class="jb"><p class="ey">Approach</p><div class="jh"><h2>Fix the cause once, not each screen</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">I asked the developers what they built from. Each one kept their own components, carried over from an older library. Fixing screens one by one would not hold. So I grouped every issue from the audit by its cause, so that one fix could close it everywhere.</p>
+   <div class="ap ap-c" role="table"><div class="ap-r ap-h" role="row"><span role="columnheader">What the audit found</span><i></i><span role="columnheader">Cause</span><i></i><span role="columnheader">The fix</span></div><div class="ap-r" role="row"><span role="cell" class="ap-f"><span>Create forms, filters and search work differently on each page</span></span><i class="ap-a" aria-hidden="true">→</i><span role="cell">No shared patterns</span><i class="ap-a" aria-hidden="true">→</i><span role="cell"><b>One rule for each task, such as a dialog for short forms and a side sheet for longer ones</b></span></div><div class="ap-r" role="row"><span role="cell" class="ap-f"><span>Tables and buttons exist in several versions</span></span><i class="ap-a" aria-hidden="true">→</i><span role="cell">No shared components</span><i class="ap-a" aria-hidden="true">→</i><span role="cell"><b>One component for each part, with set sizes</b></span></div><div class="ap-r" role="row"><span role="cell" class="ap-f"><span>3 near-blacks, 6 icon shades, 2 yellows</span></span><i class="ap-a" aria-hidden="true">→</i><span role="cell">Colors typed in by hand</span><i class="ap-a" aria-hidden="true">→</i><span role="cell"><b>Color tokens: one name for each role</b></span></div><div class="ap-r" role="row"><span role="cell" class="ap-f"><span>12.8 px and 15 px text, mixed weights</span></span><i class="ap-a" aria-hidden="true">→</i><span role="cell">No type scale</span><i class="ap-a" aria-hidden="true">→</i><span role="cell"><b>7 text styles</b></span></div><div class="ap-r" role="row"><span role="cell" class="ap-f"><span>8 text colors fail contrast</span></span><i class="ap-a" aria-hidden="true">→</i><span role="cell">No contrast rule</span><i class="ap-a" aria-hidden="true">→</i><span role="cell"><b>Every text color checked against 4.5:1</b></span></div></div>
+  </section>
+  <section class="jb"><p class="ey">The system</p><div class="jh"><h2>Three layers, so one change reaches every screen</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">A Figma library alone did not help the developers. So I built three layers. Change the yellow token once, and every button on every screen follows.</p>
+   <ol class="ds-ly"><li><span class="ds-ex"><i class="ds-sw" style="background:#FFD503"></i><code>action/primary/bg</code></span><b>Tokens</b><span>134 named values for color, size and type</span><i class="ds-ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"></path></svg></i></li><li><span class="ds-ex"><span class="kb p">Button</span></span><b>Components</b><span>93 parts, built only from tokens</span><i class="ds-ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"></path></svg></i></li><li><span class="ds-ex"><span class="wf ds-pg" aria-hidden="true"><i class="wf-s"></i><i class="wf-b" style="left:21%;top:16%;width:22%;height:9%"></i><i style="right:6%;top:14%;width:17%;height:13%;border-radius:2px;background:#FFD503"></i><i class="wf-b" style="left:21%;right:6%;top:36%;bottom:10%"></i></span></span><b>Screens</b><span>Built only from components</span></li></ol>
+  </section>
+  <section class="jb"><p class="ey">Tokens</p><div class="jh"><h2>One name for every value, from Figma to code</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">Every color, size and text style got one name that works in Figma and in code. The audit’s color problems each became one token.</p>
+   <div class="ap ds-tk" role="table"><div class="ap-r ap-h" role="row"><span role="columnheader">Used for</span><span role="columnheader">Before</span><span role="columnheader">After</span></div><div class="ap-r" role="row"><span role="cell"><b>Text</b></span><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#000000"></i><i class="ds-sw" style="background:#020C15"></i><i class="ds-sw" style="background:#071424"></i><span>3 near-blacks</span></span><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#121212"></i><code>surface/default/fg</code></span></div><div class="ap-r" role="row"><span role="cell"><b>Gray text and icons</b></span><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#364153"></i><i class="ds-sw" style="background:#4B6075"></i><i class="ds-sw" style="background:#737373"></i><i class="ds-sw" style="background:#7F90A3"></i><span>4 grays, 1 fails contrast</span></span><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#6B6B6B"></i><code>surface/muted/fg</code><span>5.3:1</span></span></div><div class="ap-r" role="row"><span role="cell"><b>Main button</b></span><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#FFDB43"></i><i class="ds-sw" style="background:#FFD503"></i><span>2 yellows</span></span><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#FFD503"></i><code>action/primary/bg</code></span></div></div>
+   <figure class="sc ds"><div class="ds-card ds-one"><div class="ds-one-b"><span class="kb p focus">Button</span></div><div class="ds-one-t" role="table"><div role="row"><span role="cell">Fill</span><code role="cell">action/primary/bg</code><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#FFD503"></i>#FFD503</span></div><div role="row"><span role="cell">Text</span><code role="cell">action/primary/fg</code><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#121212"></i>#121212</span></div><div role="row"><span role="cell">Corners</span><code role="cell">radius/8</code><span role="cell" class="ds-sws">8 px</span></div><div role="row"><span role="cell">Height</span><code role="cell">size/control/40</code><span role="cell" class="ds-sws">40 px</span></div><div role="row"><span role="cell">Focus ring</span><code role="cell">focus/default/border</code><span role="cell" class="ds-sws"><i class="ds-sw" style="background:#C17D00"></i>#C17D00</span></div></div></div><figcaption><span class="t">A real example: one button, five tokens</span><span class="r">Nothing on it is typed in by hand</span></figcaption></figure>
+  </section>
+  <section class="jb"><p class="ey">Components</p><div class="jh"><h2>93 components, each with every state drawn</h2><span class="ld" aria-hidden="true"></span><a class="w bv-a" href="https://www.figma.com/design/LJ3lygyaotxZynWns0afhy" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#121212" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 10.4 4.2 8 6.6 5.6 4.2zM4.2 5.6 6.6 8 4.2 10.4 1.8 8zM11.8 5.6 14.2 8 11.8 10.4 9.4 8zM8 9.4 10.4 11.8 8 14.2 5.6 11.8z"/></svg>View the Figma library<span class="sr"> (opens in new tab)</span></a></div>
+   <p class="jd">The developers’ questions were always about states and variations. So each component is drawn in every state before anyone builds it. Here are a few of them, working.</p>
+   <figure class="sc ds"><div class="ds-card ds-lv"><div class="lv-c"><div class="lv-d"><button type="button" class="kb p lv">Publish</button><button type="button" class="kb s lv">Edit</button></div><b>Button</b><span>4 variants, 6 states, 2 sizes</span></div><div class="lv-c"><div class="lv-d"><label class="lv-tf"><span>Category</span><input type="text" value="Home office" aria-label="Category"></label></div><b>Text field</b><span>6 states, 2 sizes</span></div><div class="lv-c"><div class="lv-d"><label class="lv-tg"><input type="checkbox" checked><i></i><span>Email me when an order is late</span></label></div><b>Toggle</b><span>On and off, 4 states</span></div><div class="lv-c"><div class="lv-d"><label class="lv-cb"><input type="checkbox" checked><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></i><span>Send me a copy</span></label></div><b>Checkbox</b><span>Off, on and mixed</span></div><div class="lv-c"><div class="lv-d"><span class="lv-bd" style="color:#15803D;background:#ECFDF3;box-shadow:inset 0 0 0 1px #BBF7D0">Ready</span><span class="lv-bd" style="color:#C2410C;background:#FFF7ED;box-shadow:inset 0 0 0 1px #FED7AA">Needs review</span><span class="lv-bd" style="color:#B91C1C;background:#FEF2F2;box-shadow:inset 0 0 0 1px #FECACA">Rejected</span><span class="lv-bd" style="color:#6B6B6B;background:#F4F4F4;box-shadow:inset 0 0 0 1px #EDEDED">Draft</span></div><b>Status badge</b><span>5 types</span></div><div class="lv-c"><div class="lv-d"><label class="lv-tf lv-se"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#6B6B6B" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg><input type="text" placeholder="Search products" aria-label="Search products"></label></div><b>Search field</b><span>5 states, 2 sizes</span></div><div class="lv-c"><div class="lv-d"><span class="lv-al"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#2948A8" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.4v3.4M8 5.2v.1"/></svg><span><b>Prices updated</b><span>3 products have new prices today.</span></span></span></div><b>Inline alert</b><span>Info, success, warning and danger</span></div><div class="lv-c"><div class="lv-d"><span class="lv-ts"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="#15803D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg><span>4 products published.</span></span></div><b>Toast</b><span>Success, error and info</span></div><div class="lv-c"><div class="lv-d"><span class="lv-av" style="width:36px;height:36px">PR</span><span class="lv-av" style="width:28px;height:28px;font-size:12px">PR</span><span class="lv-av lv-pt" style="width:36px;height:36px">MW</span><span class="lv-av lv-pt" style="width:28px;height:28px;font-size:12px">MW</span></div><b>Avatar</b><span>Person and project, 2 sizes</span></div><div class="lv-c"><div class="lv-d"><span class="lv-sg" role="radiogroup" aria-label="View"><label><input type="radio" name="lvsg" checked><span>Day</span></label><label><input type="radio" name="lvsg"><span>Week</span></label><label><input type="radio" name="lvsg"><span>Month</span></label></span></div><b>Segmented control</b><span>5 states</span></div><div class="lv-c"><div class="lv-d"><label class="lv-fc"><input type="checkbox" checked><span>Active <i>3</i></span></label><label class="lv-fc"><input type="checkbox"><span>Draft <i>12</i></span></label><label class="lv-fc"><input type="checkbox"><span>Late</span></label></div><b>Filter chip</b><span>With a count, 5 states</span></div><div class="lv-c"><div class="lv-d"><span class="lv-mn lv-mnl"><button type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.6 13.4 5.2 5.4 13.2 2.4 13.6 2.8 10.6z"/></svg>Edit</button><button type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Duplicate</button><hr><button type="button" class="dg"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6 4.5v-2h4v2M4 4.5l.6 8.5a1 1 0 0 0 1 .9h4.8a1 1 0 0 0 1-.9l.6-8.5"/></svg>Delete</button></span></div><b>Dropdown menu</b><span>Default and danger items, 4 states</span></div></div><figcaption><span class="t">Twelve of the 93, running live</span><span class="r">Hover, press, type, or use the Tab key</span></figcaption></figure>
+  </section>
+  <section class="jb"><p class="ey">Rules</p><div class="jh"><h2>Five rules that keep it consistent</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">Components alone do not stop drift. These rules do, and each one is written into the library.</p>
+   <figure class="sc bv"><div class="m"><div class="bv-in"><div class="pv-row ru-row"><span class="pv-h"><span><b>A dialog for short, focused forms. A side sheet for longer forms, where users need to keep the page in view</b><span>Before, the same task opened a side sheet on one page and a dialog on another</span></span></span><ul class="ru-2"><li><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-d"></i><i class="wf-p" style="left:30%;width:40%;top:24%;height:50%;border-radius:3px"></i></span><span class="bv-s">Short form: a dialog</span></li><li><span class="wf" aria-hidden="true"><i class="wf-s"></i><i class="wf-d"></i><i class="wf-p" style="right:0;top:0;bottom:0;width:34%"></i></span><span class="bv-s">Longer form: a side sheet</span></li></ul></div><div class="pv-row ru-row"><span class="pv-h"><span><b>One yellow button per view, and never yellow text</b><span>Yellow is the Krane brand, but on white it is only 1.4:1</span></span></span><ul class="ru-2"><li><span class="ru-bx"><span class="kb p">Publish</span></span><span class="bv-s ru-do"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg>Do: yellow fill, dark text</span></li><li><span class="ru-bx"><span class="ru-yt">Publish</span></span><span class="bv-s ru-dn"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>Don’t: yellow text, 1.4:1</span></li></ul></div><div class="pv-row ru-row"><span class="pv-h"><span><b>One 1 px focus ring on every control, shown only with the Tab key</b><span>I tried four rings, and this one was clear without adding noise</span></span></span><div class="ru-fx"><span class="kb p focus">Publish</span><span class="kb s focus">Edit</span><span class="ru-in">Home office</span><span class="ru-cb"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span></div></div><div class="pv-row ru-row"><span class="pv-h"><span><b>Every component lists its states in the same order</b><span>Developers know where to look: default, hover, focus, pressed, disabled, loading</span></span></span><ul class="ru-6"><li><span class="kb p sm">Save</span><span class="bv-s">Default</span></li><li><span class="kb p sm hover">Save</span><span class="bv-s">Hover</span></li><li><span class="kb p sm focus">Save</span><span class="bv-s">Focus</span></li><li><span class="kb p sm pressed">Save</span><span class="bv-s">Pressed</span></li><li><span class="kb p sm disabled">Save</span><span class="bv-s">Disabled</span></li><li><span class="kb p sm disabled"><svg class="ru-sp" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="#D4D4D4"/><path d="M8 2.5a5.5 5.5 0 0 1 5.5 5.5" stroke="#6B6B6B"/></svg></span><span class="bv-s">Loading</span></li></ul></div><div class="pv-row ru-row"><span class="pv-h"><span><b>One name for each token, the same in Figma and in code</b><span>Nobody has to translate a design value into a code value</span></span></span><div class="ru-nm"><span><i>Figma</i><code>action/primary/bg</code></span><span><i>Code</i><code>--action-primary-bg</code></span></div></div></div></div><figcaption><span class="t">The five rules, each with an example</span></figcaption></figure>
+  </section>
+  <section class="jb"><p class="ey">Handoff</p><div class="jh"><h2>No spec, no build</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">Every component gets a written spec before it is built. I started from shadcn/ui, so keyboard and screen reader support came built in. If our part isn’t ready, developers use the plain shadcn one and swap ours in later, so no feature waits.</p>
+   <figure class="sc ds"><div class="ds-card ds-one"><div class="ds-one-b sp-pv"><span class="sp-tw"><button type="button" class="kb s lv lv-ib" aria-label="More actions"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></button><span class="lv-tt" aria-hidden="true">More actions</span></span><span class="sp-tw"><button type="button" class="kb g lv lv-ib" aria-label="More actions"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></button><span class="lv-tt" aria-hidden="true">More actions</span></span></div><div class="ds-one-t sp-o" role="table"><div role="row"><span role="cell">Use it for</span><span role="cell">Toolbar actions, row actions, close and back</span></div><div role="row"><span role="cell">Not for</span><span role="cell">The main action of a view</span></div><div role="row"><span role="cell">Variants</span><code role="cell">secondary, ghost</code></div><div role="row"><span role="cell">Props</span><code role="cell">icon, variant, size, state</code></div><div role="row"><span role="cell">Accessibility</span><span role="cell">aria-label, tooltip, focus ring, 32 px minimum</span></div></div></div><figcaption><span class="t">Spec page: Icon button</span><span class="r">Every component has a page like this</span></figcaption></figure>
+  </section>
+  <section class="jb"><p class="ey">Outcome</p><div class="jh"><h2>Every new screen is still built on it</h2><span class="ld" aria-hidden="true"></span></div>
+   <p class="jd">That includes AutoLog and Delivery Board, and 6 older screens moved over in phases. The system also lives in Claude, so my product manager and others start new ideas from it.</p>
+   <div class="cx-res">
+    <p class="h">Why it changed</p>
+    <div><b>1 or 2 questions per sprint</b><span>Every component has a spec page, so the answer is already written.</span></div>
+    <div><b>1 fix reaches every screen</b><span>Every color is a token, so one change updates every screen.</span></div>
+    <div><b>7-day sprints</b><span>Designs were handed over in pull requests, so less time went on fixing UI before release.</span></div>
+   </div>
+   <figure class="qr"><blockquote>“Having the component states documented made implementation clearer, and I spent less time checking how edge cases should behave.”</blockquote><figcaption>A developer at Krane</figcaption></figure>
+  </section>
+  <section class="jb"><p class="ey">What I learned</p><div class="jh"><h2>Two lessons, and one thing I’d change</h2><span class="ld" aria-hidden="true"></span></div>
+   <div class="cx-res">
+    <p class="h">Looking back</p>
+    <div><b>A Figma library alone is not a design system</b><span>Developers only used it once it also had tokens, rules and a spec for each part.</span></div>
+    <div><b>The cause mattered more than the screens</b><span>Fixing each screen never ended. Asking developers why it kept happening led to one fix.</span></div>
+    <div><b>Next time: form specs sooner</b><span>Once it was live, I audited it again. Some gaps only showed up when the parts met real screens: dialogs that didn’t scroll, and no “are you sure” before bulk deletes. Next time I’d start the form specs sooner, alongside the tokens.</span></div>
+   </div>
+  </section>
+  <section class="jb"><div class="cx-next"><a href="/side-navigation/" class="v"><u>App shell</u> <span aria-hidden="true">→</span></a><span class="k">Next case study</span></div></section>
+ </div>
+
+ <footer class="foot"><div><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span class="cn"><a class="ul" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)">LinkedIn</a><a class="ul" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in new tab)">Medium</a><a class="ul" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)">GitHub</a><a class="ul" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X, formerly Twitter (opens in new tab)">X (Twitter)</a><a class="ul" href="mailto:sathisjun1@gmail.com">Email</a></span></div></footer>
 </div>
-<script src="/js/home.js" defer></script>
-<script src="/js/load.js" defer></script><script src="/js/switcher.js" defer></script>
 </body>
 </html>
