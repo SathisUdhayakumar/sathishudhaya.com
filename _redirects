@@ -7,3 +7,33 @@
 # Work moved onto Home (2026-12-15)
 /work              /        301
 /work/             /        301
+
+# New portfolio on the way (2026-12-25). Every page forwards to the notice on Home. Remove this block at launch.
+/resume            /Sathish-Udhayakumar-Resume.pdf  302
+/resume/           /Sathish-Udhayakumar-Resume.pdf  302
+/about             /        302
+/about/*           /        302
+/attendance        /        302
+/attendance/*      /        302
+/autolog           /        302
+/autolog/*         /        302
+/boq               /        302
+/boq/*             /        302
+/custom-columns    /        302
+/custom-columns/*  /        302
+/delivery-board    /        302
+/delivery-board/*  /        302
+/design-system     /        302
+/design-system/*   /        302
+/dpr               /        302
+/dpr/*             /        302
+/hanomi            /        302
+/hanomi/*          /        302
+/powerplay         /        302
+/powerplay/*       /        302
+/side-navigation   /        302
+/side-navigation/* /        302
+/spi               /        302
+/spi/*             /        302
+/task-updates      /        302
+/task-updates/*    /        302
