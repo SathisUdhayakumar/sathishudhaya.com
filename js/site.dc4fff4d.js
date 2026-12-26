@@ -11,7 +11,7 @@
   var reduce = function () { return mq('(prefers-reduced-motion: reduce)'); };
 
   /* Sounds. They start only after the visitor has clicked something, as browsers require. */
-  var ac, master, soundOn = get('pe-sound') !== 'off';
+  var ac, master, soundOn = get('pe-sound') !== 'off', win = /Windows/.test(navigator.userAgent);
   function tone(f0, f1, at, len, peak, out) {
     var o = ac.createOscillator(), g = ac.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(f0, at);
@@ -28,10 +28,10 @@
       if (!C || (kind === 'tick' && !ac)) return;
       ac = ac || new C();
       if (ac.state === 'suspended') { if (kind === 'tick') return; ac.resume(); }
-      var t = ac.currentTime;
+      var t = ac.currentTime + (win ? 0.03 : 0.01); /* a small head start, so a late computer does not cut the sound */
       if (kind === 'tick') {
         if (!master) { master = ac.createGain(); master.gain.value = 0.49; master.connect(ac.destination); }
-        var f = 1500 + (Math.random() - 0.5) * 80; tone(f, f * 0.9333, t, 0.035, 0.085, master);
+        var f = 1500 + (Math.random() - 0.5) * 80; tone(f, f * 0.9333, t, win ? 0.07 : 0.035, win ? 0.2 : 0.085, master);
       } else if (kind === 'dark') tone(880, 440, t, 0.16, 0.112);
       else if (kind === 'light') tone(440, 880, t, 0.16, 0.112);
       else if (kind === 'up') { tone(660, 660, t, 0.07, 0.112); tone(990, 990, t + 0.07, 0.09, 0.112); }
