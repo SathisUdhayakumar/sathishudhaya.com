@@ -6,6 +6,8 @@
 /task-updates        /tasks/           301
 /task-updates/*      /tasks/           301
 /autolog/proto/*     /autolog/         301
+# Old share image
+/og-2026e.png       /og-2026f.png     302
 /resume              /Sathish-Udhayakumar-Resume.pdf  302
 /resume/             /Sathish-Udhayakumar-Resume.pdf  302
 /about               /   301
