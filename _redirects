@@ -5,6 +5,7 @@
 /side-navigation/*   /app-shell/       301
 /task-updates        /tasks/           301
 /task-updates/*      /tasks/           301
+/autolog/proto/*     /autolog/         301
 /resume              /Sathish-Udhayakumar-Resume.pdf  302
 /resume/             /Sathish-Udhayakumar-Resume.pdf  302
 /about               /   301
