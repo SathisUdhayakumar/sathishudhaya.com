@@ -31,17 +31,23 @@
       var t = ac.currentTime;
       if (kind === 'tick') {
         if (!master) { master = ac.createGain(); master.gain.value = 0.49; master.connect(ac.destination); }
-        var f = 1500 + (Math.random() - 0.5) * 80; tone(f, f * 0.9333, t, 0.022, 0.045, master);
+        var f = 1500 + (Math.random() - 0.5) * 80; tone(f, f * 0.9333, t, 0.035, 0.085, master);
       } else if (kind === 'dark') tone(880, 440, t, 0.16, 0.112);
       else if (kind === 'light') tone(440, 880, t, 0.16, 0.112);
       else if (kind === 'up') { tone(660, 660, t, 0.07, 0.112); tone(990, 990, t + 0.07, 0.09, 0.112); }
       else if (kind === 'down') { tone(990, 990, t, 0.07, 0.112); tone(660, 660, t + 0.07, 0.09, 0.112); }
     } catch (e) {}
   }
-  addEventListener('pointerdown', function () {
-    if (!soundOn || ac) return;
-    try { var C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); } catch (e) {}
-  }, { passive: true });
+  /* Every press wakes the sound, as some browsers start it paused. */
+  function wake() {
+    if (!soundOn) return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!ac && C) ac = new C();
+      if (ac && ac.state !== 'running') { var p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) {}
+  }
+  ['pointerdown', 'click', 'keydown'].forEach(function (n) { addEventListener(n, wake, { passive: true, capture: true }); });
   $$('[data-tick]').forEach(function (el) { el.addEventListener('mouseenter', function () { sound('tick'); }); });
 
   /* Theme. The first paint is set by a small script in each page; this is the switch on Home. */
