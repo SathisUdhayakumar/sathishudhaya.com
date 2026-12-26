@@ -3,634 +3,486 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hanomi case study · Sathish Udhayakumar</title>
-<meta name="description" content="I designed the hanomi.ai marketing site in 3 weeks, so an engineer gets the product in one screen and books a demo.">
+<title>Hanomi case study, Sathish Udhayakumar</title>
+<meta name="description" content="The marketing site for Hanomi, so an engineer understands the product in one screen and books a demo.">
 <link rel="canonical" href="https://sathishudhaya.com/hanomi/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Sathish Udhayakumar">
 <meta property="og:url" content="https://sathishudhaya.com/hanomi/">
-<meta property="og:title" content="Hanomi case study · Sathish Udhayakumar">
-<meta property="og:description" content="I designed the hanomi.ai marketing site in 3 weeks, so an engineer gets the product in one screen and books a demo.">
-<meta property="og:image" content="https://sathishudhaya.com/og-2026d.png">
+<meta property="og:title" content="Hanomi case study, Sathish Udhayakumar">
+<meta property="og:description" content="The marketing site for Hanomi, so an engineer understands the product in one screen and books a demo.">
+<meta property="og:image" content="https://sathishudhaya.com/og-2026e.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sathish Udhayakumar, Senior Product Designer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;family=Geist+Mono:wght@400&amp;display=swap">
-<script src="/js/theme.js"></script>
-<script>try{if(!sessionStorage.getItem('wb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wl');sessionStorage.setItem('wb-seen','1')}catch(e){}</script>
-<style>html.wl body>:not(.wlo){visibility:hidden;animation:wlf 0s 1.5s forwards}@keyframes wlf{to{visibility:visible}}
-.wlo{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--bg);--p:-180px;-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px));mask-image:linear-gradient(100deg,transparent calc(var(--p) - 180px),#000 calc(var(--p) + 180px))}
-.wlo canvas{display:block}@media print{.wlo{display:none}html.wl body>*{visibility:visible}}</style>
-<script>/* a fresh open or a reload starts at the top; only Back/Forward returns to where you were.
-   iOS Safari restores the old spot late (and pull-to-refresh can keep an offset), so on open/reload
-   we put the page back at the top a few times until load settles, unless the person has started scrolling. */
-(function(){try{var h=history,k='sy:'+location.pathname,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',touched=false;
-if('scrollRestoration'in h)h.scrollRestoration='manual';
-addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});
-if(t==='back_forward'){var y=+sessionStorage.getItem(k)||0;addEventListener('load',function(){scrollTo(0,y)});return}
-if(location.hash)return;
-['touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,function(){touched=true},{passive:true,once:true})});
-function top(){if(!touched&&scrollY!==0)scrollTo(0,0)}
-top();document.addEventListener('DOMContentLoaded',top);
-addEventListener('load',function(){top();requestAnimationFrame(top);[50,150,300,600].forEach(function(d){setTimeout(top,d)})});
-addEventListener('pageshow',function(e){if(!e.persisted)top()})}catch(e){}})()</script>
+<link rel="preload" href="/fonts/geist-latin-d1be4032.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ---------- Tokens (Krane colour variables, as in the Figma "Home · Final" frames) ---------- */
-:root{
-  --bg:#ffffff; --text:#121212; --text-2:#6b6b6b; --line:#ededed; --line-strong:#d4d4d4; --text-3:#a3a3a3; --hover:#ededed; --subtle:#fafafa;
-  --inverse:#121212; --on-inverse:#ffffff; --live:#15803d;
-  --focus:#c17d00;
-  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,0,0,1);
-  color-scheme:light;
-}
-:root[data-theme=dark]{
-  --bg:#121212; --text:#ededed; --text-2:#8d8d8d; --line:#262626; --line-strong:#333333; --text-3:#6b6b6b; --hover:#262626; --subtle:#1c1c1c;
-  --inverse:#ededed; --on-inverse:#121212; --live:#4ade80;
-  --focus:#facc15;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:32px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
-ul{list-style:none}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-:focus{outline:none}
-:focus-visible{outline:1px solid var(--focus);outline-offset:2px;border-radius:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:16px;top:-48px;z-index:50;padding:8px 12px;border-radius:6px;background:var(--inverse);color:var(--on-inverse);font-weight:500}
-.skip:focus{top:16px}
-/* light/dark pictures: only the one for the current theme is shown (and loaded) */
-.id{display:none}
-[data-theme=dark] .il{display:none}
-[data-theme=dark] .id{display:block}
-
-/* ---- Case study switcher (desktop sidebar on full case study pages, Figma 1001:25699) ---- */
-.swtop{display:none}
-@media (min-width:861px){
-.sw>.top{display:none}
-.sw .swtop{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
-.sw .bottom{margin-top:48px}
-.swback{align-self:flex-start;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s}
-.swback:hover,.swback:focus-visible{color:var(--text)}
-.swbox{position:relative;margin-top:40px;flex:1 1 0;min-height:64px}
-.swbox::before,.swbox::after{content:"";position:absolute;left:0;right:0;height:40px;pointer-events:none;z-index:1;opacity:0}
-.swbox::before{top:0;background:linear-gradient(var(--bg),transparent)}
-.swbox::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
-.swbox.up::before,.swbox.down::after{opacity:1}
-/* plain list (Figma 1143:25701): 15/24, rows 40 apart, left edge = back link; padding keeps the focus ring and the last underline unclipped */
-.swlist{display:flex;flex-direction:column;align-items:flex-start;gap:16px;height:100%;margin:0 -4px;padding:0 4px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.swlist::-webkit-scrollbar{display:none}
-.swi{position:relative;display:block;flex:none;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s}
-.swi:hover,.swi:focus-visible{color:var(--text)}
-.swi.on{color:var(--text);font-weight:500}
-.swi.on::after{content:"";position:absolute;left:0;right:0;top:30px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
-.sw~main .csp>.back{display:none}
-.sw~main .csp .cs-title{margin-top:0}
-}
-/* ---------- Layout: fixed sidebar + one 600 column (Figma "Home · 600 width test" B, 2026-12-15) ---------- */
-.wrap{max-width:1040px;margin:0 auto;padding:64px 0;display:grid;grid-template-columns:280px minmax(0,600px);column-gap:160px}
-.side{position:sticky;top:64px;align-self:start;height:calc(var(--vh,1vh)*100 - 128px);
-  display:flex;flex-direction:column;justify-content:space-between;width:280px}
-/* bottom space lives inside the grid so the pinned sidebar never gets pushed up at the end of the page */
-/* At the end of the page the last line of content ends level with the sidebar icons (glyphs sit 11px inside their 40px box) */
-@media (min-width:861px){.wrap>main{padding-bottom:8px}}
-@media (min-width:861px){.wrap:not(.wide) .hero .media img{width:calc(100% * 680 / 600);height:auto;max-width:none;object-fit:fill;transform-origin:left top}}
-/* Home · Grid (Figma 973:26029): page padding 80, content up to 920, 2 columns of 4:3 cards, no group labels */
-@media (min-width:861px){
-.wrap.wide{max-width:1440px;padding-left:80px;padding-right:80px;grid-template-columns:280px minmax(0,920px);column-gap:80px}
-/* each group: its grey label, then its own 2-column grid (his ask: keep the grouping in the grid) */
-.wide .hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:40px}
-.wide .hg+.hg{margin-top:72px}
-.wide .glab{grid-column:1/-1;margin-bottom:-28px}
-.wide .hero,.wide .hg .hero+.hero{margin-top:0}
-.wide .media{aspect-ratio:4/3}
-.wide .hero .media img{width:100%;height:100%;object-fit:cover}
-.wide .cap{justify-content:flex-start;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:12px}
-.wide .cap .r{text-align:left}
-.wide .vcard .cap{margin-top:16px}
-.wide .quote{max-width:600px}
-}
-/* Wireframe cards: 4:3 at every width; the wireframe picture sits under the clip, which fades in while playing */
-.media.hv{aspect-ratio:4/3;background:#FAFAFA;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
-[data-theme=dark] .media.hv{background:#141416}
-.media.hv img{width:100%;height:100%;object-fit:cover;transform:scale(1.012)}
-.media video.cv{display:none}
-@media (prefers-reduced-motion:no-preference){
-.media.hv video.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.012);background:#FAFAFA;opacity:0;transition:opacity .2s}
-[data-theme=dark] .media.hv video.cv{background:#141416}
-.media.hv video.cv.il{display:block}
-[data-theme=dark] .media.hv video.cv.il{display:none}
-[data-theme=dark] .media.hv video.cv.id{display:block}
-.vcard.on .media.hv video.cv{opacity:1}
-}
-/* Video card controls (desktop with motion only): pause/play top left, open arrow top right; shown on hover or keyboard focus */
-.vcard{position:relative}
-.vl{display:block}
-.vpb,.vgo{display:none}
-@media (min-width:861px) and (prefers-reduced-motion:no-preference){
-.wide .vpb,.wide .vgo{position:absolute;top:12px;z-index:2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.88);color:#171717;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08);opacity:0;transition:opacity .15s}
-.wide .vpb{left:12px;border:0;padding:0;cursor:pointer}
-.wide .vgo{right:12px;pointer-events:none}
-[data-theme=dark] .wide .vpb,[data-theme=dark] .wide .vgo{background:rgba(23,23,23,.86);color:#f5f5f5;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-.wide .vpb svg,.wide .vgo svg{width:12px;height:12px}
-.vpb svg{fill:currentColor}
-.vgo svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.vpb .iy,.vpb[aria-pressed=true] .ip{display:none}
-.vpb[aria-pressed=true] .iy{display:block}
-.vpb .ir{display:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.vcard.done .vpb .ip,.vcard.done .vpb .iy{display:none}
-.vcard.done .vpb .ir{display:block}
-.wide .vcard:hover .vpb,.wide .vcard:hover .vgo,.wide .vcard:focus-within .vpb,.wide .vcard:focus-within .vgo,.wide .vpb[aria-pressed=true]{opacity:1}
-.wide .vpb:focus-visible{outline-offset:2px;border-radius:50%}
-}
-@media (min-width:861px) and (prefers-reduced-motion:no-preference) and (hover:none){.wide .vpb,.wide .vgo{opacity:1}}
-@media (hover:hover) and (pointer:fine){.vcard a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-@media (min-width:1121px) and (max-width:1280px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px}}
-@media (min-width:861px) and (max-width:1120px){.wrap.wide{padding-left:40px;padding-right:40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}}
-@media (min-width:861px){.wide>main{container-type:inline-size}}
-/* About + Resume (Figma Ideas 1192:25700 / 1192:25740): 640 content column, sidebar + content centred as one group
-   (1440: 180 | 280 | 160 | 640 | 180); the gap shrinks to 72 and the outer padding to 48 on smaller laptops */
-@media (min-width:861px){.wrap.wide.narrow{max-width:none;padding-left:48px;padding-right:48px;grid-template-columns:280px minmax(0,640px);column-gap:clamp(72px,calc(100vw - 1016px),160px);justify-content:center}}
-@media (min-width:861px) and (max-width:1120px){.wrap.wide.narrow{grid-template-columns:240px minmax(0,640px)}}
-@container (max-width:719px){.wide .hg{grid-template-columns:minmax(0,1fr)}}
-/* Home B (Figma Ideas 1195:25745): Home in the same 640 frame as About/Resume, 2 card columns (~312 each), radius 12, caption = name 15 Medium + metric 13 secondary under it */
-@media (min-width:861px){
-.narrow .hg{column-gap:16px;row-gap:12px}
-.narrow .glab{margin:0}
-.narrow .hg>.glab~:nth-child(n+4){margin-top:28px}
-.narrow .media,.narrow .media.hv{border-radius:12px}
-.narrow .cap,.narrow .vcard .cap{display:block;margin-top:12px}
-.narrow .cap .t{font-size:15px;line-height:24px}
-.narrow .cap .mt{display:flex;flex-wrap:wrap;column-gap:4px;font-size:13px;line-height:24px;color:#5c5c5c;white-space:normal}
-[data-theme=dark] .narrow .cap .mt{color:#a3a3a3}
-[data-theme=dark] .narrow .cap .mt b{color:inherit}
-[data-theme=dark] .narrow .cap .mti{stroke:currentColor}
-.narrow .cap .mt b{font-weight:400;color:inherit}
-.narrow .cap .mtc{gap:3px;white-space:nowrap}
-.narrow .cap .mti{width:16px;height:11px;stroke:currentColor}
-.narrow .cap .r{font-size:13px;line-height:24px;color:#5c5c5c}
-[data-theme=dark] .narrow .cap .r{color:#a3a3a3}
-}
-@container (max-width:719px){.narrow .hg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* window too short for the pinned sidebar: let it scroll with the page */
-/* content taller than the window: the sidebar stays pinned and scrolls inside itself, never with the page */
-@media (min-width:861px){.side-flow .side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;justify-content:flex-start}.side-flow .side::-webkit-scrollbar{display:none}}
-.bottom{width:240px}
-.tabs{display:none}
-
-/* ---------- Sidebar ---------- */
-.name{margin-top:40px;font-size:18px;line-height:26px;font-weight:600}
-.tag{margin-top:4px;font-size:15px;line-height:24px;color:var(--text-2)}
-.now{margin-top:12px;font-size:15px;line-height:24px;color:var(--text-2)}
-.nowl{color:var(--text);text-decoration:underline 1px var(--text-3);text-underline-offset:3px;transition:text-decoration-color .15s var(--ease)}
-.nowl:hover,.nowl:focus-visible{text-decoration-color:var(--text)}
-.nav{display:flex;align-items:center;gap:24px}  /* Work · About · Resume, one row at the top of the sidebar */
-.nl{position:relative;display:inline-block;padding:0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
-.nl:hover,.nl:focus-visible{color:var(--text)}
-.nl.on{color:var(--text);font-weight:500}
-.nl.on::after{content:"";position:absolute;left:0;right:0;top:30px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}  /* current page: 1.5px line 6px below the text box, round ends (Figma 1117:35864 B) */
-
-.slinks{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start}
-.sl{display:inline-flex;align-items:center;gap:4px;padding:4px 0;font-size:15px;line-height:24px;color:var(--text-3);transition:color .15s var(--ease)}
-.sl .ar{opacity:0;font-size:13px;transition:opacity .15s var(--ease)}
-.sl:hover,.sl:focus-visible{color:var(--text)}
-.sl:hover .ar,.sl:focus-visible .ar{opacity:1}
-.status{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
-.sub{margin-top:4px;font-size:14px;line-height:22px;color:var(--text-2)}  /* 4px under the status, left edge = the dot (Figma 1171:25699 A) */
-.btn{display:inline-flex;align-items:center;height:36px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:500;transition:opacity .15s var(--ease)}
-.btn:hover{opacity:.86}
-.social{display:flex;margin-top:12px;margin-left:-11px}
-.ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;color:var(--text-2);transition:background .15s var(--ease),color .15s var(--ease)}
-.ico svg{width:18px;height:18px;fill:currentColor}
-.ico:hover{background:var(--hover);color:var(--text)}
-.ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border-radius:4px;background:var(--inverse);color:var(--on-inverse);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
-.ico:hover::after,.ico:focus-visible::after{opacity:1}
-
-/* ---------- Top row: theme button, then the clock ---------- */
-.toprow{display:flex;align-items:center}
-.pbar{display:none}
-/* light/dark switch at the right end of the menu row (desktop + phone bar) */
-.thb{flex:none;margin-left:auto;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
-.thb:hover,.thb:focus-visible{background:var(--line)}
-.nav .thb{margin-top:-4px;margin-bottom:-4px}
-.snb+.thb{margin-left:-20px}.snb[aria-pressed=false]{color:var(--text-3)}
-@media (prefers-reduced-motion:reduce){.snb{display:none}.snb+.thb{margin-left:auto}}
-@media print{.snb{display:none}}
-/* falling snow on Home (js/snow.js): above the page, never takes clicks */
-canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-/* Christmas touches on Home (js/xmas.js, Figma Ideas 1240:25699) */
-.name{position:relative}
-.xhat{position:absolute;left:-5px;top:-9px;width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:4px}
-.xhat .xw{fill:#fff;stroke:#E3E3E6;stroke-width:.6}[data-theme=dark] .xhat .xw{stroke:none}
-@media print{canvas.snow{display:none}}
-/* one big card per case study; small grey group label above each group's first card */
-.hg+.hg{margin-top:72px}
-.hg .hero+.hero{margin-top:48px}
-.glab+.hero{margin-top:0}
-.glab{margin-bottom:12px;font-size:13px;line-height:20px;font-weight:400;color:var(--text-2)}
-
-.tools{display:flex;align-items:center;gap:8px;margin-left:-11px;position:relative}
-.clock{font:400 12px/16px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbtn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text);cursor:pointer;transition:background .15s var(--ease)}
-.tbtn:hover{background:var(--hover)}
-.tbtn:focus-visible{outline-offset:0;border-radius:8px}
-.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tbtn svg .half{fill:currentColor;stroke:none}
-
-/* ---------- Groups ---------- */
-.group+.group{margin-top:64px}
-.group h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
-.gd{margin-top:4px;font-size:15px;line-height:20px;color:var(--text-2)}
-.hero{display:block;margin-top:20px}
-.media{position:relative;aspect-ratio:600/338;border-radius:16px;overflow:hidden;background:var(--line);isolation:isolate}
-.media img,.media video{width:100%;height:100%;object-fit:cover}
-.media picture.il,[data-theme=dark] .media picture.id{display:contents}
-[data-theme=dark] .media picture.il{display:none}
-.cap{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
-.cap .t{flex:none}
-.cap .r{margin:0;min-width:0;text-align:right}
-.cap .mt{display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:24px;color:#5c5c5c;white-space:nowrap}
-.cap .mtc{display:inline-flex;align-items:center;gap:4px}
-.cap .mt b{font-weight:500;color:#0a0a0a}
-.cap .mti{flex:none;width:20px;height:14px;fill:none;stroke:#0a0a0a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-[data-theme=dark] .cap .mt{color:#a3a3a3}
-[data-theme=dark] .cap .mt b{color:#f5f5f5}
-[data-theme=dark] .cap .mti{stroke:#f5f5f5}
-.t{display:block;font-size:16px;line-height:24px;font-weight:500}
-.r{display:block;margin-top:4px;font-size:15px;line-height:23px;color:var(--text-2)}
-.meta{flex:none;font:400 12px/18px var(--mono);color:var(--text-2);white-space:nowrap}
-/* hover (mouse only): title underline, no motion */
-@media (hover:hover) and (pointer:fine){a.hero:hover .t,a.row:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-.soon{display:block;justify-self:start;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-2)}
-.rows{margin-top:24px}
-.rows li{border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:20px;padding:16px 0}
-.thumb{flex:none;width:128px;height:80px;border-radius:8px;overflow:hidden}
-.thumb img{width:100%;height:100%}
-.txt{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
-.txt .t{font-size:16px;line-height:24px;grid-column:1}
-.txt .r{margin-top:2px;font-size:14px;line-height:21px;grid-column:1}
-.txt .meta{grid-column:2;grid-row:1/span 2}
-.arr{flex:none;width:16px;height:16px;fill:none;stroke:var(--text-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease),stroke .2s var(--ease)}
-a.row:hover .arr{transform:translateX(3px);stroke:var(--text)}
-.row .soon{margin-top:0;flex:none}
-
-/* ---------- Quote + footer ---------- */
-.quote{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
-.quote blockquote p{font-size:20px;line-height:30px;font-weight:500}
-.quote figcaption{margin-top:16px;font-size:13px;line-height:20px;color:var(--text-2)}
-.more{display:inline-block;margin-top:16px;font-size:14px;line-height:20px;font-weight:500}
-.more:hover{text-decoration:underline;text-underline-offset:4px}
-.foot{display:none}
-.foot-contact{display:none}
-.fine{font-size:13px;line-height:20px;color:var(--text-2)}
-.fine a:hover{color:var(--text)}
-
-/* ---------- Short desktop screens: sidebar scrolls with the page instead of being cut off ---------- */
-/* short windows (iPad landscape in Safari is ~690 tall): the sidebar stays pinned; .bottom keeps 48 clear of the content above */
-@media (min-width:861px) and (max-height:700px){.bottom{margin-top:48px}}
-
-/* ---------- Narrower desktop ---------- */
-@media (max-width:1120px){.wrap{padding:56px 40px;column-gap:56px;grid-template-columns:240px minmax(0,1fr)}.side{width:220px;top:56px;height:calc(var(--vh,1vh)*100 - 112px)}}
-
-/* ---------- Phone and tablet: one column, sticky text tabs ---------- */
-
-/* ---------- About (Figma "About · Final") ---------- */
-.lead{font-size:15px;line-height:24px;color:var(--text)}
-.ap{margin-top:16px;font-size:15px;line-height:24px;color:var(--text-2)}
-.lead+.ap{margin-top:16px}
-.ap+.xh{margin-top:56px}
-.tl{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
-.tl:hover{text-decoration-thickness:2px}
-.xh{margin-top:72px;margin-bottom:16px;font-size:20px;line-height:28px;font-weight:500}
-.jobs{display:flex;flex-direction:column;gap:16px}  /* About Experience, option F (Figma 1177:25715): no lines, rows 40 apart */
-.job{display:flex;align-items:flex-start;gap:16px}
-/* option J (Figma 1184:25699): role right after the company, 12px apart; wraps under it when there is no room */
-.jt{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
-.job .jn{width:auto;flex:none}
-.job .jr{flex:0 1 auto}
-.jlab{margin:32px 0 12px;font-size:13px;line-height:20px;color:var(--text-3)}
-.jn{flex:none;width:200px;font-size:15px;line-height:24px;font-weight:500}
-.jr{flex:1 1 0;min-width:0;font-size:15px;line-height:24px;color:var(--text-2)}
-.jtag{flex:none;padding:2px 8px;border-radius:4px;background:var(--subtle);font-size:12px;line-height:16px;color:var(--text-2)}
-.jw{flex:none;font-family:var(--mono);font-size:12px;line-height:24px;color:var(--text-2);white-space:nowrap}
-.before{margin-top:24px;font-size:14px;line-height:22px;color:var(--text-2)}
-.before+.xh{margin-top:56px}
-/* "A few kind words" (Figma 1185:25778): one quote at a time, no lines; without JS all three stack */
-#teammates+.tq{margin-top:24px}
-.tqs{display:flex;flex-direction:column;gap:40px}
-.tm{margin:0}
-.tm blockquote{margin:0}
-.tm blockquote p{font-size:15px;line-height:24px;color:var(--text)}
-.tm figcaption{margin-top:16px;display:flex;flex-wrap:wrap;column-gap:8px;font-size:15px;line-height:24px}
-.tmn{font-weight:500;color:var(--text)}
-.tmr{color:var(--text-2)}
-.tq.on .tqs{display:grid}
-.tq.on .tm{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .15s var(--ease),visibility 0s .15s}
-.tq.on .tm.cur{opacity:1;visibility:visible;transition:opacity .15s var(--ease)}
-.tqc{display:flex;align-items:center;height:24px;margin-top:32px}
-.tqn{font-family:var(--mono);font-size:13px;line-height:24px;color:var(--text-2);min-width:40px}
-.tqb{display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px -8px 0;padding:0;border:0;background:none;color:var(--text);font:inherit;font-size:16px;cursor:pointer;border-radius:8px}
-.tqn+.tqb{margin-left:4px}
-.tqb:hover{background:var(--hover)}
-@media (prefers-reduced-motion:reduce){.tq.on .tm,.tq.on .tm.cur{transition:none}}
-.tmall{display:inline-block;margin-top:24px;font-size:14px;line-height:22px;color:var(--text)}
-.tmall:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* ---------- Resume (Figma "Resume · Final") ---------- */
-.rtop{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.rupd{font-family:var(--mono);font-size:12px;line-height:20px;color:var(--text-2)}
-.rtop+.xh{margin-top:56px}
-.btn2{flex:none;display:inline-flex;align-items:center;padding:7px 15px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;line-height:20px;font-weight:500;transition:background .15s var(--ease)}
-.btn2:hover{background:var(--hover)}
-/* final version "B · 2" (Figma Ideas 1214:26049): company + role row, one paragraph, case study links; skills with tools; no lines */
-.resume .xh{margin:64px 0 20px}
-.resume .rtop+.xh{margin-top:56px}
-.rjobs{display:flex;flex-direction:column;gap:36px}
-.rjob{display:flex;flex-direction:column;gap:4px}
-.rrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:15px;line-height:24px;font-weight:400}
-.rnm b{font-weight:500;color:var(--text)}.rnm span{margin-left:8px;color:var(--text-2)}
-.rp{font-size:15px;line-height:24px;color:var(--text-2)}
-.rlk{display:flex;flex-wrap:wrap;column-gap:20px;padding-top:5px;font-size:15px;line-height:24px;font-weight:500}
-.rlk a{color:var(--text)}
-.rlk a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.rsk{display:flex;flex-direction:column;gap:14px;margin:0}
-.rsk div{display:flex;gap:24px;font-size:15px;line-height:24px}
-.rsk dt{flex:none;width:136px;color:var(--text-2)}
-.rsk dd{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;color:var(--text)}
-.rsk .rtools{color:var(--text-2)}
-.rbd{display:flex;flex-direction:column;gap:8px}
-.nw{white-space:nowrap}
-@media (max-width:860px){
-  html{scroll-padding-top:64px;overflow-anchor:none}
-  .wrap{display:block;padding:40px 0 48px}
-  .side{position:static;height:auto;min-height:0;max-height:none;width:auto;padding:0 24px}
-  .now,.nav,.bottom{display:none}
-  .pbar{display:block;position:sticky;top:0;z-index:10;margin:26px -24px 24px;background:var(--bg)}
-  .pnav{display:flex;align-items:center;gap:24px;height:48px;padding:0 24px}
-  .pnav a{padding:12px 0;font-size:15px;line-height:24px;color:var(--text-3);-webkit-tap-highlight-color:transparent;transition:color .15s var(--ease)}  /* plain text like desktop, no pill */
-  .pnav a:hover,.pnav a:focus-visible{color:var(--text)}
-  .pnav a{position:relative}
-  .pnav a.on{color:var(--text);font-weight:500}
-  .pnav a.on::after{content:"";position:absolute;left:0;right:0;top:42px;height:1.5px;border-radius:1px;background:currentColor;pointer-events:none}
-  .name{font-weight:500;margin-top:0;font-size:16px;line-height:24px}
-  .tag{font-size:14px;line-height:21px;margin-top:4px;max-width:520px}
-  .tabs{display:block;border-bottom:1px solid var(--line)}
-  .tabs-in{display:flex;gap:20px;padding:10px 24px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .tabs-in::-webkit-scrollbar{display:none}
-  .tabs a{flex:none;font-size:13px;line-height:20px;color:var(--text-2);white-space:nowrap}
-  .tabs a[aria-current]{color:var(--text);font-weight:500}
-  .content{padding:0 24px}
-  .group+.group{margin-top:56px}
-  .gd{line-height:21px}
-  .media{border-radius:8px}
-  .hg+.hg{margin-top:56px}
-  .cap{display:block;margin-top:12px}
-  .cap .r{margin-top:2px;text-align:left}
-  .t{font-size:16px;line-height:24px}
-  .r{margin-top:2px;font-size:14px;line-height:21px}
-  .hg .hero+.hero{margin-top:40px}
-  .foot{display:block}
-  .rows{margin-top:20px}
-  .row{gap:16px;padding:16px 0}
-  .thumb{width:96px;height:60px;border-radius:6px}
-  .txt{display:block}
-  .txt .t{font-size:16px;line-height:24px}
-  .txt .r{font-size:15px;line-height:21px}
-  .txt .meta{display:block;margin-top:4px}
-  .row .soon{display:none}
-  .quote blockquote p{font-size:20px;line-height:28px}
-  .foot{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
-  .foot-contact{display:block;margin-bottom:24px}
-  .foot-contact .status{font-size:14px;line-height:20px}
-  .foot-contact .sub{font-size:13px;line-height:20px}
-  .xh{margin-top:56px}
-  .job{flex-wrap:wrap;row-gap:2px;column-gap:12px}
-  .jn{width:auto;flex:1 1 auto}
-  .jr{order:3;flex-basis:100%;font-size:14px;line-height:21px}
-  .job{flex-wrap:nowrap}
-  .job .jn{flex:none}
-  .job .jr{order:0;flex-basis:auto}
-  .rsk div{flex-direction:column;gap:2px}
-  .rsk dt{width:auto}
-  .rrow{flex-wrap:wrap;column-gap:12px}
-}
-/* Resume printed from the browser (Cmd+P): one A4 sheet, light, content only (his ask 2026-12-17) */
-.rprint{display:none}
-@media print{
-  @page{size:A4;margin:14mm 15mm}
-  :root,:root[data-theme=dark]{--bg:#fff;--text:#121212;--text-2:#5c5c5c;--text-3:#8a8a8a;--line:#e5e5e5;color-scheme:light}
-  html{zoom:1!important}
-  body{background:#fff!important}
-  .side,.pbar,.foot,.skip,.rtop,.btn2,[data-theme-toggle]{display:none!important}
-  .wrap.wide.narrow{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
-  .content{padding:0!important;margin:0!important}
-  .resume{font-size:10.5px;line-height:15px}
-  .rprint{display:block;margin-bottom:4px}
-  .rpn{font-size:18px;line-height:24px;font-weight:600;color:var(--text)}
-  .rpt,.rpc{font-size:10.5px;line-height:15px;color:var(--text-2)}
-  .resume .xh,.resume .rtop+.xh{margin:18px 0 7px;font-size:13px;line-height:18px}
-  .rjobs{gap:12px}
-  .rjob{gap:1px}
-  .rrow,.rp,.rlk,.rsk div{font-size:10.5px;line-height:15px}
-  .rrow .jw{font-size:9px;line-height:15px}
-  .rlk{padding-top:2px;column-gap:12px}
-  .rlk a{color:var(--text)!important;text-decoration:none!important}
-  .rsk{gap:5px}
-  .rsk div{gap:16px}
-  .rsk dt{width:90px}
-  .rsk div{flex-direction:row!important}
-  .rbd{gap:3px}
-  .rjob,.rsk div,.rrow{break-inside:avoid}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-property:opacity,color,background-color,border-color,text-decoration-color!important;transition-delay:0s!important}}
-
-/* ---------- Case study sheet over Home (Figma "Case study · Sheet (opens over Home)" 910:29614) ---------- */
-.cs-open,.cs-open body{overflow:hidden}
-.cs-layer{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.cs-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.cs-sheet:focus{outline:none}
-.cs-sheet{position:relative;width:min(1160px,calc(100% - 80px));margin:40px auto;background:var(--bg);border-radius:16px;overflow:clip}
-.cs-head{position:sticky;top:0;z-index:2;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
-.cs-ht{font-size:15px;line-height:24px;color:var(--text-2)}
-.cs-ht b{font-weight:500;color:var(--text)}
-.cs-close{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--text);transition:background .15s var(--ease)}
-.cs-close:hover{background:var(--hover)}
-.cs-close:focus-visible{border-radius:20px;outline-offset:0}
-.cs-in{max-width:1160px;margin:0 auto;padding:56px 100px}
-.cs-title{font-size:32px;line-height:40px;font-weight:500;letter-spacing:0}
-.cs-lead{margin-top:24px;font-size:15px;line-height:24px}
-.cs-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
-.cs-fact{border-top:1px solid var(--line);padding-top:16px}
-.cs-fact dt{font-size:13px;line-height:20px;color:var(--text-2)}
-.cs-fact dd{margin:8px 0 0;font-size:15px;line-height:24px}
-.cs-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-stage{margin-top:24px}
-.cs-pic+.cs-pic{margin-top:40px}
-.cs-pic img{width:100%}
-.cs-pic figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-sec{margin-top:72px}
-.cs-eb{font-size:13px;line-height:20px;color:var(--text-2)}
-.cs-h{margin-top:12px;font-size:20px;line-height:28px;font-weight:500}
-.cs-body{margin-top:12px}
-.cs-body p{font-size:15px;line-height:24px}
-.cs-body p+p{margin-top:12px}
-.cs-body b{font-weight:600}
-.cs-beyond{margin-top:24px;font-size:15px;line-height:24px}
-.cs-bh{font-weight:500;margin-bottom:8px}
-.cs-beyond p:not(.cs-bh)+p{margin-top:12px}
-.cs-next{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;color:var(--text-2)}
-.cs-next a{font-size:15px;line-height:24px;font-weight:500;color:var(--text)}
-.cs-next a:hover{text-decoration:underline;text-underline-offset:4px}
-.cs-layer{animation:cs-in .2s var(--ease)}
-.cs-layer .cs-sheet{animation:cs-up .28s var(--ease)}
-@keyframes cs-in{from{opacity:0}}
-@keyframes cs-up{from{transform:translateY(24px)}}
-@media (max-width:1120px){.cs-in{padding:48px 56px}}
-@media (max-width:860px){
-  .cs-sheet{width:100%;margin:16px 0 0;border-radius:16px 16px 0 0;min-height:calc(100% - 16px)}
-  .cs-head{height:56px;padding:0 8px 0 20px}
-  .cs-in{padding:32px 20px 40px}
-  .cs-title{font-size:26px;line-height:32px}
-  .cs-facts{grid-template-columns:1fr;row-gap:16px}
-  .cs-sec{margin-top:56px}
-  .cs-next{margin-top:56px}
-}
-@media (prefers-reduced-motion:reduce){.cs-layer,.cs-layer .cs-sheet{animation:none}}
-/* AutoLog as its own page (Figma 983:25699): Home shell, back link, content 920 */
-.csp .back{display:inline-block;font-size:15px;line-height:24px;color:var(--text-2);transition:color .15s var(--ease)}
-.csp .back:hover,.csp .back:focus-visible{color:var(--text)}
-.csp .cs-title{margin-top:40px}
-@media (max-width:860px){.csp .cs-title{margin-top:24px;font-size:26px;line-height:32px}.csp .cs-facts{grid-template-columns:1fr;row-gap:16px}.csp .cs-sec{margin-top:56px}.csp .cs-next{margin-top:56px}}
-
-/* the 8 sheets built from the Figma dumps: gaps come from Figma (classes gN) */
-.cs-flat>*{margin-top:0}
-.cs-flat>.g8{margin-top:8px}.cs-flat>.g12{margin-top:12px}.cs-flat>.g24{margin-top:24px}.cs-flat>.g48{margin-top:48px}.cs-flat>.g72{margin-top:72px}.cs-flat>.g144{margin-top:144px}
-.cs-flat .w5{font-weight:500}.cs-flat .w6{font-weight:600}
-.cs-flat .cs-title .w5,.cs-flat .cs-h .w5{font-weight:inherit}
-.cs-p{font-size:15px;line-height:24px}
-.cs-next{border-top:1px solid var(--line)}
-.cs-os{display:flex;align-items:center;gap:16px;height:40px}
-.cs-seg{display:flex;gap:4px;padding:4px;margin:-2px 0;border:1px solid var(--line);background:var(--subtle);border-radius:999px;flex:none}
-.cs-seg button{font:500 14px/20px var(--font);padding:6px 16px;border:1px solid transparent;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;transition:color .15s var(--ease)}
-.cs-seg button:hover{color:var(--text)}
-.cs-seg button[aria-pressed=true]{background:var(--bg);border-color:var(--line-strong);color:var(--text)}
-.cs-seg button:focus-visible{outline:1px solid var(--focus);outline-offset:1px}
-.cs-os p{font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-flat[data-os=android] img.ios,.cs-flat[data-os=ios] img.and{display:none}
-.cs-quote{margin-left:0;margin-right:0;padding-left:24px;border-left:2px solid var(--text)}
-.cs-quote blockquote{margin:0;font-size:22px;line-height:34px}
-.cs-quote figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--text-2)}
-.cs-more details{border-bottom:1px solid var(--line)}
-.cs-more details:first-child{border-top:1px solid var(--line)}
-.cs-more summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer}
-.cs-more summary::-webkit-details-marker{display:none}
-.cs-more summary:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
-.cs-rm{display:block;font-size:12px;line-height:16px;color:var(--text-2)}
-.cs-rt{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
-.cs-rl{flex:1;min-width:0}
-.cs-more .cs-chev{flex:none;transition:transform .2s var(--ease)}
-.cs-more details[open] .cs-chev{transform:rotate(180deg)}
-.cs-rb{padding:0 0 24px;font-size:15px;line-height:24px}
-.cs-rb>*+*{margin-top:12px}
-.cs-rb code{font-family:var(--mono);font-size:13px}
-.cs-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
-.cs-tbl th{text-align:left;font-weight:400;color:var(--text-2);font-size:13px;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
-.cs-tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.cs-ul{padding-left:20px}.cs-ul li+li{margin-top:8px}.cs-ul b{font-weight:500}
-@media (max-width:860px){
-.cs-flat>.g72{margin-top:56px}.cs-flat>.g144{margin-top:72px}.cs-flat>.g48{margin-top:40px}
-.cs-os{height:auto;flex-wrap:wrap;row-gap:12px}.cs-seg{margin:0}
-.cs-quote blockquote{font-size:19px;line-height:28px}
-.cs-tbl{font-size:13px}
-}
-/* big screens: scale the whole page so it keeps the 1440 proportions (2026-12-15) */
-
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-d1be4032.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-extra-2d40adc4.woff2) format("woff2");unicode-range:U+2190,U+2192,U+2196-2199}
+body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
+.cs{--ink:#141414;--body:#575757;--mute:#737373;--sub:#6e6e6e;--box:#fafafa;--card:#fafafa;--line:rgba(0,0,0,.08);--page:#fff;background:var(--page);color:var(--ink);font:400 15px/24.75px Geist,"Geist Placeholder",system-ui,sans-serif;letter-spacing:-.15px;-webkit-font-smoothing:antialiased;min-height:100vh;display:flow-root}
+.cs.dk{--ink:#ededed;--body:#b4b4b4;--mute:#808080;--sub:#a0a0a0;--box:#181818;--card:#181818;--line:rgba(255,255,255,.1);--page:#0f0f0f}
+.cs a{color:inherit;text-decoration:none}
+.cs p{margin:0}
+.cs a:focus-visible,.cs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cs-back{position:fixed;top:24px;left:max(24px,calc((100% - 1440px) / 2 + 24px));display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute);transition:color .15s;z-index:20}
+.cs-back::before{content:"";position:fixed;left:0;right:0;top:0;height:60px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--page) 0,var(--page) 78%,color-mix(in srgb,var(--page) 0%,transparent) 100%)}
+.cs-back:hover{color:var(--ink)}
+.cs-cover{max-width:880px;margin:64px auto 0;aspect-ratio:1056/660;border-radius:18px;background:var(--card);display:grid;place-items:center;overflow:hidden}
+.cs-cover img,.cs-box img{display:block;max-width:83.65%;max-height:80%;width:auto;height:auto;border-radius:3px;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);background:#fff}
+.cs-cover img{width:83.65%;max-height:none}
+.c3{max-width:880px;margin:0 auto}
+.c3-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:40px;padding-top:20px;box-shadow:inset 0 1px 0 var(--line)}
+.c3-hd{margin-top:48px}
+.c3-hd h1{margin:0;font:500 18px/23.4px Geist,system-ui,sans-serif;letter-spacing:-.36px}
+.c3-hd .c3-meta{margin-top:4px!important;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.c3-lead{font-size:18px;line-height:27px;font-weight:500;letter-spacing:-.36px;max-width:560px}
+.cs-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0;padding:0;max-width:560px}
+.cs-facts dt{font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.cs-facts dd{margin:2px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;font-weight:500}
+.c3-sec{margin-top:72px}
+.c3-lbl,.c3-sec h3{margin:0;font-size:13px;line-height:24.75px;font-weight:400;letter-spacing:-.13px;color:var(--mute)}
+.c3-txt>p{color:var(--body);max-width:560px}
+.cs-fig{margin:0}
+.cs-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.cs-w{margin-top:28px}
+.cs-box{aspect-ratio:4/3;border-radius:14px;background:var(--card);display:grid;place-items:center;overflow:hidden}
+.cs-w .cs-box{aspect-ratio:1056/660}
+.cs-cap,.cs-fig figcaption{margin-top:10px!important;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.cs-ap{list-style:none;margin:16px 0 0;padding:0;max-width:560px}
+.cs-ap li{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0;box-shadow:inset 0 -1px 0 var(--line);font-size:13px;line-height:18.2px;letter-spacing:-.13px}
+.cs-ap li:first-child{box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line)}
+.cs-ap span{color:var(--mute)}
+.cs-ap b{font-weight:500}
+.cs-q{margin:20px 0 0;padding:0 0 0 16px;box-shadow:inset 2px 0 0 var(--line)}
+.cs-q p{font-size:18px;line-height:23.4px;font-weight:500;letter-spacing:-.36px}
+.cs-q cite{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:18.2px;color:var(--mute)}
+.cs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.cs-tags span{padding:4px 10px;border-radius:999px;background:var(--box);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:500;line-height:18.2px;letter-spacing:-.13px;color:var(--sub)}
+.cs-cta{display:flex;align-items:center;gap:14px;margin-top:40px;padding:16px 18px 16px 16px;border-radius:14px;background:var(--box)}
+.cs-av{position:relative;width:44px;height:44px;flex:none;border-radius:12px;background:var(--page);display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--mute)}
+.cs-av i{position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 2px var(--box)}
+.cs-cta>div:not(.cs-av){flex:1;min-width:0}
+.cs-cta b{display:block;font-weight:500;line-height:22.5px}
+.cs-cta>div:not(.cs-av) span{font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--sub)}
+.cs-btn{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--page)!important;font-size:13px;font-weight:500;letter-spacing:-.13px;flex:none}
+.c3-end{margin-top:72px}
+.c3-more{margin-top:120px}
+.c3-more>p{font-size:13px;line-height:18.2px;color:var(--mute)}
+.cs-ml{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cs-card{display:grid;place-items:center;aspect-ratio:4/3;border-radius:14px;background:var(--card);overflow:hidden}
+.cs-card video{width:83.65%;height:74.1%;display:block;border-radius:3px;object-fit:cover;object-position:top;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);pointer-events:none}
+.cs-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 4px;font-size:13px;line-height:18.2px;letter-spacing:-.13px}
+.cs-row b{font-weight:500}
+.cs-row span{display:flex;align-items:center;gap:5px;color:var(--mute)}
+.cs-row i{width:2px;height:2px;border-radius:50%;background:currentColor}
+.cs-all{display:inline-block;margin-top:20px;font-size:13px;line-height:18px;color:var(--mute);text-decoration:none;box-shadow:inset 0 -1px 0 var(--line);transition:color .2s}
+.cs-all:hover{color:var(--ink)}
+.cs-ft{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:80px auto 0;padding:39px 0 59px;border-top:1px solid var(--line);font-size:12px;line-height:16.8px;letter-spacing:-.12px;color:var(--mute)}
+.cs-ftl{display:flex;gap:12px;align-items:center}
+.cs-ft p:first-child{color:var(--sub);line-height:19.8px}
+.cs-ft a{color:var(--ink);padding-bottom:2px;border-bottom:1px solid var(--line);transition:border-color .15s}
+.cs-ft a:hover{border-color:currentColor}
+.cs-cl{animation:csBlink 1s steps(1) infinite}
+@keyframes csBlink{50%{opacity:.25}}
+@media (max-width:960px){.cs-cover,.c3,.cs-ft{margin-left:32px;margin-right:32px}}
+@media (max-width:640px){.c3-row{grid-template-columns:minmax(0,1fr);gap:8px}.cs-cover{margin:60px 16px 0}.c3,.cs-ft{margin-left:24px;margin-right:24px}.cs-pair,.cs-ml{grid-template-columns:minmax(0,1fr)}.cs-ft{flex-wrap:wrap;gap:8px}.cs-facts{grid-template-columns:1fr 1fr}.c3-sec{margin-top:56px}}
+.c4-h2{margin:0 0 12px;font:500 18px/27px Geist,system-ui,sans-serif;letter-spacing:-.36px;color:var(--ink);max-width:560px}
+.c3-txt>p+p{margin-top:12px}
+.c4-fig{margin:28px 0 0}
+.c4-pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.c4-pr.c4-one{grid-template-columns:minmax(0,1fr);gap:24px}
+.c4-l{margin:0 0 8px!important;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.c4-box{border-radius:14px;background:var(--card);padding:24px;display:grid;place-items:center}
+.c4-box img{display:block;width:100%;height:auto;border-radius:4px}
+.c4-fig figcaption{margin-top:10px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.c4-res{margin-top:24px;border-radius:14px;background:var(--box);padding:16px 20px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;max-width:560px}
+.c3-hd .c4-res{max-width:none}
+.c4-rh{grid-column:1/-1;font-size:13px;line-height:18.2px;color:var(--mute)}
+.c4-res div{display:flex;flex-direction:column;gap:4px}
+.c4-res b{font-weight:500;font-size:15px;line-height:21px;color:var(--ink)}
+.c4-res span{font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--body)}
+.c4-ap{margin-top:28px;display:grid;font-size:13px;line-height:18.2px;letter-spacing:-.13px}
+.c4-apr{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:12px;padding:12px 0;box-shadow:inset 0 -1px 0 var(--line);align-items:start;color:var(--body)}
+.c4-aph{color:var(--mute);box-shadow:inset 0 -1px 0 var(--line)}
+.c4-apr b{font-weight:500;color:var(--ink)}
+.c4-apr>i{font-style:normal;color:var(--mute)}
+.c4-mapbox{padding:32px}
+.c4-mp{position:relative;width:100%}
+.c4-mp img{width:62%;border-radius:0}
+.c4-nt{position:absolute;left:64%;top:0;bottom:0;right:0;margin:0;padding:0;list-style:none}
+.c4-nt li,.c4-rm{position:absolute;transform:translateY(-50%);font-size:12px;line-height:1.3;color:var(--body);white-space:nowrap}
+.c4-rm{left:21.6%}
+.c4-ns{border-radius:14px;background:var(--card);padding:28px}
+.c4-ns ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.c4-ns li{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:var(--body)}
+.c4-ns li b{font-weight:500;color:var(--ink);font-size:14px;margin-top:12px}
+.c4-nm{background:#f5f5f5;border-radius:10px;padding:8px}
+.c4-nr{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;font-size:14px;color:#121212}
+.c4-ni{flex:none;color:#6b6b6b}
+.c4-nt2{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c4-nc{font-size:12px;color:#6b6b6b}
+.c4-sh{background:#e9e9e9}
+.c4-ss{background:#fff;box-shadow:inset 0 0 0 1px #dcdcdc;font-weight:600}
+.c4-ss .c4-ni{color:#121212}
+.c4-sf{box-shadow:inset 0 0 0 1px #c17d00}
+.cs.dk .c4-nm{background:#222}
+.cs.dk .c4-nr{color:#ededed}
+.cs.dk .c4-sh{background:#2c2c2c}
+.cs.dk .c4-ss{background:#0f0f0f;box-shadow:inset 0 0 0 1px #3a3a3a}
+.cs.dk .c4-ss .c4-ni{color:#ededed}
+.cs.dk .c4-ni,.cs.dk .c4-nc{color:#9a9a9a}
+.c4-pr>div{display:flex;flex-direction:column}
+.c4-pr .c4-box{flex:1}
+.c4-box img{box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08)}
+.c4-mp img{box-shadow:none}
+.c4-res{max-width:none!important}
+.c4-tall .c4-box img{width:auto;max-width:100%;max-height:420px}
+.c3-sec h3{line-height:27px;display:flex;gap:10px}
+.c4-no{color:var(--mute);opacity:.6;font-variant-numeric:tabular-nums}
+.cs-cta{margin-top:72px!important}
+.c4-ap{max-width:480px;margin-left:auto;margin-right:auto}
+.c3-row{display:block;max-width:480px;margin-left:auto;margin-right:auto}
+.c3-row>h3,.c3-hd>div:first-child{margin-bottom:8px}
+.c3-hd>div+div{margin-top:12px}
+.c3-txt>p,.c4-h2,.c3-lead,.cs-facts{max-width:none}
+.c4-res{padding:16px}
+.c4-res div{gap:2px}
+.cs-cta{max-width:480px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.cs-ft{max-width:480px}
+.cs-back{left:max(24px,calc(50% - 240px))}
+@media (max-width:960px){.cs-ft{margin-left:auto;margin-right:auto}}
+@media (max-width:640px){.c3-row{max-width:none}.cs-ft{margin-left:24px;margin-right:24px}.cs-back{left:24px}}
+@media (max-width:960px){.c4-res{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.c4-pr{grid-template-columns:minmax(0,1fr)}.c4-box{padding:12px}.c4-mp img{width:100%}.c4-rm{display:none}.c4-nt{position:static;margin-top:16px}.c4-nt li{position:static;transform:none;white-space:normal;padding:4px 0}.c4-ns ul{grid-template-columns:1fr 1fr}.c4-ns{padding:20px}.c4-apr{grid-template-columns:minmax(0,1fr);gap:4px}.c4-apr>i,.c4-aph{display:none}}
+@media (prefers-reduced-motion: reduce){.cs-cl{animation:none}.cs-back,.cs-ft a{transition:none}}
+@media (max-width:960px){.cs-cover,.c3,.cs-ft{margin-left:auto;margin-right:auto}}
+.c3,.cs-cover{max-width:640px}
+.c3-row,.c4-ap,.cs-cta,.cs-ft{max-width:640px}
+.cs-back{left:max(24px,calc(50% - 320px))}
+.c4-pr{grid-template-columns:minmax(0,1fr)!important;gap:24px}
+.cs-ml{grid-template-columns:minmax(0,1fr)}
+.c4-mapbox{padding:24px}
+.c4-ns{padding:24px}
+.c4-ns ul{grid-template-columns:1fr 1fr}
+@media (max-width:688px){.cs-cover,.c3,.cs-ft{margin-left:24px;margin-right:24px}.cs-back{left:24px}}
+.c4-zi{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.c4-zm{display:block;cursor:zoom-in;border-radius:4px}
+.c4-zi:focus-visible+.c4-zm{outline:2px solid var(--ink);outline-offset:4px}
+.c4-lb{display:none;position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--page) 92%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);place-items:center;padding:32px;box-sizing:border-box}
+.c4-zi:checked~.c4-lb{display:grid}
+.c4-lb label{display:grid;place-items:center;width:100%;height:100%;cursor:zoom-out}
+.c4-lb img{max-width:min(1600px,100%);max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.18)}
+.c4-lb span{position:absolute;top:16px;right:20px;font-size:13px;color:var(--mute)}
+.cs .cs-ml{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.cs .cs-ml li{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cs .cs-ml .cs-card{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;box-sizing:border-box}
+.cs .cs-ml .cs-card video{width:83.65%;height:74.1%}
+.cs .cs-ml .cs-row{justify-content:flex-start;gap:6px;margin:0;padding:0}
+@media (max-width:560px){.cs .cs-ml{grid-template-columns:minmax(0,1fr)}}
+.cs .cs-cta>.cs-bs{display:flex;gap:6px;flex:none}
+.cs .cs-b2{position:relative;background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s}
+.cs .cs-b2:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.cs-bs a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:560px){.cs .cs-cta{flex-wrap:wrap;align-items:flex-start}.cs .cs-cta .cs-btn{height:32px;padding:0 14px}.cs .cs-cta>div:not(.cs-av):not(.cs-bs){flex:1 1 calc(100% - 60px)}.cs .cs-cta>.cs-bs{margin-left:58px}}
+.w-f{position:relative;width:100%;aspect-ratio:640/400;border-radius:14px;background:var(--card);display:grid;place-items:center}
+.cs .cs-cover.w-cv{display:block;width:auto;aspect-ratio:auto;background:none;border-radius:0;overflow:visible}
+.w-z{display:block;width:87.5%;aspect-ratio:16/10;cursor:zoom-in}
+.w-sm .w-z{width:84%;aspect-ratio:4/3}
+.w-f.w-sm{aspect-ratio:4/3}
+.w-s{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;width:100%;height:100%;box-sizing:border-box;padding:12px;border-radius:3px;background:var(--page);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.w-s b{font-weight:500;color:var(--ink)}
+.w-s em{font-style:normal}
+.c4-zi:focus-visible+.w-z{outline:2px solid var(--ink);outline-offset:4px}
+.c4-lb span.w-big{position:static;width:min(1280px,100%,calc((100vh - 96px)*1.6));height:auto;aspect-ratio:16/10;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 20px 60px rgba(0,0,0,.12)}
+.w-fig{margin:28px 0 0}
+.w-fig figcaption{margin-top:10px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.w-2nd{margin-top:20px}
+.w-pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.w-t i,.w-d i,.w-tr i{display:block;height:8px;border-radius:2px;background:#e6e6e6}
+.w-t i{margin:8px 0 17px}
+.w-t i:last-child{margin-bottom:8px}
+.w-d{padding:5px 0}
+.w-d i{width:70%}
+.w-tr{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.w-tr i{width:52%}
+.cs .cs-ml .w-c .w-s{width:83.65%;height:74.1%}
+@media (max-width:560px){.w-pr{grid-template-columns:minmax(0,1fr)}.w-d i{width:80%}}
+.cs .w-path,.cs .w-path:hover{color:var(--ink);white-space:nowrap}
+.cs :is(.w-path,.w-fl) a{display:grid;place-items:center;width:32px;height:32px;margin:-7px -8px -7px -10px;border-radius:8px;color:var(--mute);transition:color .15s}
+.cs :is(.w-path,.w-fl) a:hover{color:var(--ink)}
+.w-sl{color:var(--mute);opacity:.6}
+.cs .w-path{position:static;display:block;max-width:640px;margin:0 auto;padding-top:24px;height:32px}
+.cs .w-path::before{display:none}
+.cs :is(.w-path,.w-fl) a{margin:0;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--ink) 5%,transparent);transition:background .3s,color .3s,transform .2s}
+.cs :is(.w-path,.w-fl) a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.cs :is(.w-path,.w-fl) a:hover svg,.cs :is(.w-path,.w-fl) a:focus-visible svg{animation:wBack .9s both}
+.cs :is(.w-path,.w-fl) a:active{transform:scale(.94)}
+@keyframes wBack{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.5,0,.75,.4)}40%{transform:translateX(-26px);animation-timing-function:step-end}40.1%{transform:translateX(26px);animation-timing-function:cubic-bezier(.22,.6,.3,1)}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.cs :is(.w-path,.w-fl) a,.cs :is(.w-path,.w-fl) a:hover svg,.cs :is(.w-path,.w-fl) a:focus-visible svg{animation:none;transition:none;transform:none}}
+.cs .w-path>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cs .cs-cover.w-cv{margin-top:24px}
+@media (max-width:688px){.cs .w-path{margin:0 24px}}
+.cs .w-path{position:sticky;top:0;z-index:20;box-sizing:border-box;height:56px;padding-top:24px;pointer-events:none}
+.cs .w-path::before{content:"";display:block;position:absolute;z-index:-1;inset:0 0 auto;height:80px;background:linear-gradient(to bottom,var(--page) 0,var(--page) 74%,color-mix(in srgb,var(--page) 0%,transparent) 100%)}
+.cs .w-path a{pointer-events:auto}
+.cs .cs-cover.w-cv{position:relative}
+@media (min-width:800px){.cs .w-path{position:fixed;top:32px;left:calc(50% - 376px);width:32px;height:32px;margin:0;padding:0}
+.cs .w-path::before{display:none}
+.cs .cs-cover.w-cv{margin-top:32px}}
+.e-cta{margin-top:72px;padding-top:32px;box-shadow:inset 0 1px 0 var(--line)}
+.e-st{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.e-st i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.e-cta h2{margin:12px 0 0;font:500 24px/31px Geist,system-ui,sans-serif;letter-spacing:-.6px;color:var(--ink)}
+.e-sb{margin-top:4px!important;color:var(--body)}
+.e-cta .cs-bs{display:flex;gap:6px;margin-top:24px}
+@media (max-width:560px){.e-cta .cs-btn{height:32px;padding:0 14px}}
+.cs .w-f{display:block;aspect-ratio:auto;border-radius:0;background:none}
+.cs .w-z{width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#fff;position:relative}
+.cs .w-z::after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);pointer-events:none}
+.cs .w-sm .w-z{width:100%;aspect-ratio:786/540}
+.cs .w-z img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}
+.cs .c4-lb img{max-height:calc(100vh - 80px)}
+.c3-txt>p b{font-weight:500;color:var(--ink)}
+.cs .w-fig{margin-top:24px}
+.cs .w-fig figcaption{margin-top:12px}
+.cs .w-2nd{margin-top:24px}
+.c3-txt>p+p{margin-top:12px}
+.c3-txt>.a-tr{margin-top:12px;color:var(--mute)}
+.a-tr em{font-style:normal;font-weight:500;color:var(--ink);margin-right:8px}
+.c3-hd .c3-lead{font-size:15px;line-height:24.75px;font-weight:400;letter-spacing:-.15px;color:var(--body)}
+.i-nb{white-space:nowrap}
+.i-ln{display:block;height:8px}
+.i-ch{display:inline-flex;box-sizing:border-box;width:24px;height:24px;padding:1px;margin:-4px 1px -2px 2px;vertical-align:middle;position:relative;top:-1px;border-radius:8px;background:var(--box);box-shadow:0 1px 2px rgba(0,0,0,.06);transform:rotate(var(--r))}
+.i-ch>span{display:grid;place-items:center;width:22px;height:22px;border-radius:7px}
+.i-ch svg{width:14px;height:14px;display:block}
+.i-ai{background:#fff8d6}
+.i-ok{background:#e8f7ed;color:#15803d}
+.cs .cs-cover figcaption{width:100%;margin:12px 0 0;text-align:left;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.h-2 em{display:block;margin-top:2px;font-style:normal;color:var(--mute)}
+.h-2 .a-r span[role=cell]{color:var(--ink)}
+.c3-sec .w-fig+.w-fig{margin-top:32px}
+.cs .o-t .a-r{grid-template-columns:1fr 1fr!important;gap:32px}
+.o-c{display:block}
+.o-c b{display:block;font-weight:500;color:var(--ink)}
+.o-c i{display:block;font-style:normal;color:var(--mute)}
+.o-b{font-size:13px;line-height:18.2px}
+.o-b p{display:flex;justify-content:space-between;margin:0 0 8px}
+.o-b span{color:var(--body)}
+.o-b b{font-weight:500;color:var(--ink)}
+.o-b i{display:block;height:12px;border-radius:3px;background:#e4e4e2;margin-bottom:20px}
+.o-b i.on{background:var(--ink);margin-bottom:0}
+.cs .v-ru{list-style:none;margin:12px 0;padding:0;display:grid;gap:4px;font-size:15px;line-height:24.75px;letter-spacing:-.15px;color:var(--body)}
+.v-ru b{font-weight:500;color:var(--ink)}
+.g-l{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:28px}
+.g-l b{font-weight:500;color:var(--ink)}
+.cs .c3-txt .g-l p{margin:0 0 12px;color:var(--body)}
+.w-cr .w-z{aspect-ratio:2.089}
+.w-cr .w-z img{aspect-ratio:auto}
+.b-l{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:24.75px;letter-spacing:-.15px;color:var(--body)}
+.b-l b{font-weight:500;color:var(--ink)}
+.c3-hd .p-s .r-l{gap:14px}
+.r-l li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.c3-hd .p-s .r-l p{margin:0;font-size:15px;line-height:24.75px;letter-spacing:-.15px;color:var(--body)}
+.r-l b{font-weight:500;color:var(--ink)}
+.r-ic{display:grid;place-items:center;width:20px;height:20px;margin-top:2px;border-radius:6px}
+.r-ic svg{width:12px;height:12px;display:block}
+.r-ic{background:#f0f0ef;color:var(--body)}
+.p-s{margin-top:32px}
+.p-s h2{margin:0 0 12px;font:400 13px/18.2px Geist,system-ui,sans-serif;letter-spacing:-.13px;color:var(--mute)}
+.p-s ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.c3-hd .p-s p{margin:0}
+.p-er{display:flex;align-items:center;gap:10px;font-size:15px;line-height:24.75px;letter-spacing:-.15px}
+.p-er b{font-weight:500;color:var(--ink)}
+.p-er em{font-style:normal;color:var(--ink)}
+.p-er span{color:var(--mute)}
+.p-ld{flex:1;min-width:16px;margin:0 8px;height:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 16%,transparent) 0 2px,transparent 2px 4px)}
+.p-yr{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.c3-hd .p-s .p-ed{margin-top:4px;font-size:15px;line-height:24.75px;letter-spacing:-.15px;color:var(--body)}
+@media (max-width:560px){.p-ld{visibility:hidden}.p-er{align-items:flex-start}.p-er span{display:block}}
+.a-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.a-two em{font-style:normal;font-weight:500;color:var(--ink);margin-right:8px}
+.a-g{width:100%;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--body)}
+.a-r{display:grid;grid-template-columns:1fr 16px 1fr;gap:16px;align-items:center;padding:16px 0;box-shadow:inset 0 -1px 0 var(--line)}
+.cs .a-g .a-r:last-child{box-shadow:none;padding-bottom:0}
+.a-r b{font-weight:500;color:var(--ink)}
+.a-r i{font-style:normal;color:var(--mute)}
+.a-h{padding:0 0 12px;color:var(--mute)}
+.a-ba{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;align-items:start}
+.a-ba p{color:var(--mute);margin:0;padding-bottom:12px;box-shadow:inset 0 -1px 0 var(--line)}
+.a-ba ol{list-style:none;margin:0;padding:0}
+.a-ba li{display:flex;gap:12px;padding:12px 0;box-shadow:inset 0 -1px 0 var(--line)}
+.a-ba li span{color:var(--mute);font-variant-numeric:tabular-nums}
+.a-ba>div:last-child ol{color:var(--ink);font-weight:500}
+.a-ba>div:last-child li span{font-weight:400}
+.a-hr{display:grid;gap:12px}
+.a-hr>div{display:grid;grid-template-columns:64px minmax(0,1fr) 72px;gap:12px;align-items:center}
+.a-hr span{color:var(--mute)}
+.a-hr i{display:block;height:28px;border-radius:3px;background:#e6e6e6}
+.a-hr>div:last-child i{background:var(--ink)}
+.a-hr b{font-weight:500;color:var(--ink);text-align:right}
+@media (max-width:560px){.a-two{grid-template-columns:minmax(0,1fr);gap:4px}.a-r{gap:10px;padding:14px 0}.a-ba{gap:20px}.a-ba li{gap:8px}}
+.v-sw{display:flex;gap:24px;margin-top:32px;box-shadow:inset 0 -1px 0 var(--line);scroll-margin-top:32px}
+.cs .c3-hd{margin-top:32px;padding-top:0;box-shadow:none}
+.cs .v-story .cs-cover.w-cv{margin:32px 0 0;max-width:none}
+@media (max-width:799px){.cs .c3-hd{margin-top:24px}}
+.v-sw a{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;color:var(--sub);font-size:13px;font-weight:500;line-height:18.2px;letter-spacing:-.13px;transition:color .15s}
+.v-sw a:hover{color:var(--ink)}
+.v-sw a.on{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
+.v-sw a span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+.cs p.v-in{margin:0 0 40px;max-width:560px;font-size:15px;line-height:24px;letter-spacing:-.15px;color:var(--body)}
+.v-in b{font-weight:500;color:var(--ink)}
+.v-sw a:focus-visible,.v-lk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cs .v-lk{all:unset;cursor:pointer;display:inline-block;margin-top:32px;font-size:13px;line-height:18px;letter-spacing:-.13px;color:var(--ink);box-shadow:inset 0 -1px 0 var(--line)}
+.cs .v-lk:hover{box-shadow:inset 0 -1px 0 currentColor}
+.v-list{display:none;margin-top:32px}
+.v-on .v-list{display:block}
+.v-g+.v-g{margin-top:64px}
+.v-big{grid-column:1/-1}
+.cs .w-z img.v-cr{position:absolute;height:auto;max-width:none}
+.v-gr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.v-gh{margin:0 0 16px;padding-top:16px;box-shadow:inset 0 1px 0 var(--line);font:500 15px/22.5px Geist,system-ui,sans-serif;letter-spacing:-.15px;color:var(--ink);display:flex;gap:10px}
+.v-gh span{font-weight:400;color:var(--mute)}
+.v-on .v-story{display:none}
+.v-list li>p{display:flex;gap:8px;margin:10px 0 0!important;font-size:13px;line-height:18.2px;letter-spacing:-.13px;font-weight:500;color:var(--ink)}
+.v-list li>p span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+.v-list .v-cp{position:absolute;top:16px;left:20px;margin:0;display:flex;gap:10px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;font-weight:500;color:var(--ink)}
+.v-list .v-cp span{position:static;color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+.v-nx{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:50%;right:16px;margin-top:-16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--page));transition:background .15s}
+.v-pv{right:auto;left:16px}
+.v-nx:hover{background:color-mix(in srgb,var(--ink) 10%,var(--page))}
+.v-nx:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cs .v-list .c4-lb{padding:48px 64px 24px}
+.cs .v-list .c4-lb img{max-height:calc(100vh - 80px)}
+@media (max-width:640px){.v-sw a{height:44px}.v-sw{scroll-margin-top:80px}}
+@media (max-width:560px){.v-gr{grid-template-columns:minmax(0,1fr)}.cs .v-list .c4-lb{padding:48px 12px 72px}.v-nx{top:auto;bottom:24px;right:calc(50% - 40px)}.v-pv{right:auto;left:calc(50% - 40px)}.v-list .v-cp{right:80px}}
+.v-se{display:block;height:0}
+.v-wrap .v-sw{position:sticky;top:0;z-index:15;margin-top:20px;background:var(--page)}
+.v-wrap .v-sw a{height:52px}
+@media (min-width:800px){.cs .w-path{position:sticky;top:10px;left:auto;margin:64px 0 -32px calc(50% - 376px)}.c3 .c3-hd{margin-top:0}}
+@media (max-width:799px){.cs .w-path{margin-top:28px;padding-top:12px;height:44px}.cs .w-path::before{transition:opacity .15s}.cs:has(.v-sw[data-st]) .w-path::before{opacity:0}.v-wrap .v-sw{margin-top:16px;transition:padding .2s}.v-wrap .v-sw a{height:56px}.v-wrap .v-sw[data-st]{padding-left:48px}}
+@keyframes tLine{from{stroke-dashoffset:17}to{stroke-dashoffset:0}}
+@keyframes tBox{from{opacity:0}to{opacity:1}}
+.v-sw svg .gh{opacity:0}
+.v-sw a:not(.on):is(:hover,:focus-visible) .gh{opacity:.35}
+.v-sw .dr path{stroke-dasharray:17}
+.v-sw a:not(.on):is(:hover,:focus-visible) .dr path{animation:tLine .5s cubic-bezier(.22,.61,.36,1) both}
+.v-sw a:not(.on):is(:hover,:focus-visible) .dr rect{animation:tBox .5s cubic-bezier(.22,.61,.36,1) both}
+.v-sw .dr :nth-child(2){animation-delay:.2s!important}
+.v-sw .dr :nth-child(3){animation-delay:.4s!important}
+@media (prefers-reduced-motion:reduce){.v-wrap .v-sw{transition:none!important}.v-sw a svg *{animation:none!important}.v-sw svg .gh{opacity:0!important}}
+.c3-more{margin-top:56px}
+.cs .cs-ft{margin-top:40px}
+.fr .w-z,.fr .w-z img{aspect-ratio:auto}
+.fr .w-z img{display:block;width:100%;height:auto}
+.fr-f{margin-top:24px}
+.cs .fr-f>p{margin:12px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute);max-width:none}
+.fr-t{margin-top:24px;border-radius:3px;background:var(--bg,#fff);box-shadow:0 0 0 1px var(--line);font-size:14px;line-height:20px;letter-spacing:-.14px;color:var(--body)}
+.fr-t>div{display:grid;grid-template-columns:var(--c);gap:16px;padding:12px 16px}
+.fr-t>div+div{border-top:1px solid var(--line)}
+.fr-t>div:first-child{font-size:13px;color:var(--mute)}
+.fr-t>div:not(:first-child)>span:first-child{font-weight:500;color:var(--ink)}
+.c3-txt>.fr-t+p,.c3-txt>.fr-f+p,.c3-txt>.fr-q+p{margin-top:24px}
+.c3-txt>p+.fr-t,.c3-txt>p+.fr-f{margin-top:24px}
+.c3-txt>.fr-q{margin:24px 0 0;padding:0 0 0 20px;border-left:2px solid var(--line);font-size:16px;line-height:26px;letter-spacing:-.16px;color:var(--ink)}
+.fr-q span{display:block;margin-top:6px;font-size:13px;line-height:18.2px;color:var(--mute)}
+@media (max-width:560px){.fr-t>div{gap:10px;padding:12px;font-size:13px;line-height:18px}}
+.cs .hn-z{position:relative;display:block;cursor:zoom-in;border-radius:3px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.cs .hn-z img{display:block;width:100%;max-width:none;max-height:none;height:auto;margin:0;border-radius:0;box-shadow:none}
+.hn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin:24px 0}
+.cs .hn-g p,.cs .hn-s p{margin:12px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.cs .hn-g b{display:block;font-weight:500;color:var(--ink)}
+.cs .c4-h2{text-wrap:balance}
+.cs .hr-m,.cs .hr-g,.cs .hr-l{list-style:none;margin:24px 0;padding:0}
+.cs .hr-m li,.cs .hr-g li,.cs .hr-l li{margin:0;padding:0}
+.hr-m i,.hr-l i{font-style:normal;color:var(--mute)}
+.hr-m i{flex:none;width:10px}
+.hr-m li{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:stretch;border-top:1px solid var(--line)}
+.hr-m li:last-child{border-bottom:1px solid var(--line)}
+.hr-m .fr{display:grid;align-items:center;background:#fff;border:solid var(--line);border-width:0 1px}
+.cs .hr-m .hn-z{border-radius:0;box-shadow:none}
+.cs .hr-m p{display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px 0;min-height:44px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.hr-m b,.hr-g b{display:block;margin-bottom:2px;font-weight:500;color:var(--ink)}
+.hr-m li:nth-child(5) .fr{background:#000}
+.hr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.cs .hn-z.hr-t{aspect-ratio:16/10;display:grid;place-items:center}
+.cs .hn-z.hr-t.bk{background:#000}
+.cs .hn-z.hr-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:none}
+.cs .hr-g p{margin:12px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.hr-l li{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0!important;border-top:1px solid var(--line);font-size:14px;line-height:20px;letter-spacing:-.14px;color:var(--mute)}
+.hr-l li:last-child{border-bottom:1px solid var(--line)}
+.hr-l b{font-weight:500;color:var(--ink)}
+@media (max-width:560px){.hr-m li{grid-template-columns:minmax(0,1fr);gap:0}.hr-m .fr{border-width:0 1px 1px}.hr-m li:last-child{border-bottom:0!important}.cs .hr-m p{padding:12px 0 20px}.cs .hr-g{grid-template-columns:minmax(0,1fr)}.hr-l li{grid-template-columns:20px minmax(0,1fr)}.hr-l span{grid-column:2}}
+.cs .hn-f{margin:24px 0}
+.cs .hn-f>p{margin:12px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.cs .hu-r p{margin:12px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.cs .hu-r{list-style:none;margin:24px 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs .hu-r li{margin:0;padding:0}
+.hu-r b{display:block;margin-bottom:2px;font-weight:500;color:var(--ink)}
+@media (max-width:560px){.cs .hu-r{grid-template-columns:minmax(0,1fr);gap:24px}}
+.cs .ha-s{list-style:none;margin:24px 0;padding:0;display:grid;gap:12px;grid-template-columns:1.33fr .951fr .744fr}
+.cs .ha-s li{margin:0;padding:0}
+.cs .ha-s p{margin:12px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.cs .hf-t{margin:24px 0 0;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute)}
+.hf-t>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.hf-t>div:first-child{border-top:0;padding:0 0 12px}
+.hf-t b{font-weight:500;color:var(--ink)}
+.hf-t span b{display:block}
+.cs .hn-live{color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--line)}
+.cs .hn-live:hover{border-color:var(--ink)}
+.cs .cs-ml .cs-card{display:block;position:relative;aspect-ratio:314/194.25;background:#f4f4f4}
+.cs .cs-ml .cs-card video{width:100%;height:100%;border-radius:0;box-shadow:none;background:none;object-fit:cover;object-position:center}
+.cs .cs-ml .cs-card::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+.cs.dk .cs-ml .cs-card{background:#262628}
+.cs.dk .cs-ml .cs-card::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.cs.dk .i-ai{background:#3a3214}
+.cs.dk .i-ok{background:#15321f;color:#62d08d}
+.cs.dk .i-ch{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.cs.dk .r-ic{background:#262626}
+.cs.dk .o-b i:not(.on),.cs.dk .a-hr>div:not(:last-child) i{background:#3a3a3a}
+.cs.dk :is(.w-t,.w-d,.w-tr) i{background:#333}
+.cs.dk .ah-z{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.cs.dk .w-s,.cs.dk .c4-lb span.w-big{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cs.dk .c4-no,.cs.dk .w-sl{opacity:1}
+.cs.dk .c4-lb{background:rgba(10,10,10,.94)}
+.cs.dk{color-scheme:dark}
+.cs.dk .i-ai,.cs.dk .i-ai svg{color:#f0c419!important}
+.cs.dk .e-bx{background:#181818;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.cs.dk .e-2 li>i{background:#262626;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.cs.dk .e-2 .no>i{background:#181818;box-shadow:none;border-color:#8a8a8a}
+.cs.dk .e-2 .me>i{background:var(--ink);color:#141414}
+.cs.dk .e-2 li+li::before{border-color:#6e6e6e!important}
+.cs.dk .c3-txt .e-bx.k-x>p,.cs.dk .k-x .k-g li>span:last-child{color:#a0a0a0!important}
+.cs.dk .r10 .r8-c.ok,.cs.dk .r8-c.ok b{color:#62d08d}
+.cs.dk .r10 .r8-c.no,.cs.dk .r8-c.no b{color:#ff8a8a}
+.cs.dk .l4-b.all i{border-color:#ededed}
+.cs.dk .l4-b i{border-color:#8a8a8a}
+.cs.dk .k-cap a{box-shadow:0 1px 0 rgba(255,255,255,.25)}
+.cs.dk :is(.g-z,.e-3,.e-pn,.g-pr>u,.e-1>u,.dh-t,.k-c,.k-w,.q4-v,.q6-n,.q6-b,.r-c,.q9-d,.r9-b,.r7-d,.l4-t,.lf,svg[role=img]){--ink:#141414;--body:#575757;--mute:#6e6e6e;--sub:#6e6e6e;--line:rgba(0,0,0,.08);--page:#fff;--box:#fafafa;--card:#fafafa;color:#141414;color-scheme:light}
+@media(min-width:641px){.cs.dk .hr-m li+li .fr{box-shadow:0 -1px 0 #ebebeb}.cs.dk .hr-m li:nth-child(5) .fr{box-shadow:0 -1px 0 #000}.cs.dk .hr-m li:nth-child(6) .fr{box-shadow:0 -1px 0 #fff}}
+.cs .cs-ml .cs-card .nc-pst{position:absolute!important;inset:0;display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;box-shadow:none!important}
+.cs .cs-ml .cs-card video{position:relative;opacity:0;pointer-events:none}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
-<script>(function(){var d=document.documentElement;function f(){var z=parseFloat(getComputedStyle(d).zoom)||1;d.style.setProperty('--vh',innerHeight/z/100+'px');var s=document.querySelector('.side');if(!s)return;d.classList.remove('side-flow');var a=s.firstElementChild,b=s.lastElementChild,c=getComputedStyle(s);if(c.position=='sticky'&&a!==b&&a.offsetHeight+b.offsetHeight+parseFloat(getComputedStyle(b).marginTop)>Math.min(innerHeight/z-2*parseFloat(c.top),parseFloat(c.maxHeight)||1e9)+1)d.classList.add('side-flow')}f();addEventListener('DOMContentLoaded',f);addEventListener('load',f);addEventListener('resize',f)})()</script>
-<style id="emil-polish">/* Emil Kowalski polish pass (2026-12-18): strong ease-out, press feedback, gated hovers, origin-aware tooltip */
-:root{--ease-out:cubic-bezier(.23,1,.32,1)}
-.btn,.btn2,.thb,.tbtn,.tqb,.ico,.cs-close{transition-property:transform,background,color,opacity;transition-duration:160ms;transition-timing-function:var(--ease-out)}
-.btn:active,.btn2:active,.thb:active,.tbtn:active,.tqb:active,.ico:active,.cs-close:active{transform:scale(.97)}
-@media (hover:none){.btn:hover{opacity:1}.btn2:hover,.ico:hover,.thb:hover,.tbtn:hover,.tqb:hover,.cs-close:hover{background:transparent}}
-.ico::after{transform:translateX(-50%) scale(.97);transform-origin:50% 0;transition:opacity 125ms var(--ease-out),transform 125ms var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.ico:hover::after{transition-delay:350ms}}
-.ico:hover::after,.ico:focus-visible::after{transform:translateX(-50%) scale(1)}
-</style>
-<link rel="stylesheet" href="/css/shell.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="glow1" aria-hidden="true"></div>
-<div class="tn"><div class="box"><div class="r1"><nav class="menu" aria-label="Site"><a href="/" class="on" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></nav><div class="menu"><a class="ct" href="mailto:sathisjun1@gmail.com" aria-label="Email Sathish"><u>Email me</u></a><span class="ut"><button type="button" class="ib" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"></path></svg></button></span></div></div></div></div>
-<div class="wrap wide narrow">
-<main id="main" class="content">
-<article class="csp cs-flat">
-<div class="cx-bk"><a class="back" href="/"><span aria-hidden="true">← </span>All work</a></div>
-<h1 class="cs-title" id="cs-title">Hanomi: one screen to explain it, more demos booked</h1>
-<p class="cs-lead g24">Hanomi is an AI startup that turns 3D CAD models into 2D engineering drawings. I designed its marketing site in 3 weeks, so an engineer gets the product in one screen and books a demo. Screens are from hanomi.ai.</p>
-<dl class="cs-facts g24"><div class="cs-fact"><dt>Role</dt><dd>Freelance product designer. The only designer, end to end.</dd></div><div class="cs-fact"><dt>Timeline</dt><dd>3 weeks, 2025</dd></div><div class="cs-fact"><dt>Team</dt><dd>Me and Hanomi’s founder. Built in Framer.</dd></div></dl>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-hero-l.webp" width="960" height="580" alt="Hanomi: the main screens at a glance" loading="eager" decoding="async"><img class="id" src="/hanomi/img/s-hero-d.webp" width="960" height="580" alt="Hanomi: the main screens at a glance" loading="lazy" decoding="async"></figure>
-<p class="cs-eb g72">The problem</p>
-<h2 class="cs-h g12">A new idea, for readers who check every line</h2>
-<p class="cs-p g12">A 2D drawing is the measured sheet a factory needs to make a part. Engineers draw it by hand from their 3D model, and it is slow work. Hanomi makes it in minutes, with GD&amp;T.</p>
-<p class="cs-p g12">The readers are mechanical engineers, drafters and design engineers. They spot a fake drawing at once. So the site had to show “3D in, 2D drawing out” before anyone reads a paragraph.</p>
-<p class="cs-eb g72">Research</p>
-<h2 class="cs-h g12">Engineers judge a drawing tool by the drawing</h2>
-<p class="cs-p g12">I went through the old site with the founder. I studied real drawing sheets, so every picture would be correct. And I looked at how other CAD tools sell to engineers.</p>
-<p class="cs-p g12">Then I planned the page as the questions a visitor asks, in order. One block for each question.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-page-plan-l.webp" width="960" height="416" alt="The page plan: one block for each question a visitor has, in the order they ask it." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-page-plan-d.webp" width="960" height="416" alt="The page plan: one block for each question a visitor has, in the order they ask it." loading="lazy" decoding="async"><figcaption>The page plan: one block for each question a visitor has, in the order they ask it.</figcaption></figure>
-<p class="cs-eb g72">Land</p>
-<h2 class="cs-h g12">Lead with a real drawing, and proof right under it</h2>
-<p class="cs-p g12">The hero is a real engineering drawing, with the button on the sheet. “Hanomi AI for” types out three readers in turn. Right below sit the backers and the $3M seed news, before any feature.</p>
-<p class="cs-p g12">Trade-off: a busy drawing leaves little room for words, so the headline stays short.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-land-l.webp" width="960" height="600" alt="The first screen: a real drawing sheet, with the button on it." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-land-d.webp" width="960" height="600" alt="The first screen: a real drawing sheet, with the button on it." loading="lazy" decoding="async"><figcaption>The first screen: a real drawing sheet, with the button on it.</figcaption></figure>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-trust-l.webp" width="960" height="600" alt="The backers, right under the drawing." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-trust-d.webp" width="960" height="600" alt="The backers, right under the drawing." loading="lazy" decoding="async"><figcaption>The backers, right under the drawing.</figcaption></figure>
-<p class="cs-eb g72">Understand</p>
-<h2 class="cs-h g12">Explain it in pictures, then in steps</h2>
-<p class="cs-p g12">“AI makes drawings” means little until you see it. One strip shows a 3D part becoming a 2D sheet. Then three steps, each with a picture: upload, generate, manufacture.</p>
-<p class="cs-p g12">Trade-off: a longer page, so the heading stays put while the steps scroll.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-understand-l.webp" width="960" height="600" alt="3D in, 2D drawing out, in one strip." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-understand-d.webp" width="960" height="600" alt="3D in, 2D drawing out, in one strip." loading="lazy" decoding="async"><figcaption>3D in, 2D drawing out, in one strip.</figcaption></figure>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-steps-l.webp" width="960" height="600" alt="Three steps, each with its own picture." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-steps-d.webp" width="960" height="600" alt="Three steps, each with its own picture." loading="lazy" decoding="async"><figcaption>Three steps, each with its own picture.</figcaption></figure>
-<p class="cs-eb g72">Fit</p>
-<h2 class="cs-h g12">Show the tools engineers already use</h2>
-<p class="cs-p g12">Engineers won’t switch CAD tools for a new product. So one part goes out as a drawing to AutoCAD, SolidWorks and CATIA.</p>
-<p class="cs-p g12">Trade-off: only the tools engineers know best, not a long logo wall.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-fit-l.webp" width="960" height="600" alt="One part, three CAD tools." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-fit-d.webp" width="960" height="600" alt="One part, three CAD tools." loading="lazy" decoding="async"><figcaption>One part, three CAD tools.</figcaption></figure>
-<p class="cs-eb g72">Act</p>
-<h2 class="cs-h g12">One action, repeated</h2>
-<p class="cs-p g12">The product was in early access, so a demo was the way in. Every section ends in the same ask: Generate My Drawings.</p>
-<p class="cs-p g12">Trade-off: no free sign-up. One ask keeps the page simple.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-act-l.webp" width="960" height="600" alt="The same ask closes the page." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-act-d.webp" width="960" height="600" alt="The same ask closes the page." loading="lazy" decoding="async"><figcaption>The same ask closes the page.</figcaption></figure>
-<p class="cs-p g24">The site has 6 layouts, from large desktop to small phone. The drawing leads on every size.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-sizes-l.webp" width="960" height="329" alt="The same first screen at desktop, tablet and phone." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-sizes-d.webp" width="960" height="329" alt="The same first screen at desktop, tablet and phone." loading="lazy" decoding="async"><figcaption>The same first screen at desktop, tablet and phone.</figcaption></figure>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-phones-l.webp" width="960" height="649" alt="On a phone: the hero, the steps and the closing ask." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-phones-d.webp" width="960" height="649" alt="On a phone: the hero, the steps and the closing ask." loading="lazy" decoding="async"><figcaption>On a phone: the hero, the steps and the closing ask.</figcaption></figure>
-<p class="cs-eb g72">Dropped</p>
-<h2 class="cs-h g12">Three ideas I dropped</h2>
-<p class="cs-p g12">Each one would have added to the page. I cut them to keep one clear story.</p>
-<figure class="cs-pic g24"><img class="il" src="/hanomi/img/s-dropped-l.webp" width="960" height="300" alt="Quick sketches of the three dropped ideas." loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-dropped-d.webp" width="960" height="300" alt="Quick sketches of the three dropped ideas." loading="lazy" decoding="async"><figcaption>Quick sketches of the three dropped ideas.</figcaption></figure>
-<p class="cs-eb g72">Outcome</p>
-<h2 class="cs-h g12">More demos booked from the site</h2>
-<p class="cs-p g12">An engineer now sees, in one screen, who Hanomi is for and what it does. Since launch, more demos are booked through the site by organic visitors. Hanomi’s operations head confirmed this to me.</p>
-<p class="cs-p g12">It went live in 3 weeks, built in Framer, so Hanomi’s team changes it themselves.</p>
-<figure class="cs-pic cs-strip g24"><img class="il" src="/hanomi/img/s-strip-l.webp" width="960" height="126" alt="3 weeks / from first sketch to live site / 6 layouts / one for each screen size / 1 ask / repeated across the whole page" loading="lazy" decoding="async"><img class="id" src="/hanomi/img/s-strip-d.webp" width="960" height="126" alt="3 weeks / from first sketch to live site / 6 layouts / one for each screen size / 1 ask / repeated across the whole page" loading="lazy" decoding="async"></figure>
-<p class="cs-p cs-bh2 g24"><b class="w5">Beyond the screens</b></p>
-<p class="cs-p g8">I suggested building it in Framer, so Hanomi’s team could publish changes without a developer.</p>
-<p class="cs-p g12">Looking back, I would track demo requests by page section from day one, to learn which part convinces people.</p>
-<nav class="cs-next g144" aria-label="Next case study"><span>Next case study</span><a href="/delivery-board/">Delivery Board<span aria-hidden="true"> →</span></a></nav>
-</article>
-<footer class="foot"><div><span>© 2026 Sathish Udhayakumar · Coimbatore, India</span><span class="cn"><a class="ul" href="https://www.linkedin.com/in/sathisudhaya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)">LinkedIn</a><a class="ul" href="https://medium.com/@SathishUdhayakumar" target="_blank" rel="noopener" aria-label="Medium (opens in new tab)">Medium</a><a class="ul" href="https://github.com/SathisUdhayakumar" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)">GitHub</a><a class="ul" href="https://x.com/sathis_udhaya" target="_blank" rel="noopener" aria-label="X, formerly Twitter (opens in new tab)">X (Twitter)</a></span></div></footer>
-</main>
+<div class="cs" id="top" style="position: relative"><script>(function(s,d){try{if(localStorage.getItem("pe-theme")==="dark"){d.documentElement.dataset.theme="dark";s.parentNode.classList.add("dk")}}catch(e){}s.remove()})(document.currentScript,document)</script>
+<nav class="cs-back w-path" aria-label="Breadcrumb"><a href="/" data-tick aria-label="Back to Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></a><span class="w-sl" aria-hidden="true">/</span><span aria-current="page">Hanomi</span></nav>
+<div class="c3">
+<div class="c3-row c3-hd"><div><h1>Hanomi</h1><p class="c3-meta">Freelance · Web</p></div><div><p class="c3-lead">Hanomi is an AI startup that turns 3D CAD models (digital models of a machine part) into 2D engineering drawings. I designed its marketing site, so an engineer understands the product in one screen and books a demo.</p>
+<section class="p-s"><h2>Project</h2><div class="p-er"><p><b>Sole Designer</b></p><i class="p-ld" aria-hidden="true"></i><p class="p-yr">2025 · 1 month</p></div><p class="p-ed">Designed it end to end with Hanomi’s founder. Built in Framer. <a class="hn-live" href="https://www.hanomi.ai" target="_blank" rel="noopener" aria-label="Visit hanomi.ai (opens in a new tab)">Visit hanomi.ai<span aria-hidden="true"> ↗</span></a></p></section><section class="e-r2 p-s"><h2>Result</h2><ul class="r-l"><li><span class="r-ic r-y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span><p><b>More demos</b> booked through the site since&nbsp;launch</p></li><li><span class="r-ic r-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><p><b>No developer needed.</b> Hanomi’s team changes the site themselves</p></li></ul></section></div></div>
+<div class="v-wrap"><i class="v-se" aria-hidden="true"></i><nav class="v-sw" aria-label="View" data-tabs><a href="/hanomi/" class="on" aria-current="page" data-tick data-keep><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="gh"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></g><g class="dr"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></g></svg>Write-up</a><a href="/hanomi/screens/" data-tick data-keep><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="gh"><rect x="3" y="4" width="18" height="9" rx="1.5"></rect><rect x="3" y="16.5" width="7.5" height="4" rx="1"></rect><rect x="13.5" y="16.5" width="7.5" height="4" rx="1"></rect></g><g class="dr"><rect x="3" y="4" width="18" height="9" rx="1.5"></rect><rect x="3" y="16.5" width="7.5" height="4" rx="1"></rect><rect x="13.5" y="16.5" width="7.5" height="4" rx="1"></rect></g></svg>Screens<span>8</span></a></nav><div class="v-story"><div class="cs-cover w-cv"><div class="fr"><input type="checkbox" class="c4-zi" id="hnhero" aria-label="Enlarge: Hanomi’s first screen on desktop: a real drawing sheet with the button on it"><label class="hn-z " for="hnhero"><img loading="lazy" decoding="async" width="2852" height="2145" src="/media/land2-0b507a87.webp" alt="Hanomi’s first screen on desktop: a real drawing sheet with the button on it"></label><div class="c4-lb"><label for="hnhero" aria-label="Close"><img loading="lazy" decoding="async" width="2852" height="2145" src="/media/land2-0b507a87.webp" alt="Hanomi’s first screen on desktop: a real drawing sheet with the button on it"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><figcaption>The first screen, with the button on the drawing.</figcaption></div><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">01</span>Problem</h3><div class="c3-txt"><h2 class="c4-h2">The part is ready, but the factory can’t start</h2><p>An engineer finishes a part in 3D, but the factory can’t make it yet. It needs a 2D drawing, a sheet with every size on it. The engineer has to make that drawing themselves, size by size. It is slow work, and until it’s done, the part waits.</p><div class="hn-g"><div><div class="fr"><input type="checkbox" class="c4-zi" id="hna1" aria-label="Enlarge: A 3D model of a machine part, in orange"><label class="hn-z " for="hna1"><img loading="lazy" decoding="async" width="1256" height="1240" src="/media/part3d-498d5ca4.webp" alt="A 3D model of a machine part, in orange"></label><div class="c4-lb"><label for="hna1" aria-label="Close"><img loading="lazy" decoding="async" width="1256" height="1240" src="/media/part3d-498d5ca4.webp" alt="A 3D model of a machine part, in orange"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>What the engineer has</b> The part, finished in 3D</p></div><div><div class="fr"><input type="checkbox" class="c4-zi" id="hna2" aria-label="Enlarge: A 2D drawing of the same part, with more than 20 sizes and notes added in orange"><label class="hn-z " for="hna2"><img loading="lazy" decoding="async" width="1256" height="1240" src="/media/q2-8f3a0aa7.webp" alt="A 2D drawing of the same part, with more than 20 sizes and notes added in orange"></label><div class="c4-lb"><label for="hna2" aria-label="Close"><img loading="lazy" decoding="async" width="1256" height="1240" src="/media/q2-8f3a0aa7.webp" alt="A 2D drawing of the same part, with more than 20 sizes and notes added in orange"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>What the factory waits for</b> Every size, one by one</p></div></div><p>Hanomi makes the drawing in minutes. But the idea was new, and its readers are engineers who spot a fake drawing at once. So the site had to show “3D&nbsp;in, 2D&nbsp;drawing&nbsp;out” before anyone reads a paragraph.</p></div></div></section><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">02</span>Research</h3><div class="c3-txt"><h2 class="c4-h2">Engineers judge a drawing tool by the drawing</h2><p>I went through the old site with the founder. I studied real drawing sheets, so every picture would be correct. And I looked at how other CAD tools sell to engineers.</p><p>The founder knew these engineers well, so with him I listed the six questions they ask first. Then I planned the page around&nbsp;them.</p><ol class="hr-m"><li><div class="fr"><input type="checkbox" class="c4-zi" id="hra0" aria-label="Enlarge: The first screen, with a drawing sheet"><label class="hn-z " for="hra0"><img loading="lazy" decoding="async" width="2061" height="1550" src="/media/c1-288ed346.webp" alt="The first screen, with a drawing sheet"></label><div class="c4-lb"><label for="hra0" aria-label="Close"><img loading="lazy" decoding="async" width="2061" height="1550" src="/media/c1-288ed346.webp" alt="The first screen, with a drawing sheet"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><i>1</i><span><b>What is this, and is it for me?</b>A real drawing, and a headline that names the reader</span></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hra1" aria-label="Enlarge: The logos of the companies backing Hanomi"><label class="hn-z " for="hra1"><img loading="lazy" decoding="async" width="2198" height="229" src="/media/row-1f8ed3d8.webp" alt="The logos of the companies backing Hanomi"></label><div class="c4-lb"><label for="hra1" aria-label="Close"><img loading="lazy" decoding="async" width="2198" height="229" src="/media/row-1f8ed3d8.webp" alt="The logos of the companies backing Hanomi"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><i>2</i><span><b>Is this company real?</b>The investors behind it</span></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hra2" aria-label="Enlarge: A 3D part, an arrow and its 2D drawing"><label class="hn-z " for="hra2"><img loading="lazy" decoding="async" width="2061" height="600" src="/media/strip2-28ca994b.webp" alt="A 3D part, an arrow and its 2D drawing"></label><div class="c4-lb"><label for="hra2" aria-label="Close"><img loading="lazy" decoding="async" width="2061" height="600" src="/media/strip2-28ca994b.webp" alt="A 3D part, an arrow and its 2D drawing"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><i>3</i><span><b>What does it do?</b>A 3D part goes in, a 2D drawing comes out</span></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hra3" aria-label="Enlarge: Three steps, each with a picture"><label class="hn-z " for="hra3"><img loading="lazy" decoding="async" width="2061" height="630" src="/media/c4-44576492.webp" alt="Three steps, each with a picture"></label><div class="c4-lb"><label for="hra3" aria-label="Close"><img loading="lazy" decoding="async" width="2061" height="630" src="/media/c4-44576492.webp" alt="Three steps, each with a picture"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><i>4</i><span><b>How would I use it?</b>Upload, generate, manufacture</span></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hra4" aria-label="Enlarge: One part as a drawing in three CAD tools"><label class="hn-z " for="hra4"><img loading="lazy" decoding="async" width="2061" height="1350" src="/media/c5-6b41c4b3.webp" alt="One part as a drawing in three CAD tools"></label><div class="c4-lb"><label for="hra4" aria-label="Close"><img loading="lazy" decoding="async" width="2061" height="1350" src="/media/c5-6b41c4b3.webp" alt="One part as a drawing in three CAD tools"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><i>5</i><span><b>Does it work with my tools?</b>AutoCAD, SolidWorks and CATIA</span></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hra5" aria-label="Enlarge: The closing part, with one button"><label class="hn-z " for="hra5"><img loading="lazy" decoding="async" width="1374" height="400" src="/media/c6-3679bf49.webp" alt="The closing part, with one button"></label><div class="c4-lb"><label for="hra5" aria-label="Close"><img loading="lazy" decoding="async" width="1374" height="400" src="/media/c6-3679bf49.webp" alt="The closing part, with one button"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><i>6</i><span><b>What do I do next?</b>One button, Generate My Drawings</span></p></li></ol></div></div></section><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">03</span>Land</h3><div class="c3-txt"><h2 class="c4-h2">Lead with a real drawing, and proof right under it</h2><p>The first screen is the drawing sheet you saw at the top. Its headline names three readers, one after another, so each one knows the page is for them.</p><div class="hn-f"><div class="fr"><input type="checkbox" class="c4-zi" id="hnl1" aria-label="Enlarge: The headline three times: Hanomi AI for mechanical engineers, for drafters, for design engineers"><label class="hn-z " for="hnl1"><img loading="lazy" decoding="async" width="1920" height="813" src="/media/three-41b3510c.webp" alt="The headline three times: Hanomi AI for mechanical engineers, for drafters, for design engineers"></label><div class="c4-lb"><label for="hnl1" aria-label="Close"><img loading="lazy" decoding="async" width="1920" height="813" src="/media/three-41b3510c.webp" alt="The headline three times: Hanomi AI for mechanical engineers, for drafters, for design engineers"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p>One headline, typed out for each reader in turn.</p></div><p>The drawing fills most of the screen, so I kept the headline short. It names only three readers, because moving text is hard to read.</p><p>Then comes the proof. One line above the headline shares the $3M seed round (early money from investors). Right under the drawing sit the backers, before any feature.</p><div class="hn-f"><div class="fr"><input type="checkbox" class="c4-zi" id="hnl2" aria-label="Enlarge: Backed by Precursor Ventures, Bessemer, Transpose Platform, HOF Capital, Entrepreneur First, TSIC and the NVIDIA Inception Program"><label class="hn-z " for="hnl2"><img loading="lazy" decoding="async" width="2048" height="672" src="/media/logos-0385c2fb.webp" alt="Backed by Precursor Ventures, Bessemer, Transpose Platform, HOF Capital, Entrepreneur First, TSIC and the NVIDIA Inception Program"></label><div class="c4-lb"><label for="hnl2" aria-label="Close"><img loading="lazy" decoding="async" width="2048" height="672" src="/media/logos-0385c2fb.webp" alt="Backed by Precursor Ventures, Bessemer, Transpose Platform, HOF Capital, Entrepreneur First, TSIC and the NVIDIA Inception Program"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p>The backers, right under the drawing.</p></div><p>The site has 6 layouts, from large desktop to small phone. The drawing leads on every size.</p><ol class="ha-s"><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnd0" aria-label="Enlarge: The first screen on desktop"><label class="hn-z " for="hnd0"><img loading="lazy" decoding="async" width="1600" height="1203" src="/media/z1-32fbefab.webp" alt="The first screen on desktop"></label><div class="c4-lb"><label for="hnd0" aria-label="Close"><img loading="lazy" decoding="async" width="1600" height="1203" src="/media/z1-32fbefab.webp" alt="The first screen on desktop"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p>Desktop</p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnd1" aria-label="Enlarge: The first screen on tablet"><label class="hn-z " for="hnd1"><img loading="lazy" decoding="async" width="1079" height="1135" src="/media/z2-296ca2b4.webp" alt="The first screen on tablet"></label><div class="c4-lb"><label for="hnd1" aria-label="Close"><img loading="lazy" decoding="async" width="1079" height="1135" src="/media/z2-296ca2b4.webp" alt="The first screen on tablet"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p>Tablet</p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnd2" aria-label="Enlarge: The first screen on phone"><label class="hn-z " for="hnd2"><img loading="lazy" decoding="async" width="939" height="1262" src="/media/z3-bdc70d2b.webp" alt="The first screen on phone"></label><div class="c4-lb"><label for="hnd2" aria-label="Close"><img loading="lazy" decoding="async" width="939" height="1262" src="/media/z3-bdc70d2b.webp" alt="The first screen on phone"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p>Phone</p></li></ol></div></div></section><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">04</span>Understand</h3><div class="c3-txt"><h2 class="c4-h2">Explain it in pictures, then in steps</h2><p>“AI makes drawings” means little until you see it. So the page first shows a 3D part turning into&nbsp;a&nbsp;2D&nbsp;drawing.</p><div class="hn-f"><div class="fr"><input type="checkbox" class="c4-zi" id="hnu1" aria-label="Enlarge: A 3D part, an arrow that says Hanomi AI, minutes, and the 2D drawing of that part"><label class="hn-z " for="hnu1"><img loading="lazy" decoding="async" width="1920" height="620" src="/media/strip-f9df1e70.webp" alt="A 3D part, an arrow that says Hanomi AI, minutes, and the 2D drawing of that part"></label><div class="c4-lb"><label for="hnu1" aria-label="Close"><img loading="lazy" decoding="async" width="1920" height="620" src="/media/strip-f9df1e70.webp" alt="A 3D part, an arrow that says Hanomi AI, minutes, and the 2D drawing of that part"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div></div><p>Then three steps show how to use it. They follow one part, from 3D file to finished metal.</p><ol class="hu-r"><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnua0" aria-label="Enlarge: A grey 3D model of a round metal part"><label class="hn-z " for="hnua0"><img loading="lazy" decoding="async" width="1080" height="696" src="/media/st1-d87c31a3.webp" alt="A grey 3D model of a round metal part"></label><div class="c4-lb"><label for="hnua0" aria-label="Close"><img loading="lazy" decoding="async" width="1080" height="696" src="/media/st1-d87c31a3.webp" alt="A grey 3D model of a round metal part"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>1. Upload</b>The 3D file goes in</p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnua1" aria-label="Enlarge: The 2D drawing of the same part, with every size"><label class="hn-z " for="hnua1"><img loading="lazy" decoding="async" width="1080" height="696" src="/media/st2-2a6caa5c.webp" alt="The 2D drawing of the same part, with every size"></label><div class="c4-lb"><label for="hnua1" aria-label="Close"><img loading="lazy" decoding="async" width="1080" height="696" src="/media/st2-2a6caa5c.webp" alt="The 2D drawing of the same part, with every size"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>2. Generate</b>Hanomi makes the drawing</p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnua2" aria-label="Enlarge: The finished metal part"><label class="hn-z " for="hnua2"><img loading="lazy" decoding="async" width="1080" height="696" src="/media/st3-beed8961.webp" alt="The finished metal part"></label><div class="c4-lb"><label for="hnua2" aria-label="Close"><img loading="lazy" decoding="async" width="1080" height="696" src="/media/st3-beed8961.webp" alt="The finished metal part"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>3. Manufacture</b>The factory makes the part</p></li></ol><p>This made the page longer, so the heading stays in place while the steps scroll.</p></div></div></section>
+<section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">05</span>Fit</h3><div class="c3-txt"><h2 class="c4-h2">Show the tools engineers already use</h2><p>Engineers won’t switch CAD tools (the software they draw parts in) for a new product. So the page shows the same drawing in the three they know&nbsp;best.</p><ol class="hu-r"><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnw0" aria-label="Enlarge: The drawing of the part, marked AutoCAD"><label class="hn-z " for="hnw0"><img loading="lazy" decoding="async" width="634" height="425" src="/media/fu1-2c4a91c8.webp" alt="The drawing of the part, marked AutoCAD"></label><div class="c4-lb"><label for="hnw0" aria-label="Close"><img loading="lazy" decoding="async" width="634" height="425" src="/media/fu1-2c4a91c8.webp" alt="The drawing of the part, marked AutoCAD"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>AutoCAD</b></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnw1" aria-label="Enlarge: The drawing of the part, marked SolidWorks"><label class="hn-z " for="hnw1"><img loading="lazy" decoding="async" width="634" height="425" src="/media/fu2-7052aefc.webp" alt="The drawing of the part, marked SolidWorks"></label><div class="c4-lb"><label for="hnw1" aria-label="Close"><img loading="lazy" decoding="async" width="634" height="425" src="/media/fu2-7052aefc.webp" alt="The drawing of the part, marked SolidWorks"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>SolidWorks</b></p></li><li><div class="fr"><input type="checkbox" class="c4-zi" id="hnw2" aria-label="Enlarge: The drawing of the part, marked CATIA"><label class="hn-z " for="hnw2"><img loading="lazy" decoding="async" width="634" height="425" src="/media/fu3-04d81174.webp" alt="The drawing of the part, marked CATIA"></label><div class="c4-lb"><label for="hnw2" aria-label="Close"><img loading="lazy" decoding="async" width="634" height="425" src="/media/fu3-04d81174.webp" alt="The drawing of the part, marked CATIA"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p><b>CATIA</b></p></li></ol><p>I showed only three tools. A long wall of logos would have said less.</p></div></div></section><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">06</span>Act</h3><div class="c3-txt"><h2 class="c4-h2">One action, repeated</h2><p>The product was in early access (not open to everyone yet), so a demo was the way in. The page starts and ends with the same button, Generate My Drawings.</p><div class="hn-f"><div class="fr"><input type="checkbox" class="c4-zi" id="hnc1" aria-label="Enlarge: The closing part: Use Hanomi Today, with the button Generate My Drawings"><label class="hn-z " for="hnc1"><img loading="lazy" decoding="async" width="1080" height="399" src="/media/close-f4c0c73f.webp" alt="The closing part: Use Hanomi Today, with the button Generate My Drawings"></label><div class="c4-lb"><label for="hnc1" aria-label="Close"><img loading="lazy" decoding="async" width="1080" height="399" src="/media/close-f4c0c73f.webp" alt="The closing part: Use Hanomi Today, with the button Generate My Drawings"><span class="w-x" aria-hidden="true">Close ✕</span></label></div></div><p>The closing section of the page.</p></div><p>I left out a free sign-up, so the page asks for only one thing.</p></div></div></section><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">07</span>Outcome</h3><div class="c3-txt"><h2 class="c4-h2">More demos booked from the site</h2><p>Since launch, more people find the site on their own and book a demo. Hanomi’s operations head confirmed this to&nbsp;me.</p><p>I suggested building the site in Framer (a website tool that needs no code), so Hanomi’s team can change it without a developer.</p><div class="hf-t" role="table"><div role="row"><span role="columnheader">The problem</span><span role="columnheader">Now</span></div><div role="row"><span role="cell"><b>The idea was new</b>“AI makes drawings” says little on its own</span><b role="cell">One picture shows 3D turning into 2D</b></div><div role="row"><span role="cell"><b>Engineers spot a fake drawing</b>They judge the tool by its drawing</span><b role="cell">A real drawing sheet leads the page</b></div><div role="row"><span role="cell"><b>Visitors need one clear next step</b>The product was in early access</span><b role="cell">One button, at the start and at the end</b></div></div></div></div></section><section class="c3-sec"><div class="c3-row"><h3><span class="c4-no">08</span>What I learned</h3><div class="c3-txt"><h2 class="c4-h2">Track what convinces people, from day one</h2><p>I know more people book a demo. I don’t know which part of the page convinces them. Next time, I would track demo requests by section from the first day.</p></div></div></section><a class="cs-all v-lk" href="/hanomi/screens/" data-tick>See only the screens<span aria-hidden="true"> →</span></a></div>
+</div><section class="e-cta" aria-label="Contact"><p class="e-st"><i aria-hidden="true"></i>Open to senior roles</p><h2>Looking for a product designer? Let’s talk.</h2><p class="e-sb">Remote, hybrid or on-site.</p><div class="cs-bs"><a class="cs-btn" href="/Sathish-Udhayakumar-Resume.pdf" data-dark="/Sathish-Udhayakumar-Resume-dark.pdf" data-tick>Resume</a><a class="cs-btn cs-b2" href="mailto:sathisjun1@gmail.com" data-tick>Email me</a></div></section>
+<section class="c3-more"><p>More work</p><ul class="cs-ml"><li><a class="cs-card" href="/autolog/" aria-label="AutoLog case study" data-play><img loading="lazy" decoding="async" class="nc-pst" src="/media/pd-x-cc76ab0a.webp" data-dark="/media/pd-d-98f0e4da.webp" alt=""><video src="/media/pd-x-503f131f.mp4" data-dark="/media/pd-d-2a7174da.mp4" muted loop playsinline preload="none"></video></a><div class="cs-row"><b>AutoLog</b><span>Web · Krane</span></div></li><li><a class="cs-card" href="/design-system/" aria-label="Design system case study" data-play><img loading="lazy" decoding="async" class="nc-pst" src="/media/ds-z-dcfb882e.webp" alt=""><video src="/media/ds-z-da5c5512.mp4" muted loop playsinline preload="none"></video></a><div class="cs-row"><b>Design system</b><span>Krane</span></div></li></ul><a class="cs-all" href="/" data-tick>See all 9 projects<span aria-hidden="true"> →</span></a></section>
 </div>
-<script src="/js/home.js" defer></script>
-<script src="/js/load.js" defer></script><script src="/js/switcher.js" defer></script>
+<footer class="cs-ft"><div class="cs-ftl"><p>Coimbatore • <span data-hh></span><span class="cs-cl">:</span><span data-mm></span></p><p>© 2026 Sathish Udhayakumar</p></div><a href="#top" data-tick>Back to top ↑</a></footer>
+</div>
+<script>if(document.getElementById("top").classList.contains("dk"))document.querySelectorAll("[data-dark]").forEach(function(e){var k=e.hasAttribute("href")?"href":"src";e.dataset.light=e.getAttribute(k);e.setAttribute(k,e.dataset.dark)})</script>
+<script src="/js/site.3d3352cd.js" defer></script>
 </body>
 </html>

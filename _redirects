@@ -1,39 +1,28 @@
-# Old pages from the previous site
-/about-me          /about/  301
-/writing           /        302
-/writing/*         /        302
-/posts             /        302
-/submittals        /        302
-# Work moved onto Home (2026-12-15)
-/work              /        301
-/work/             /        301
-
-# New portfolio on the way (2026-12-25). Every page forwards to the notice on Home. Remove this block at launch.
-/resume            /Sathish-Udhayakumar-Resume.pdf  302
-/resume/           /Sathish-Udhayakumar-Resume.pdf  302
-/about             /        302
-/about/*           /        302
-/attendance        /        302
-/attendance/*      /        302
-/autolog           /        302
-/autolog/*         /        302
-/boq               /        302
-/boq/*             /        302
-/custom-columns    /        302
-/custom-columns/*  /        302
-/delivery-board    /        302
-/delivery-board/*  /        302
-/design-system     /        302
-/design-system/*   /        302
-/dpr               /        302
-/dpr/*             /        302
-/hanomi            /        302
-/hanomi/*          /        302
-/powerplay         /        302
-/powerplay/*       /        302
-/side-navigation   /        302
-/side-navigation/* /        302
-/spi               /        302
-/spi/*             /        302
-/task-updates      /        302
-/task-updates/*    /        302
+# Pages from the old site
+/delivery-board      /deliveries/      301
+/delivery-board/*    /deliveries/      301
+/side-navigation     /app-shell/       301
+/side-navigation/*   /app-shell/       301
+/task-updates        /tasks/           301
+/task-updates/*      /tasks/           301
+/autolog/proto/*     /autolog/         301
+/resume              /Sathish-Udhayakumar-Resume.pdf  302
+/resume/             /Sathish-Udhayakumar-Resume.pdf  302
+/about               /   301
+/about/*             /   301
+/about-me            /   301
+/work                /   301
+/work/               /   301
+/writing             /   302
+/writing/*           /   302
+/posts               /   302
+/submittals          /   302
+/powerplay           /   302
+/powerplay/*         /   302
+/boq                 /   302
+/boq/*               /   302
+/dpr                 /   302
+/dpr/*               /   302
+# SPI Service is coming soon. Remove these two lines when the case study is ready.
+/spi                 /   302
+/spi/*               /   302
