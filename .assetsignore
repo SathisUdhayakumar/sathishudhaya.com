@@ -6,5 +6,3 @@ _design
 .gitignore
 _worker
 .wrangler
-
-.dev.vars
