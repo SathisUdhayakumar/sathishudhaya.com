@@ -31,7 +31,7 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 .cs a:focus-visible,.cs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .cs-back{position:fixed;top:24px;left:max(24px,calc((100% - 1440px) / 2 + 24px));display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18.2px;letter-spacing:-.13px;color:var(--mute);transition:color .15s;z-index:20}
 .cs-back::before{content:"";position:fixed;left:0;right:0;top:0;height:60px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--page) 0,var(--page) 78%,color-mix(in srgb,var(--page) 0%,transparent) 100%)}
-.cs-back:hover{color:var(--ink)}
+@media (hover:hover){.cs-back:hover{color:var(--ink)}}
 .cs-cover{max-width:880px;margin:64px auto 0;aspect-ratio:1056/660;border-radius:18px;background:var(--card);display:grid;place-items:center;overflow:hidden}
 .cs-cover img,.cs-box img{display:block;max-width:83.65%;max-height:80%;width:auto;height:auto;border-radius:3px;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);background:#fff}
 .cs-cover img{width:83.65%;max-height:none}
@@ -81,12 +81,12 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 .cs-row span{display:flex;align-items:center;gap:5px;color:var(--mute)}
 .cs-row i{width:2px;height:2px;border-radius:50%;background:currentColor}
 .cs-all{display:inline-block;margin-top:20px;font-size:13px;line-height:18px;color:var(--mute);text-decoration:none;box-shadow:inset 0 -1px 0 var(--line);transition:color .2s}
-.cs-all:hover{color:var(--ink)}
+@media (hover:hover){.cs-all:hover{color:var(--ink)}}
 .cs-ft{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:80px auto 0;padding:39px 0 59px;border-top:1px solid var(--line);font-size:12px;line-height:16.8px;letter-spacing:-.12px;color:var(--mute)}
 .cs-ftl{display:flex;gap:12px;align-items:center}
 .cs-ft p:first-child{color:var(--sub);line-height:19.8px}
 .cs-ft a{color:var(--ink);padding-bottom:2px;border-bottom:1px solid var(--line);transition:border-color .15s}
-.cs-ft a:hover{border-color:currentColor}
+@media (hover:hover){.cs-ft a:hover{border-color:currentColor}}
 .cs-cl{animation:csBlink 1s steps(1) infinite}
 @keyframes csBlink{50%{opacity:.25}}
 @media (max-width:960px){.cs-cover,.c3,.cs-ft{margin-left:32px;margin-right:32px}}
@@ -186,7 +186,7 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 @media (max-width:560px){.cs .cs-ml{grid-template-columns:minmax(0,1fr)}}
 .cs .cs-cta>.cs-bs{display:flex;gap:6px;flex:none}
 .cs .cs-b2{position:relative;background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s}
-.cs .cs-b2:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+@media (hover:hover){.cs .cs-b2:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}}
 .cs-bs a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:560px){.cs .cs-cta{flex-wrap:wrap;align-items:flex-start}.cs .cs-cta .cs-btn{height:32px;padding:0 14px}.cs .cs-cta>div:not(.cs-av):not(.cs-bs){flex:1 1 calc(100% - 60px)}.cs .cs-cta>.cs-bs{margin-left:58px}}
 .w-f{position:relative;width:100%;aspect-ratio:640/400;border-radius:14px;background:var(--card);display:grid;place-items:center}
@@ -212,18 +212,18 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 .w-tr i{width:52%}
 .cs .cs-ml .w-c .w-s{width:83.65%;height:74.1%}
 @media (max-width:560px){.w-pr{grid-template-columns:minmax(0,1fr)}.w-d i{width:80%}}
-.cs .w-path,.cs .w-path:hover{color:var(--ink);white-space:nowrap}
+.cs .w-path{color:var(--ink);white-space:nowrap}@media (hover:hover){.cs .w-path:hover{color:var(--ink);white-space:nowrap}}
 .cs :is(.w-path,.w-fl) a{display:grid;place-items:center;width:32px;height:32px;margin:-7px -8px -7px -10px;border-radius:8px;color:var(--mute);transition:color .15s}
-.cs :is(.w-path,.w-fl) a:hover{color:var(--ink)}
+@media (hover:hover){.cs :is(.w-path,.w-fl) a:hover{color:var(--ink)}}
 .w-sl{color:var(--mute);opacity:.6}
 .cs .w-path{position:static;display:block;max-width:640px;margin:0 auto;padding-top:24px;height:32px}
 .cs .w-path::before{display:none}
 .cs :is(.w-path,.w-fl) a{margin:0;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--ink) 5%,transparent);transition:background .3s,color .3s,transform .2s}
-.cs :is(.w-path,.w-fl) a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
-.cs :is(.w-path,.w-fl) a:hover svg,.cs :is(.w-path,.w-fl) a:focus-visible svg{animation:wBack .9s both}
+@media (hover:hover){.cs :is(.w-path,.w-fl) a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}}
+.cs :is(.w-path,.w-fl) a:focus-visible svg{animation:wBack .9s both}@media (hover:hover){.cs :is(.w-path,.w-fl) a:hover svg{animation:wBack .9s both}}
 .cs :is(.w-path,.w-fl) a:active{transform:scale(.94)}
 @keyframes wBack{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.5,0,.75,.4)}40%{transform:translateX(-26px);animation-timing-function:step-end}40.1%{transform:translateX(26px);animation-timing-function:cubic-bezier(.22,.6,.3,1)}100%{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.cs :is(.w-path,.w-fl) a,.cs :is(.w-path,.w-fl) a:hover svg,.cs :is(.w-path,.w-fl) a:focus-visible svg{animation:none;transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.cs :is(.w-path,.w-fl) a,.cs :is(.w-path,.w-fl) a:focus-visible svg{animation:none;transition:none;transform:none}@media (hover:hover){.cs :is(.w-path,.w-fl) a:hover svg{animation:none;transition:none;transform:none}}}
 .cs .w-path>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cs .cs-cover.w-cv{margin-top:24px}
 @media (max-width:688px){.cs .w-path{margin:0 24px}}
@@ -331,14 +331,14 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 .cs .v-story .cs-cover.w-cv{margin:32px 0 0;max-width:none}
 @media (max-width:799px){.cs .c3-hd{margin-top:24px}}
 .v-sw a{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;color:var(--sub);font-size:13px;font-weight:500;line-height:18.2px;letter-spacing:-.13px;transition:color .15s}
-.v-sw a:hover{color:var(--ink)}
+@media (hover:hover){.v-sw a:hover{color:var(--ink)}}
 .v-sw a.on{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
 .v-sw a span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
 .cs p.v-in{margin:0 0 40px;max-width:560px;font-size:15px;line-height:24px;letter-spacing:-.15px;color:var(--body)}
 .v-in b{font-weight:500;color:var(--ink)}
 .v-sw a:focus-visible,.v-lk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .cs .v-lk{all:unset;cursor:pointer;display:inline-block;margin-top:32px;font-size:13px;line-height:18px;letter-spacing:-.13px;color:var(--ink);box-shadow:inset 0 -1px 0 var(--line)}
-.cs .v-lk:hover{box-shadow:inset 0 -1px 0 currentColor}
+@media (hover:hover){.cs .v-lk:hover{box-shadow:inset 0 -1px 0 currentColor}}
 .v-list{display:none;margin-top:32px}
 .v-on .v-list{display:block}
 .v-g+.v-g{margin-top:64px}
@@ -354,7 +354,7 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 .v-list .v-cp span{position:static;color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
 .v-nx{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:50%;right:16px;margin-top:-16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--page));transition:background .15s}
 .v-pv{right:auto;left:16px}
-.v-nx:hover{background:color-mix(in srgb,var(--ink) 10%,var(--page))}
+@media (hover:hover){.v-nx:hover{background:color-mix(in srgb,var(--ink) 10%,var(--page))}}
 .v-nx:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .cs .v-list .c4-lb{padding:48px 64px 24px}
 .cs .v-list .c4-lb img{max-height:calc(100vh - 80px)}
@@ -368,10 +368,10 @@ body{margin:0}html[data-theme=dark]{background:#0f0f0f;color-scheme:dark}
 @keyframes tLine{from{stroke-dashoffset:17}to{stroke-dashoffset:0}}
 @keyframes tBox{from{opacity:0}to{opacity:1}}
 .v-sw svg .gh{opacity:0}
-.v-sw a:not(.on):is(:hover,:focus-visible) .gh{opacity:.35}
+.v-sw a:not(.on):focus-visible .gh{opacity:.35}@media (hover:hover){.v-sw a:not(.on):hover .gh{opacity:.35}}
 .v-sw .dr path{stroke-dasharray:17}
-.v-sw a:not(.on):is(:hover,:focus-visible) .dr path{animation:tLine .5s cubic-bezier(.22,.61,.36,1) both}
-.v-sw a:not(.on):is(:hover,:focus-visible) .dr rect{animation:tBox .5s cubic-bezier(.22,.61,.36,1) both}
+.v-sw a:not(.on):focus-visible .dr path{animation:tLine .5s cubic-bezier(.22,.61,.36,1) both}@media (hover:hover){.v-sw a:not(.on):hover .dr path{animation:tLine .5s cubic-bezier(.22,.61,.36,1) both}}
+.v-sw a:not(.on):focus-visible .dr rect{animation:tBox .5s cubic-bezier(.22,.61,.36,1) both}@media (hover:hover){.v-sw a:not(.on):hover .dr rect{animation:tBox .5s cubic-bezier(.22,.61,.36,1) both}}
 .v-sw .dr :nth-child(2){animation-delay:.2s!important}
 .v-sw .dr :nth-child(3){animation-delay:.4s!important}
 @media (prefers-reduced-motion:reduce){.v-wrap .v-sw{transition:none!important}.v-sw a svg *{animation:none!important}.v-sw svg .gh{opacity:0!important}}
@@ -412,6 +412,9 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 .cs .cs-bs+.e-st{margin-top:20px;align-items:baseline}.e-cta .e-st i{flex:none}
 @media (max-width:560px){.e-th{height:104px}}
 .v-wrap .v-sw{box-shadow:inset 0 -1px 0 var(--line),-2px 0 0 var(--page),2px 0 0 var(--page)}
+/* Phone: tabs glide beside the back arrow, and nothing shows behind the bar */
+@media (max-width:799px){.v-wrap .v-sw[data-st]{padding-left:0}.v-wrap .v-sw a{transition:color .15s,transform .45s cubic-bezier(.32,.72,0,1)}.v-wrap .v-sw[data-near] a{transform:translateX(48px)}.v-wrap .v-sw{z-index:21;background:none;pointer-events:none;box-shadow:inset 0 -1px 0 var(--line)}.v-wrap .v-sw a{pointer-events:auto}.cs .w-path::before{left:-24px;right:-24px;clip-path:inset(0 0 0);transition:clip-path .3s}.cs:has(.v-sw[data-st]) .w-path::before{opacity:1;clip-path:inset(0 0 24px)}}@media (max-width:799px) and (prefers-reduced-motion:reduce){.v-wrap .v-sw a{transition:none}}
+@media (hover:none){.cs :is(a,button,label){-webkit-tap-highlight-color:transparent}.cs :is(a,button):active{opacity:.6}}
 </style>
 </head>
 <body>
@@ -428,5 +431,6 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 </div>
 <script>if(document.getElementById("top").classList.contains("dk"))document.querySelectorAll("[data-dark]").forEach(function(e){var k=e.hasAttribute("href")?"href":"src";e.dataset.light=e.getAttribute(k);e.setAttribute(k,e.dataset.dark)})</script>
 <script src="/js/site.dc4fff4d.js" defer></script><script src="/js/awake.c94accb8.js" defer></script>
+<script src="/js/case-phone.f569c842.js" defer></script>
 </body>
 </html>
