@@ -1567,6 +1567,29 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 /* Phone: tabs glide beside the back arrow, and nothing shows behind the bar */
 @media (max-width:799px){.v-wrap .v-sw[data-st]{padding-left:0}.v-wrap .v-sw a{transition:color .15s,transform .45s cubic-bezier(.32,.72,0,1)}.v-wrap .v-sw[data-near] a{transform:translateX(48px)}.v-wrap .v-sw{z-index:21;background:none;pointer-events:none;box-shadow:inset 0 -1px 0 var(--line)}.v-wrap .v-sw a{pointer-events:auto}.cs .w-path::before{left:-24px;right:-24px;clip-path:inset(0 0 0);transition:clip-path .3s}.cs:has(.v-sw[data-st]) .w-path::before{opacity:1;clip-path:inset(0 0 24px)}}@media (max-width:799px) and (prefers-reduced-motion:reduce){.v-wrap .v-sw a{transition:none}}
 @media (hover:none){.cs :is(a,button,label){-webkit-tap-highlight-color:transparent}.cs :is(a,button):active{opacity:.6}}
+/* Phone: case study */
+@media (max-width:560px){
+.cs .w-z.ph{aspect-ratio:var(--pa)}.cs .w-z.ph img{position:absolute!important;height:auto!important;max-width:none;width:var(--pw)!important;left:var(--pl)!important;top:var(--pt)!important}
+.cs .c4-lb,.cs .v-list .c4-lb{display:none;padding:0;overflow:auto;overscroll-behavior:contain;background:var(--page);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-overflow-scrolling:touch}.cs .c4-zi:checked~.c4-lb{display:block;place-items:start}
+.cs .c4-lb label{width:max-content;min-width:100%;height:auto;min-height:100%;box-sizing:border-box;padding:72px 24px;display:flex}.cs .c4-lb label img{flex:none;margin:auto}.cs .c4-lb img,.cs .v-list .c4-lb img{max-width:calc(100vw - 48px);max-height:none;box-shadow:0 0 0 1px var(--line)}.cs .c4-lb img:is([width="2560"],[width="1964"],[width="1568"],[width="1300"],[width="1248"]){width:1040px;max-width:none}.cs .c4-lb img:is([width="1568"],[width="1300"],[width="1248"]){width:784px}
+.cs .c4-lb .w-x{position:fixed;top:12px;right:12px;padding:0 14px;height:44px;line-height:44px;border-radius:22px;background:var(--page);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.cs .v-list .v-cp{position:fixed;top:12px;left:24px;height:44px;align-items:center;right:120px;line-height:18.2px}.cs .v-list .v-cp span{white-space:nowrap}.cs .v-nx{position:fixed;width:44px;height:44px;margin:0;bottom:24px;right:calc(50% - 50px)}.cs .v-pv{right:auto;left:calc(50% - 50px)}
+.cs .c4-lb.c4-lb{background:var(--page)}html:has(.c4-zi:checked){overflow:hidden}
+.cs :is(.w-path a,.cs-btn,.cs-all,.cs-ft>a){position:relative;overflow:visible}.cs :is(.w-path a,.cs-btn,.cs-all,.cs-ft>a)::after{content:"";position:absolute;inset:-6px;border-radius:0}.cs .cs-btn.cs-btn::after{inset:-6px 0}.cs .cs-all.cs-all::after{inset:-13px -8px}.cs .cs-ft>a::after{inset:-13px -12px}
+.cs .cs-ft{flex-wrap:nowrap;align-items:flex-start;padding:28px 0 40px}.cs .cs-ftl{flex-direction:column;align-items:flex-start;gap:4px}.cs .cs-ftl p,.cs .cs-ft>a{line-height:19.8px}
+.cs :is(a,button,label){-webkit-tap-highlight-color:transparent}}
+.x2{display:none!important}
+@media (max-width:560px){
+.cs :is(.p-z,.w-z,.hn-z):is(.ph,.ph2){position:relative;aspect-ratio:var(--pa)}.cs .p-z.ph img,.cs .ph2 img{position:absolute!important;height:auto!important;max-width:none!important;width:var(--pw)!important;left:var(--pl)!important;top:var(--pt)!important}
+.cs .ph2 img{clip-path:var(--c1)}.cs .ph2 .x2{display:block!important;left:var(--l2)!important;clip-path:var(--c2)}
+.cs .c4-lb.c4-lb img[style*="--z"]{width:var(--z);max-width:none}
+.cs .c3-row{grid-template-columns:minmax(0,1fr)}.cs :is(.c3-txt,.c3-row,.v-story){min-width:0}.cs .sw.sw{position:relative;display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 24px;width:calc(100% + 48px);max-width:none;box-sizing:border-box;margin-left:-24px!important;margin-right:-24px!important;padding:1px 24px;scrollbar-width:none}.cs .sw::-webkit-scrollbar{display:none}
+.cs .sw.sw>li,.cs .sw.sw>li:nth-child(3):last-child{display:block;flex:0 0 240px;scroll-snap-align:start}.cs .sw.sw>li:nth-child(3):last-child p{margin:12px 0 0}
+.cs .w-cv .p-w{width:100%}.cs .s1.s1{grid-template-columns:minmax(0,1fr);gap:24px}
+.cs .v-gh{flex-wrap:wrap;gap:0 10px}
+.cs :is(.hn-live,a[href*="docs.google"]){position:relative}.cs :is(.hn-live,a[href*="docs.google"])::after{content:"";position:absolute;inset:-13px 0}.cs .v-list .c4-lb.c4-lb label{padding-bottom:88px}
+.cs .r-m.q3-s{overflow:hidden;aspect-ratio:5/4;border-radius:3px;box-shadow:0 0 0 1px var(--line)}.cs .g-pr>:nth-child(2)>.q3-s{--ql:-204.76%;--qw:304.76%}.cs .q3-s>.w-f,.cs .q3-s>.q4-o{position:absolute!important;left:var(--ql,-155.2%)!important;top:0!important;width:var(--qw,256%)!important;height:auto!important;max-width:none!important}
+}
 </style>
 </head>
 <body>
@@ -1587,6 +1610,6 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 </div>
 <script>if(document.getElementById("top").classList.contains("dk"))document.querySelectorAll("[data-dark]").forEach(function(e){var k=e.hasAttribute("href")?"href":"src";e.dataset.light=e.getAttribute(k);e.setAttribute(k,e.dataset.dark)})</script>
 <script src="/js/site.dc4fff4d.js" defer></script><script src="/js/awake.c94accb8.js" defer></script>
-<script src="/js/case-phone.7b31509a.js" defer></script>
+<script src="/js/case-phone.a8a3ec46.js" defer></script>
 </body>
 </html>

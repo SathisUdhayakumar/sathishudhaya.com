@@ -4,9 +4,9 @@
   if (window.matchMedia && matchMedia('(hover: none)').matches) addEventListener('mouseenter', function (e) { e.stopImmediatePropagation(); }, true);
   /* Enlarge opens at the part that was tapped, not at the far left */
   function aim() {
-    var z = document.querySelector('.c4-zi:checked'), f = z && z.parentElement, th = f && f.querySelector('.w-z img'), lb = f && f.querySelector('.c4-lb'), im = lb && lb.querySelector('img');
+    var z = document.querySelector('.c4-zi:checked'), f = z && z.parentElement, th = f && f.querySelector(':is(.w-z,.p-z,.hn-z) img'), lb = f && f.querySelector('.c4-lb'), im = lb && [].filter.call(lb.querySelectorAll('img'), function (i) { return i.offsetWidth; })[0];
     if (!th || !im) return;
-    var a = th.getBoundingClientRect(), c = th.parentElement.getBoundingClientRect(), x = (c.left + c.width / 2 - a.left) / a.width;
+    var a = th.getBoundingClientRect(), c = (th.closest('.q3-s') || th.parentElement).getBoundingClientRect(), x = th.parentElement.classList.contains('ph2') ? 0 : (c.left + c.width / 2 - a.left) / a.width;
     requestAnimationFrame(function () { lb.scrollLeft = im.offsetLeft + x * im.offsetWidth - lb.clientWidth / 2; });
   }
   addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('c4-zi') && e.target.checked) aim(); });
