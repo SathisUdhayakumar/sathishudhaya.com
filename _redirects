@@ -25,6 +25,3 @@
 /boq/*               /   302
 /dpr                 /   302
 /dpr/*               /   302
-# SPI Service is coming soon. Remove these two lines when the case study is ready.
-/spi                 /   302
-/spi/*               /   302
