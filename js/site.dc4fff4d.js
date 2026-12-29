@@ -233,4 +233,16 @@
     }
   }
   $$('[data-lib]').forEach(function (el) { el.addEventListener('click', lib); el.addEventListener('input', lib); });
+
+  /* While a picture is open: the page behind stays still, and the Tab key stays on the picture */
+  var hold = doc.createElement('style');
+  hold.textContent = '@media (min-width:561px){html:has(.c4-zi:checked){overflow:hidden;scrollbar-gutter:stable}}.c4-zi:focus-visible~.c4-lb .w-x{outline:2px solid var(--ink);outline-offset:2px}';
+  doc.head.appendChild(hold);
+  doc.addEventListener('keydown', function (e) {
+    var z = e.key === 'Tab' && $('.c4-zi:checked');
+    if (!z) return;
+    var l = [z].concat($$('.c4-lb button', z.parentElement).filter(function (b) { return b.offsetWidth; }));
+    e.preventDefault();
+    l[(Math.max(0, l.indexOf(doc.activeElement)) + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus({ preventScroll: true });
+  });
 })();
